@@ -13,7 +13,7 @@ except Exception as e:
         raise
 
 try:
-    db_path = get_db_url('d:/Multi-Agent/lms-web/database/lms.db')
+    db_path = get_db_url('d:/Multi-Agent/services/lms-api/database/lms.db')
     print('db_path', db_path)
     engine = create_engine(db_path, connect_args={'check_same_thread': False})
     SessionLocal = sessionmaker(bind=engine)

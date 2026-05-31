@@ -73,7 +73,7 @@ else:
 
 # ─── Database Setup ───────────────────────────────────────
 
-DATABASE_URL = get_db_url("d:/Multi-Agent/lms-web/database/lms.db")
+DATABASE_URL = get_db_url("d:/Multi-Agent/services/lms-api/database/lms.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

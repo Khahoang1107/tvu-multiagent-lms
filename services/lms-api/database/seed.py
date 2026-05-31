@@ -23,7 +23,7 @@ import random
 from sqlalchemy.exc import IntegrityError
 
 # Database setup
-DATABASE_URL = get_db_url("d:/Multi-Agent/lms-web/database/lms.db")
+DATABASE_URL = get_db_url("d:/Multi-Agent/services/lms-api/database/lms.db")
 engine = create_tables(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

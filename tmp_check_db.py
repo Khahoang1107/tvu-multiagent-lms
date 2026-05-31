@@ -1,5 +1,5 @@
 import os, sqlite3
-p = r'd:/Multi-Agent/lms-web/database/lms.db'
+p = r'd:/Multi-Agent/services/lms-api/database/lms.db'
 print('exists', os.path.exists(p))
 if os.path.exists(p):
     conn = sqlite3.connect(p)

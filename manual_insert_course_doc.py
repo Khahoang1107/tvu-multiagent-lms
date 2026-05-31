@@ -1,5 +1,5 @@
 import sqlite3
-db='d:/Multi-Agent/lms-web/database/lms.db'
+db='d:/Multi-Agent/services/lms-api/database/lms.db'
 conn=sqlite3.connect(db)
 c=conn.cursor()
 try:
