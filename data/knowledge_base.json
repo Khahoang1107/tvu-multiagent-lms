@@ -1,0 +1,25 @@
+{
+  "documents": {
+    "beadf785": {
+      "doc_id": "beadf785",
+      "filename": "test_doc.txt",
+      "file_type": "txt",
+      "skill_id": "soa_LO1",
+      "subject": "SOA",
+      "uploaded_by": "teacher",
+      "source_type": "document",
+      "file_path": "D:\\Multi-Agent\\lms-web\\data\\uploads\\beadf785.txt",
+      "total_chars": 142,
+      "added_at": "2026-05-23T10:03:37.170702",
+      "num_chunks": 1
+    }
+  },
+  "chunks": [
+    {
+      "text": "﻿SOA la Kien truc Huong Dich vu. RESTful API la giao dien lap trinh dua tren HTTP. Microservices chia ung dung thanh cac dich vu nho doc lap.",
+      "chunk_idx": 0,
+      "source_label": "test_doc.txt (chunk 1/1)",
+      "doc_id": "beadf785"
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "summary": {
+    "total_students": 100,
+    "processed": 100,
+    "success": 100,
+    "failed": 0,
+    "success_rate": 100.0,
+    "total_time_sec": 200.97,
+    "avg_time_per_student": 2.01,
+    "total_content_items": 300,
+    "total_recommendations": 200
+  },
+  "details": [
+    {
+      "student_id": 1001,
+      "name": "Student_001",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1002,
+      "name": "Student_002",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1003,
+      "name": "Student_003",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.015
+    },
+    {
+      "student_id": 1004,
+      "name": "Student_004",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.024
+    },
+    {
+      "student_id": 1005,
+      "name": "Student_005",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1006,
+      "name": "Student_006",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.023
+    },
+    {
+      "student_id": 1007,
+      "name": "Student_007",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.004
+    },
+    {
+      "student_id": 1008,
+      "name": "Student_008",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.003
+    },
+    {
+      "student_id": 1009,
+      "name": "Student_009",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.012
+    },
+    {
+      "student_id": 1010,
+      "name": "Student_010",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.006
+    },
+    {
+      "student_id": 1011,
+      "name": "Student_011",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1012,
+      "name": "Student_012",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.019
+    },
+    {
+      "student_id": 1013,
+      "name": "Student_013",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1014,
+      "name": "Student_014",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.021
+    },
+    {
+      "student_id": 1015,
+      "name": "Student_015",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.01
+    },
+    {
+      "student_id": 1016,
+      "name": "Student_016",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.022
+    },
+    {
+      "student_id": 1017,
+      "name": "Student_017",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.008
+    },
+    {
+      "student_id": 1018,
+      "name": "Student_018",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1019,
+      "name": "Student_019",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.995
+    },
+    {
+      "student_id": 1020,
+      "name": "Student_020",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.023
+    },
+    {
+      "student_id": 1021,
+      "name": "Student_021",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.001
+    },
+    {
+      "student_id": 1022,
+      "name": "Student_022",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1023,
+      "name": "Student_023",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.018
+    },
+    {
+      "student_id": 1024,
+      "name": "Student_024",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.014
+    },
+    {
+      "student_id": 1025,
+      "name": "Student_025",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.02
+    },
+    {
+      "student_id": 1026,
+      "name": "Student_026",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.006
+    },
+    {
+      "student_id": 1027,
+      "name": "Student_027",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.015
+    },
+    {
+      "student_id": 1028,
+      "name": "Student_028",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.003
+    },
+    {
+      "student_id": 1029,
+      "name": "Student_029",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.018
+    },
+    {
+      "student_id": 1030,
+      "name": "Student_030",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.011
+    },
+    {
+      "student_id": 1031,
+      "name": "Student_031",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.024
+    },
+    {
+      "student_id": 1032,
+      "name": "Student_032",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.004
+    },
+    {
+      "student_id": 1033,
+      "name": "Student_033",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.992
+    },
+    {
+      "student_id": 1034,
+      "name": "Student_034",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1035,
+      "name": "Student_035",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1036,
+      "name": "Student_036",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.996
+    },
+    {
+      "student_id": 1037,
+      "name": "Student_037",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.006
+    },
+    {
+      "student_id": 1038,
+      "name": "Student_038",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.012
+    },
+    {
+      "student_id": 1039,
+      "name": "Student_039",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.016
+    },
+    {
+      "student_id": 1040,
+      "name": "Student_040",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.021
+    },
+    {
+      "student_id": 1041,
+      "name": "Student_041",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.003
+    },
+    {
+      "student_id": 1042,
+      "name": "Student_042",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1043,
+      "name": "Student_043",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.014
+    },
+    {
+      "student_id": 1044,
+      "name": "Student_044",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.995
+    },
+    {
+      "student_id": 1045,
+      "name": "Student_045",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 1.992
+    },
+    {
+      "student_id": 1046,
+      "name": "Student_046",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.021
+    },
+    {
+      "student_id": 1047,
+      "name": "Student_047",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.02
+    },
+    {
+      "student_id": 1048,
+      "name": "Student_048",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.005
+    },
+    {
+      "student_id": 1049,
+      "name": "Student_049",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.023
+    },
+    {
+      "student_id": 1050,
+      "name": "Student_050",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.01
+    },
+    {
+      "student_id": 1051,
+      "name": "Student_051",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.021
+    },
+    {
+      "student_id": 1052,
+      "name": "Student_052",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.005
+    },
+    {
+      "student_id": 1053,
+      "name": "Student_053",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.998
+    },
+    {
+      "student_id": 1054,
+      "name": "Student_054",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1055,
+      "name": "Student_055",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1056,
+      "name": "Student_056",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.013
+    },
+    {
+      "student_id": 1057,
+      "name": "Student_057",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1058,
+      "name": "Student_058",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1059,
+      "name": "Student_059",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.005
+    },
+    {
+      "student_id": 1060,
+      "name": "Student_060",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.01
+    },
+    {
+      "student_id": 1061,
+      "name": "Student_061",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1062,
+      "name": "Student_062",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.003
+    },
+    {
+      "student_id": 1063,
+      "name": "Student_063",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.022
+    },
+    {
+      "student_id": 1064,
+      "name": "Student_064",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.004
+    },
+    {
+      "student_id": 1065,
+      "name": "Student_065",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.01
+    },
+    {
+      "student_id": 1066,
+      "name": "Student_066",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1067,
+      "name": "Student_067",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 1.996
+    },
+    {
+      "student_id": 1068,
+      "name": "Student_068",
+      "at_risk_count": 5,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.995
+    },
+    {
+      "student_id": 1069,
+      "name": "Student_069",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.018
+    },
+    {
+      "student_id": 1070,
+      "name": "Student_070",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.009
+    },
+    {
+      "student_id": 1071,
+      "name": "Student_071",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.015
+    },
+    {
+      "student_id": 1072,
+      "name": "Student_072",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.003
+    },
+    {
+      "student_id": 1073,
+      "name": "Student_073",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.027
+    },
+    {
+      "student_id": 1074,
+      "name": "Student_074",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.004
+    },
+    {
+      "student_id": 1075,
+      "name": "Student_075",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.026
+    },
+    {
+      "student_id": 1076,
+      "name": "Student_076",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.008
+    },
+    {
+      "student_id": 1077,
+      "name": "Student_077",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 1.998
+    },
+    {
+      "student_id": 1078,
+      "name": "Student_078",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.012
+    },
+    {
+      "student_id": 1079,
+      "name": "Student_079",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.022
+    },
+    {
+      "student_id": 1080,
+      "name": "Student_080",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.02
+    },
+    {
+      "student_id": 1081,
+      "name": "Student_081",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.011
+    },
+    {
+      "student_id": 1082,
+      "name": "Student_082",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1083,
+      "name": "Student_083",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.999
+    },
+    {
+      "student_id": 1084,
+      "name": "Student_084",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.013
+    },
+    {
+      "student_id": 1085,
+      "name": "Student_085",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.011
+    },
+    {
+      "student_id": 1086,
+      "name": "Student_086",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.006
+    },
+    {
+      "student_id": 1087,
+      "name": "Student_087",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.011
+    },
+    {
+      "student_id": 1088,
+      "name": "Student_088",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.005
+    },
+    {
+      "student_id": 1089,
+      "name": "Student_089",
+      "at_risk_count": 0,
+      "risk_level": "LOW",
+      "content_items": 0,
+      "recommendations": 2,
+      "time_sec": 2.011
+    },
+    {
+      "student_id": 1090,
+      "name": "Student_090",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.025
+    },
+    {
+      "student_id": 1091,
+      "name": "Student_091",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.002
+    },
+    {
+      "student_id": 1092,
+      "name": "Student_092",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1093,
+      "name": "Student_093",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.021
+    },
+    {
+      "student_id": 1094,
+      "name": "Student_094",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.018
+    },
+    {
+      "student_id": 1095,
+      "name": "Student_095",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.008
+    },
+    {
+      "student_id": 1096,
+      "name": "Student_096",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.016
+    },
+    {
+      "student_id": 1097,
+      "name": "Student_097",
+      "at_risk_count": 2,
+      "risk_level": "MEDIUM",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 2.015
+    },
+    {
+      "student_id": 1098,
+      "name": "Student_098",
+      "at_risk_count": 1,
+      "risk_level": "MEDIUM",
+      "content_items": 2,
+      "recommendations": 2,
+      "time_sec": 2.007
+    },
+    {
+      "student_id": 1099,
+      "name": "Student_099",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.996
+    },
+    {
+      "student_id": 1100,
+      "name": "Student_100",
+      "at_risk_count": 3,
+      "risk_level": "HIGH",
+      "content_items": 4,
+      "recommendations": 2,
+      "time_sec": 1.992
+    }
+  ]
+}

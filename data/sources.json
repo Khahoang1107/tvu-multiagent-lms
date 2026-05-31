@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "src_id": "d17b27c9",
+      "url": "https://vi.wikipedia.org/wiki/Ki%E1%BA%BFn_tr%C3%BAc_h%C6%B0%E1%BB%9Bng_d%E1%BB%8Bch_v%E1%BB%A5",
+      "title": "Wikipedia: Kien truc huong dich vu (SOA)",
+      "skill_id": "soa_LO1",
+      "subject": "SOA",
+      "added_by": "teacher",
+      "added_at": "2026-05-23T10:05:01.098866",
+      "status": "error",
+      "doc_id": null,
+      "crawled_at": "2026-05-23T10:05:39.562316"
+    },
+    {
+      "src_id": "d1655e98",
+      "url": "https://vi.wikipedia.org/wiki/Kien_truc_huong_dich_vu",
+      "title": "Wikipedia SOA tieng Viet",
+      "skill_id": "soa_LO1",
+      "subject": "SOA",
+      "added_by": "teacher",
+      "added_at": "2026-05-23T10:06:34.287050",
+      "status": "error",
+      "doc_id": null,
+      "crawled_at": "2026-05-23T10:06:37.113102"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+﻿SOA la Kien truc Huong Dich vu. RESTful API la giao dien lap trinh dua tren HTTP. Microservices chia ung dung thanh cac dich vu nho doc lap.

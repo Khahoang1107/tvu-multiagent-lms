@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVU Multi-Agent LMS – Hệ thống học tập thích ứng cá nhân hóa</title>
+<meta name="description" content="Đại học Trà Vinh – Hệ thống Multi-Agent hỗ trợ cá nhân hóa lộ trình học tập">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL DESIGN SYSTEM
+═══════════════════════════════════════════════════════════════ */
+:root {
+  /* Brand Colors – TVU Purple & Cyan */
+  --primary:        #6d28d9;
+  --primary-light:  #a78bfa;
+  --accent:         #06b6d4;
+  --accent-light:   #67e8f9;
+  
+  /* Semantic Colors */
+  --success:        #10b981;
+  --warning:        #f59e0b;
+  --danger:         #ef4444;
+  --info:           #3b82f6;
+  
+  /* Backgrounds */
+  --bg-primary:     #0f172a;
+  --bg-secondary:   #1e293b;
+  --bg-tertiary:    #334155;
+  --bg-hover:       #1f2937;
+  --surface:        #1a1f2e;
+  
+  /* Text */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted:     #94a3b8;
+  --text-dim:       #64748b;
+  
+  /* Borders & Dividers */
+  --border:         rgba(255,255,255,0.1);
+  --border-light:   rgba(255,255,255,0.05);
+  --divider:        rgba(255,255,255,0.06);
+  
+  /* Shadows & Effects */
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:      0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:      0 8px 32px rgba(0,0,0,0.5);
+  --glow-primary:   0 0 20px rgba(109,40,217,0.3);
+  --glow-accent:    0 0 20px rgba(6,182,212,0.3);
+  
+  /* Spacing & Sizing */
+  --sidebar-width:  280px;
+  --header-height:  72px;
+  --radius:         12px;
+  --radius-lg:      16px;
+  --radius-xl:      20px;
+  --transition:     all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESET & BASE STYLES
+═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Links & Buttons */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+a:hover {
+  color: var(--accent-light);
+}
+
+button, .btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(109,40,217,0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT STRUCTURE
+═══════════════════════════════════════════════════════════════ */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  overflow-y: auto;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+}
+
+.main-container {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  height: var(--header-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  background: var(--bg-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SIDEBAR STYLING
+═══════════════════════════════════════════════════════════════ */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text .title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.logo-text .subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nav-section {
+  padding: 16px 12px;
+  margin-bottom: 8px;
+}
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(109,40,217,0.2), rgba(6,182,212,0.1));
+  color: var(--primary-light);
+  border-left: 3px solid var(--primary);
+  padding-left: 13px;
+}
+
+.nav-item-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER STYLING
+═══════════════════════════════════════════════════════════════ */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.time-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.offline {
+  background: rgba(239,68,68,0.1);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTENT STYLING
+═══════════════════════════════════════════════════════════════ */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Grid System */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.grid.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--glow-primary);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENT STYLES
+═══════════════════════════════════════════════════════════════ */
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-primary);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: var(--accent-light);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-primary {
+  background: rgba(109,40,217,0.2);
+  color: var(--primary-light);
+}
+
+.badge-success {
+  background: rgba(16,185,129,0.2);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: rgba(245,158,11,0.2);
+  color: var(--warning);
+}
+
+.badge-danger {
+  background: rgba(239,68,68,0.2);
+  color: var(--danger);
+}
+
+/* Alerts */
+.alert {
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.alert-icon {
+  font-size: 20px;
+}
+
+.alert-success {
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: var(--success);
+}
+
+.alert-warning {
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--warning);
+}
+
+.alert-danger {
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: var(--danger);
+}
+
+/* Stats Card */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Agent Status */
+.agent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  border-left: 3px solid transparent;
+  transition: var(--transition);
+}
+
+.agent-item.online {
+  border-left-color: var(--success);
+}
+
+.agent-item.offline {
+  border-left-color: var(--danger);
+  opacity: 0.7;
+}
+
+.agent-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: white;
+}
+
+.agent-info {
+  flex: 1;
+}
+
+.agent-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agent-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.agent-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  background: rgba(16,185,129,0.15);
+  color: var(--success);
+}
+
+.agent-status.offline {
+  background: rgba(239,68,68,0.15);
+  color: var(--danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+  
+  .grid.grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid.grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0;
+    --header-height: 60px;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%);
+    transition: var(--transition);
+    box-shadow: none;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .main-container {
+    margin-left: 0;
+  }
+  
+  .header {
+    padding: 0 16px;
+  }
+  
+  .content {
+    padding: 16px;
+  }
+  
+  .grid, .grid.grid-2, .grid.grid-3, .grid.grid-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-right {
+    gap: 12px;
+  }
+  
+  .time-widget {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════════════════════════ */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     SIDEBAR NAVIGATION
+════════════════════════════════════════════════════ -->
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🎓</div>
+    <div class="logo-text">
+      <div class="title">TVU LMS</div>
+      <div class="subtitle">Multi-Agent System</div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <div class="nav-section">
+    <div class="nav-section-label">Tổng quan</div>
+    <div class="nav-item active" onclick="switchPage('dashboard')">
+      <div class="nav-item-icon">📊</div>
+      <span>Dashboard</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Học tập</div>
+    <div class="nav-item" onclick="switchPage('student')">
+      <div class="nav-item-icon">👥</div>
+      <span>Sinh viên</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('quiz')">
+      <div class="nav-item-icon">🧠</div>
+      <span>Quiz AI</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('planning')">
+      <div class="nav-item-icon">🗺️</div>
+      <span>Lộ trình</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('progress')">
+      <div class="nav-item-icon">📈</div>
+      <span>Tiến độ</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Monitoring</div>
+    <div class="nav-item" onclick="switchPage('monitoring')">
+      <div class="nav-item-icon">🚨</div>
+      <span>Risk Detection</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('intervention')">
+      <div class="nav-item-icon">💉</div>
+      <span>Intervention</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Quản lý</div>
+    <div class="nav-item" onclick="switchPage('teacher')">
+      <div class="nav-item-icon">👨‍🏫</div>
+      <span>Giáo viên</span>
+    </div>
+    <div class="nav-item" onclick="switchPage('admin')">
+      <div class="nav-item-icon">⚙️</div>
+      <span>Admin</span>
+    </div>
+  </div>
+
+  <div style="flex: 1;"></div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Hệ thống</div>
+    <div style="padding: 12px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+      <div><strong>Trạng thái:</strong> <span class="status-badge" style="font-size: 10px;">✓ Online</span></div>
+      <div style="margin-top: 8px;">Đại học Trà Vinh<br/>MSSV: 110122008</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     MAIN CONTAINER
+════════════════════════════════════════════════════ -->
+<div class="main-container">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1 class="page-title" id="pageTitle">📊 Dashboard</h1>
+      <div class="page-subtitle" id="pageSubtitle">Tổng quan hệ thống học tập thích ứng</div>
+    </div>
+    <div class="header-right">
+      <div class="time-widget">
+        <span id="currentTime">--:--:--</span>
+        <span style="color: var(--text-muted);">|</span>
+        <span id="currentDate">--/--/----</span>
+      </div>
+      <div class="status-badge" id="apiStatus">
+        <div class="status-dot"></div>
+        Kiểm tra kết nối...
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content">
+    
+    <!-- ═══════════════════════════════════════════
+         DASHBOARD PAGE
+    ═══════════════════════════════════════════ -->
+    <div class="page active" id="dashboard">
+      <div class="grid grid-4">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-students">8</div>
+          <div class="stat-label">Sinh viên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-content">25</div>
+          <div class="stat-label">Nội dung</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-paths">8</div>
+          <div class="stat-label">Lộ trình</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-atrisk">4</div>
+          <div class="stat-label">Nguy cơ cao</div>
+        </div>
+      </div>
+
+      <!-- Multi-Agent System Status -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🤖 Multi-Agent System Status</div>
+            <div class="card-subtitle">Trạng thái hoạt động của các tác nhân AI</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px;">
+          <div class="agent-item online">
+            <div class="agent-icon">📊</div>
+            <div class="agent-info">
+              <div class="agent-name">Student Modeling Agent</div>
+              <div class="agent-desc">BKT Mastery Estimation</div>
+            </div>
+            <div class="agent-status">Online</div>
+          </div>
+
+          <div class="agent-item online">
+            <div class="agent-icon">🎯</div>
+            <div class="agent-info">
+              <div class="agent-name">Recommendation Agent</div>
+              <div class="agent-desc">Content Personalization</div>
+            </div>
+            <div class="agent-status">Online</div>
+          </div>
+
+          <div class="agent-item online">
+            <div class="agent-icon">🗺️</div>
+            <div class="agent-info">
+              <div class="agent-name">Planning Agent</div>
+              <div class="agent-desc">Greedy Scheduling</div>
+            </div>
+            <div class="agent-status">Online</div>
+          </div>
+
+          <div class="agent-item online">
+            <div class="agent-icon">🚨</div>
+            <div class="agent-info">
+              <div class="agent-name">Monitoring Agent</div>
+              <div class="agent-desc">Risk Detection</div>
+            </div>
+            <div class="agent-status">Online</div>
+          </div>
+
+          <div class="agent-item online">
+            <div class="agent-icon">💉</div>
+            <div class="agent-info">
+              <div class="agent-name">Intervention Agent</div>
+              <div class="agent-desc">Root Cause Analysis</div>
+            </div>
+            <div class="agent-status">Online</div>
+          </div>
+
+          <div class="agent-item">
+            <div class="agent-icon">✨</div>
+            <div class="agent-info">
+              <div class="agent-name">Gemini AI</div>
+              <div class="agent-desc">Adaptive Quiz Generation</div>
+            </div>
+            <div class="agent-status offline">Offline</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Distribution -->
+      <div class="grid grid-2 mt-24">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 Risk Distribution</div>
+              <div class="card-subtitle">Phân bố nguy cơ học tập</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px;">
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--danger);">4</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">🔴 Cao</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--warning);">0</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">🟡 Trung bình</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+              <div style="font-size: 28px; font-weight: 700; color: var(--success);">4</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">🟢 Thấp</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📚 Knowledge Base</div>
+              <div class="card-subtitle">Nguồn tài liệu hệ thống</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-around;">
+            <div style="text-align: center;">
+              <div style="font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">25</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">📄 Tài liệu</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">32</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">🔗 Đoạn văn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         STUDENT PAGE
+    ═══════════════════════════════════════════ -->
+    <div class="page" id="student">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">👤 Student Dashboard</div>
+            <div class="card-subtitle">Quản lý và theo dõi sinh viên – BKT Mastery</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="loadStudentData(1001)">🔄 Làm mới</button>
+        </div>
+
+        <!-- Sub-tabs for Student -->
+        <div style="display: flex; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <button class="btn btn-sm" style="background: none; border: none; color: var(--primary-light); border-bottom: 2px solid var(--primary); padding-bottom: 0;" onclick="switchStudentTab('progress')">📊 Progress</button>
+          <button class="btn btn-sm" style="background: none; border: none; color: var(--text-secondary); padding-bottom: 0;" onclick="switchStudentTab('quiz')">🧠 Quiz AI</button>
+          <button class="btn btn-sm" style="background: none; border: none; color: var(--text-secondary); padding-bottom: 0;" onclick="switchStudentTab('recommendations')">💡 Recommendations</button>
+        </div>
+
+        <!-- Progress Tab -->
+        <div id="student-progress" style="display: block;">
+          <div style="margin-bottom: 20px;">
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📊 Skill Mastery Levels</div>
+            <div id="student-progress-content"></div>
+          </div>
+          <div style="padding: 16px; background: var(--bg-secondary); border-radius: var(--radius-lg); border-left: 4px solid var(--warning);">
+            <div style="font-weight: 600; margin-bottom: 12px;">⚠️ Risk Alert</div>
+            <div id="student-risk-content"></div>
+          </div>
+        </div>
+
+        <!-- Quiz Tab (hidden by default) -->
+        <div id="student-quiz" style="display: none;">
+          <div id="student-quiz-content"></div>
+        </div>
+
+        <!-- Recommendations Tab (hidden by default) -->
+        <div id="student-recommendations" style="display: none;">
+          <div id="student-recommendations-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         OTHER PAGES (Placeholders)
+    ═══════════════════════════════════════════ -->
+    <div class="page" id="quiz">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧠 Quiz AI Thích ứng</div>
+        </div>
+        <p>Quiz AI generator interface sẽ được phát triển...</p>
+      </div>
+    </div>
+
+    <div class="page" id="planning">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗺️ Learning Path Planning</div>
+        </div>
+        <p>Planning agent sẽ tối ưu hóa lộ trình học tập...</p>
+      </div>
+    </div>
+
+    <div class="page" id="progress">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 Learning Progress</div>
+        </div>
+        <p>Tiến độ học tập toàn hệ thống...</p>
+      </div>
+    </div>
+
+    <div class="page" id="monitoring">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚨 Risk Monitoring</div>
+        </div>
+        <p>Monitoring agent phát hiện nguy cơ học tập...</p>
+      </div>
+    </div>
+
+    <div class="page" id="intervention">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💉 Intervention Strategies</div>
+        </div>
+        <p>Intervention agent đề xuất can thiệp...</p>
+      </div>
+    </div>
+
+    <div class="page" id="teacher">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👨‍🏫 Teacher Portal</div>
+        </div>
+        <p>Giao diện giáo viên quản lý nội dung...</p>
+      </div>
+    </div>
+
+    <div class="page" id="admin">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚙️ Admin Dashboard</div>
+        </div>
+        <p>Cấu hình hệ thống và quản lý người dùng...</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+const API = 'http://localhost:8002/api';
+
+// Initialize clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('currentTime').textContent = now.toLocaleTimeString('vi-VN');
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('vi-VN');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Check API status
+async function checkApiStatus() {
+  try {
+    const res = await fetch(API.replace('/api', '/health'));
+    if (res.ok) {
+      document.getElementById('apiStatus').innerHTML = '<div class="status-dot"></div> API Online';
+      document.getElementById('apiStatus').classList.remove('offline');
+    } else {
+      document.getElementById('apiStatus').innerHTML = '<div class="status-dot"></div> API Offline';
+      document.getElementById('apiStatus').classList.add('offline');
+    }
+  } catch (e) {
+    document.getElementById('apiStatus').innerHTML = '<div class="status-dot"></div> API Offline';
+    document.getElementById('apiStatus').classList.add('offline');
+  }
+}
+checkApiStatus();
+setInterval(checkApiStatus, 5000);
+
+// Page Navigation
+function switchPage(pageName, navItem) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show selected page
+  document.getElementById(pageName).classList.add('active');
+  // Update nav items
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  if (navItem) {
+    navItem.classList.add('active');
+  } else {
+    // Try to find the matching nav item
+    const navItems = document.querySelectorAll('.nav-item');
+    for (let item of navItems) {
+      if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + pageName + "'")) {
+        item.classList.add('active');
+        break;
+      }
+    }
+  }
+  
+  // Update header
+  const titles = {
+    dashboard: ['📊 Dashboard', 'Tổng quan hệ thống học tập thích ứng'],
+    student: ['👥 Sinh viên', 'Quản lý và theo dõi sinh viên'],
+    quiz: ['🧠 Quiz AI', 'Tạo quiz thích ứng dựa trên AI'],
+    planning: ['🗺️ Lộ trình', 'Lập kế hoạch học tập cá nhân hóa'],
+    progress: ['📈 Tiến độ', 'Theo dõi tiến độ học tập'],
+    monitoring: ['🚨 Risk Monitoring', 'Phát hiện nguy cơ học tập'],
+    intervention: ['💉 Intervention', 'Đề xuất can thiệp kịp thời'],
+    teacher: ['👨‍🏫 Giáo viên', 'Quản lý nội dung và khóa học'],
+    admin: ['⚙️ Admin', 'Quản lý hệ thống']
+  };
+  
+  if (titles[pageName]) {
+    document.getElementById('pageTitle').textContent = titles[pageName][0];
+    document.getElementById('pageSubtitle').textContent = titles[pageName][1];
+  }
+  
+  // Load data if needed
+  if (pageName === 'student') {
+    loadStudentData(1001);
+  }
+}
+
+// Student Tab Switching
+function switchStudentTab(tabName) {
+  document.getElementById('student-progress').style.display = 'none';
+  document.getElementById('student-quiz').style.display = 'none';
+  document.getElementById('student-recommendations').style.display = 'none';
+  document.getElementById('student-' + tabName).style.display = 'block';
+}
+
+// Load Student Data
+async function loadStudentData(studentId) {
+  try {
+    const [stateRes, riskRes, recRes] = await Promise.all([
+      fetch(`${API}/students/${studentId}/state`),
+      fetch(`${API}/students/${studentId}/risk`),
+      fetch(`${API}/students/${studentId}/recommend`)
+    ]);
+
+    const state = await stateRes.json();
+    const risk = await riskRes.json();
+    const rec = await recRes.json();
+
+    renderStudentProgress(state.skill_mastery || []);
+    renderStudentRisk(risk);
+    renderStudentQuiz(studentId);
+    renderStudentRecommendations(rec.recommendations || []);
+  } catch (e) {
+    console.error('Error loading student data:', e);
+  }
+}
+
+// Render Progress
+function renderStudentProgress(skills) {
+  const html = skills.map(s => `
+    <div style="margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 13px; font-weight: 600;">${s.skill_id}</span>
+        <span style="color: var(--primary-light); font-weight: 700;">${((s.p_mastery || 0) * 100).toFixed(1)}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: ${(s.p_mastery || 0) * 100}%"></div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('student-progress-content').innerHTML = html || '<p>No skill data</p>';
+}
+
+// Render Risk
+function renderStudentRisk(riskData) {
+  const riskLevel = riskData.risk_level || 'LOW';
+  const riskColor = { HIGH: 'var(--danger)', MEDIUM: 'var(--warning)', LOW: 'var(--success)' }[riskLevel] || 'var(--text-muted)';
+  const riskEmoji = { HIGH: '🔴', MEDIUM: '🟡', LOW: '🟢' }[riskLevel];
+  const riskLabel = { HIGH: 'Nguy cơ cao', MEDIUM: 'Nguy cơ trung bình', LOW: 'Ổn định' }[riskLevel];
+
+  const html = `
+    <div style="color: ${riskColor}; font-weight: 600; margin-bottom: 12px;">${riskEmoji} ${riskLabel}</div>
+    ${riskData.at_risk_skills?.length ? `
+      <div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Kỹ năng cần chú ý:</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          ${riskData.at_risk_skills.map(s => `<span class="badge badge-warning">${s}</span>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+  document.getElementById('student-risk-content').innerHTML = html;
+}
+
+// Render Quiz Form
+function renderStudentQuiz(studentId) {
+  const html = `
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 13px;">📖 Chủ đề</label>
+          <input type="text" id="quiz-topic" placeholder="VD: SOA, RESTful API, Microservices..." style="width: 100%; padding: 10px 14px;">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 13px;">❓ Số câu: <span id="q-num" style="color: var(--primary-light);">10</span></label>
+          <input type="range" id="quiz-num" min="5" max="20" value="10" oninput="document.getElementById('q-num').textContent=this.value" style="width: 100%; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+            <span>5</span><span>20</span>
+          </div>
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 13px;">🗄️ Nguồn</label>
+          <select id="quiz-source" style="width: 100%; padding: 10px 14px;">
+            <option value="auto">🔄 Tự động</option>
+            <option value="docs">📄 Chỉ tài liệu</option>
+            <option value="urls">🌐 Chỉ URL</option>
+          </select>
+        </div>
+        <button class="btn btn-accent btn-lg" style="width: 100%;" onclick="startStudentQuiz(${studentId})">🚀 Bắt đầu Quiz</button>
+      </div>
+      <div style="padding: 20px; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+        <div style="font-weight: 600; margin-bottom: 12px;">💡 Quiz AI Thích ứng</div>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">Quiz được tạo bởi Gemini AI dựa trên kiến thức kho tri thức hệ thống. Độ khó và nội dung tự động điều chỉnh theo mức độ của bạn.</p>
+        <div style="padding: 12px; background: var(--bg-primary); border-left: 3px solid var(--primary); border-radius: var(--radius); font-size: 12px;">
+          <strong>Bloom Taxonomy:</strong><br/>
+          Hiểu → Áp dụng → Phân tích → Đánh giá
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('student-quiz-content').innerHTML = html;
+}
+
+// Render Recommendations
+function renderStudentRecommendations(recs) {
+  const html = recs.map((rec, i) => `
+    <div style="padding: 16px; background: var(--bg-secondary); border-radius: var(--radius-lg); margin-bottom: 12px; border-left: 4px solid var(--primary);">
+      <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+          <div style="font-weight: 600; margin-bottom: 6px;">${i + 1}. ${rec.title || 'Recommendation'}</div>
+          <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">${rec.description || rec.explanation || ''}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('student-recommendations-content').innerHTML = html || '<p style="color: var(--text-muted);">No recommendations yet</p>';
+}
+
+function startStudentQuiz(studentId) {
+  alert('Quiz generation feature coming soon!');
+}
+
+// Initialize
+window.addEventListener('load', () => {
+  switchPage('dashboard');
+});
+</script>
+
+</body>
+</html>

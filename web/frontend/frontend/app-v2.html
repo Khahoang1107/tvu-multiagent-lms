@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVU Multi-Agent LMS – Hệ thống cá nhân hóa thích ứng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003d7a;
+  --primary-light: #0066cc;
+  --accent: #ffc107;
+  --accent-light: #ffda47;
+  --success: #26c281;
+  --warning: #f39c12;
+  --danger: #e74c3c;
+  --info: #3498db;
+  --bg-primary: #0a0e12;
+  --bg-secondary: #0f1419;
+  --bg-tertiary: #1a2332;
+  --bg-hover: #152a3f;
+  --surface: #0d1117;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e6ed;
+  --text-muted: #a8b3c1;
+  --text-dim: #7a8594;
+  --border: rgba(255,255,255,0.08);
+  --radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --sidebar-width: 280px;
+  --header-height: 72px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* LAYOUT */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  overflow-y: auto;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+}
+
+.main-container {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  height: var(--header-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  background: var(--bg-primary);
+}
+
+/* SIDEBAR */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo-text .title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.logo-text .subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.role-badge {
+  display: inline-block;
+  background: rgba(255,193,7,0.1);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.nav-section {
+  padding: 16px 12px;
+  margin-bottom: 8px;
+}
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(0,102,204,0.15), rgba(255,193,7,0.1));
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding-left: 13px;
+}
+
+.nav-item-icon {
+  font-size: 18px;
+}
+
+/* HEADER */
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px;
+  border-right: 1px solid var(--border);
+  text-align: right;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-logout {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0,102,204,0.2);
+}
+
+/* PAGES & CARDS */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.card:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 24px rgba(0,102,204,0.2);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* COMPONENTS */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.table th {
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+
+.table tr:hover {
+  background: var(--bg-secondary);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0,102,204,0.2);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-danger { background: rgba(231,76,60,0.15); color: var(--danger); }
+.badge-warning { background: rgba(243,156,18,0.15); color: var(--warning); }
+.badge-success { background: rgba(38,194,129,0.15); color: var(--success); }
+.badge-info { background: rgba(52,152,219,0.15); color: var(--info); }
+
+input, select, textarea {
+  font-family: inherit;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  width: 100%;
+  transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary-light);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,102,204,0.15);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.alert-danger { background: rgba(231,76,60,0.1); border: 1px solid var(--danger); color: var(--danger); }
+.alert-success { background: rgba(38,194,129,0.1); border: 1px solid var(--success); color: var(--success); }
+.alert-info { background: rgba(52,152,219,0.1); border: 1px solid var(--info); color: var(--info); }
+
+.hidden { display: none !important; }
+.mt-24 { margin-top: 24px; }
+.mb-16 { margin-bottom: 16px; }
+
+/* LOGIN PAGE */
+.login-modal {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary), var(--bg-primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.login-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.role-tab {
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.role-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.role-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-color: var(--primary-light);
+  color: white;
+}
+
+/* ROLE-SPECIFIC STYLES */
+.student-theme .logo-icon { background: linear-gradient(135deg, #0066cc, #00d4ff); }
+.teacher-theme .logo-icon { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+.admin-theme .logo-icon { background: linear-gradient(135deg, #dc2626, #f97316); }
+
+@media (max-width: 768px) {
+  :root { --sidebar-width: 0; }
+  .sidebar { transform: translateX(-100%); }
+  .main-container { margin-left: 0; }
+  .content { padding: 16px; }
+  .grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="login-modal" id="loginModal">
+  <div class="login-content">
+    <div class="login-header">
+      <div class="login-logo">🎓</div>
+      <h1 class="login-title">TVU LMS</h1>
+      <p class="login-subtitle">Hệ thống cá nhân hóa thích ứng</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="switchRole('student')">👥 SV</button>
+      <button class="role-tab" onclick="switchRole('teacher')">👨‍🏫 GV</button>
+      <button class="role-tab" onclick="switchRole('admin')">⚙️ Admin</button>
+    </div>
+
+    <div id="loginAlert" class="alert alert-danger hidden"></div>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Tên đăng nhập</label>
+        <input type="text" id="username" placeholder="Nhập username" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 24px;">Đăng nhập</button>
+    </form>
+
+    <div style="background: rgba(255,193,7,0.05); border: 1px solid rgba(255,193,7,0.15); border-radius: 10px; padding: 12px; font-size: 11px; color: var(--text-muted);">
+      <strong style="color: var(--accent); display: block; margin-bottom: 8px;">📝 Demo Accounts:</strong>
+      <div>👥 <strong>Sinh viên:</strong> sv001 / 123456</div>
+      <div>👨‍🏫 <strong>Giáo viên:</strong> gv001 / 123456</div>
+      <div>⚙️ <strong>Admin:</strong> admin / 123456</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP CONTAINER -->
+<div class="app-container" id="appContainer" style="display: none;">
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">
+        <div class="title">TVU LMS</div>
+        <div class="subtitle">Multi-Agent</div>
+        <div class="role-badge" id="roleBadge">Sinh viên</div>
+      </div>
+    </div>
+
+    <!-- STUDENT MENU -->
+    <div id="studentMenu">
+      <div class="nav-section">
+        <div class="nav-section-label">Tổng quan</div>
+        <div class="nav-item active" onclick="switchPage('dashboard')">
+          <span class="nav-item-icon">📊</span>
+          <span>Dashboard</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Học tập</div>
+        <div class="nav-item" onclick="switchPage('quiz')">
+          <span class="nav-item-icon">🧠</span>
+          <span>Quiz AI Thích ứng</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('planning')">
+          <span class="nav-item-icon">🗺️</span>
+          <span>Lộ trình cá nhân</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('progress')">
+          <span class="nav-item-icon">📈</span>
+          <span>Tiến độ học tập</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Theo dõi</div>
+        <div class="nav-item" onclick="switchPage('alerts')">
+          <span class="nav-item-icon">🚨</span>
+          <span>Thông báo cảnh báo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHER MENU -->
+    <div id="teacherMenu" style="display: none;">
+      <div class="nav-section">
+        <div class="nav-section-label">Tổng quan</div>
+        <div class="nav-item active" onclick="switchPage('dashboard')">
+          <span class="nav-item-icon">📊</span>
+          <span>Dashboard Lớp</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Quản lý</div>
+        <div class="nav-item" onclick="switchPage('students')">
+          <span class="nav-item-icon">👥</span>
+          <span>Quản lý Sinh viên</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('content')">
+          <span class="nav-item-icon">📚</span>
+          <span>Tài liệu & Nội dung</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoring</div>
+        <div class="nav-item" onclick="switchPage('monitoring')">
+          <span class="nav-item-icon">🚨</span>
+          <span>SV Nguy cơ cao</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('intervention')">
+          <span class="nav-item-icon">💉</span>
+          <span>Phê duyệt Can thiệp</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Báo cáo</div>
+        <div class="nav-item" onclick="switchPage('reports')">
+          <span class="nav-item-icon">📋</span>
+          <span>Báo cáo lớp học</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN MENU -->
+    <div id="adminMenu" style="display: none;">
+      <div class="nav-section">
+        <div class="nav-section-label">Tổng quan</div>
+        <div class="nav-item active" onclick="switchPage('dashboard')">
+          <span class="nav-item-icon">📊</span>
+          <span>Dashboard Hệ thống</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Quản trị</div>
+        <div class="nav-item" onclick="switchPage('accounts')">
+          <span class="nav-item-icon">👤</span>
+          <span>Quản lý Tài khoản</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('courses')">
+          <span class="nav-item-icon">📖</span>
+          <span>Quản lý Môn học</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('users')">
+          <span class="nav-item-icon">👨‍💼</span>
+          <span>Quản lý Người dùng</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Cài đặt</div>
+        <div class="nav-item" onclick="switchPage('settings')">
+          <span class="nav-item-icon">⚙️</span>
+          <span>Cấu hình Hệ thống</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('agents')">
+          <span class="nav-item-icon">🤖</span>
+          <span>Agents & API</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Báo cáo</div>
+        <div class="nav-item" onclick="switchPage('analytics')">
+          <span class="nav-item-icon">📊</span>
+          <span>Phân tích toàn hệ</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Hệ thống</div>
+      <div style="padding: 12px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+        <div><strong>Trạng thái:</strong> <span style="color: var(--success); font-weight: 600;">✓ Online</span></div>
+        <div style="margin-top: 8px;">Đại học Trà Vinh<br><strong id="sidebarEmail">--</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h1 class="page-title" id="pageTitle">📊 Dashboard</h1>
+        <div class="page-subtitle" id="pageSubtitle">Tổng quan</div>
+      </div>
+      <div class="header-right">
+        <div class="user-info">
+          <div class="user-name" id="headerUserName">Người dùng</div>
+          <div class="user-role" id="headerUserRole">--</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">🚪 Đăng xuất</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      
+      <!-- ═══════════════════════════════════════════
+           STUDENT PAGES
+      ═══════════════════════════════════════════ -->
+
+      <!-- STUDENT DASHBOARD -->
+      <div class="page active" id="dashboard-student" style="display: none;">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Môn học</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="masteryPercentage">65%</div>
+            <div class="stat-label">Thành thạo</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Nguy cơ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Quiz hoàn thành</div>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📚 Môn học của bạn</div>
+              <div class="card-subtitle">Danh sách các môn học đang tham gia</div>
+            </div>
+          </div>
+          <div id="studentCourses" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;"></div>
+        </div>
+
+        <div class="card mt-24">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧠 Tình trạng thành thạo</div>
+              <div class="card-subtitle">Kiến thức của bạn theo Bayesian Knowledge Tracing</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Kỹ năng (LO)</th>
+                <th>Thành thạo</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="masteryTable">
+              <tr>
+                <td>Service Architecture Basics</td>
+                <td>75%</td>
+                <td><span class="badge badge-success">Tốt</span></td>
+              </tr>
+              <tr>
+                <td>Database Design</td>
+                <td>35%</td>
+                <td><span class="badge badge-danger">Cần hỗ trợ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STUDENT QUIZ -->
+      <div class="page" id="quiz-student" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧠 Quiz AI Thích ứng</div>
+              <div class="card-subtitle">Bài tập được tạo dựa trên trình độ của bạn</div>
+            </div>
+          </div>
+          <div id="studentQuizList" style="display: grid; gap: 16px;"></div>
+        </div>
+      </div>
+
+      <!-- STUDENT PLANNING -->
+      <div class="page" id="planning-student" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🗺️ Lộ trình cá nhân hóa</div>
+              <div class="card-subtitle">Kế hoạch học tập được tối ưu cho bạn</div>
+            </div>
+          </div>
+          <div id="studentPlanning" style="padding: 20px; text-align: center; color: var(--text-muted);">
+            ⏳ Đang tải lộ trình từ Planning Agent...
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT PROGRESS -->
+      <div class="page" id="progress-student" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 Tiến độ học tập</div>
+              <div class="card-subtitle">Theo dõi sự tiến triển của bạn</div>
+            </div>
+          </div>
+          <div style="height: 400px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+            📊 Biểu đồ tiến độ sẽ hiển thị ở đây
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT ALERTS -->
+      <div class="page" id="alerts-student" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚨 Thông báo & Cảnh báo</div>
+              <div class="card-subtitle">Những điều cần lưu ý về học tập của bạn</div>
+            </div>
+          </div>
+          <div id="alertsList" style="display: grid; gap: 12px;"></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           TEACHER PAGES
+      ═══════════════════════════════════════════ -->
+
+      <!-- TEACHER DASHBOARD -->
+      <div class="page" id="dashboard-teacher" style="display: none;">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="stat-value">45</div>
+            <div class="stat-label">Sinh viên</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Nguy cơ cao</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">28</div>
+            <div class="stat-label">Hoàn thành quiz</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">89%</div>
+            <div class="stat-label">Completion rate</div>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚨 Sinh viên nguy cơ cao</div>
+              <div class="card-subtitle">Những sinh viên cần được can thiệp ngay</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tên SV</th>
+                <th>Nguy cơ</th>
+                <th>Kỹ năng yếu</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="riskStudents">
+              <tr>
+                <td>Trần Văn A</td>
+                <td><span class="badge badge-danger">Cao</span></td>
+                <td>Database Design</td>
+                <td><button class="btn btn-primary" onclick="approveIntervention(1001)">Can thiệp</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEACHER STUDENTS -->
+      <div class="page" id="students-teacher" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👥 Quản lý Sinh viên</div>
+              <div class="card-subtitle">Xem thông tin chi tiết từng sinh viên</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Mã SV</th>
+                <th>Tên sinh viên</th>
+                <th>Email</th>
+                <th>BKT Mastery</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="studentsList">
+              <tr>
+                <td>1001</td>
+                <td>Nguyễn Văn A</td>
+                <td>sv001@tvu.edu.vn</td>
+                <td>72%</td>
+                <td><span class="badge badge-success">Bình thường</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEACHER CONTENT -->
+      <div class="page" id="content-teacher" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📚 Quản lý Tài liệu</div>
+              <div class="card-subtitle">Upload và quản lý tài liệu học tập</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Tên tài liệu</label>
+            <input type="text" placeholder="Nhập tên tài liệu" id="docTitle">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Loại tài liệu</label>
+            <select id="docType">
+              <option value="">-- Chọn loại --</option>
+              <option value="slide">Slide giảng dạy</option>
+              <option value="exercise">Bài tập</option>
+              <option value="reference">Tài liệu tham khảo</option>
+              <option value="case">Case study</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Liên kết/File</label>
+            <input type="text" placeholder="URL hoặc tên file">
+          </div>
+
+          <button class="btn btn-primary" onclick="uploadContent()">📤 Upload tài liệu</button>
+
+          <div class="card mt-24">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📋 Tài liệu đã upload</div>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tên tài liệu</th>
+                  <th>Loại</th>
+                  <th>Ngày upload</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Slide SOA - Lecture 01</td>
+                  <td><span class="badge badge-info">Slide</span></td>
+                  <td>2024-05-20</td>
+                  <td><button class="btn btn-secondary">Xóa</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEACHER MONITORING -->
+      <div class="page" id="monitoring-teacher" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚨 Phát hiện Nguy cơ</div>
+              <div class="card-subtitle">Danh sách sinh viên có nguy cơ cao</div>
+            </div>
+          </div>
+          <div style="height: 400px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+            ⚠️ Danh sách sinh viên nguy cơ sẽ hiển thị ở đây
+          </div>
+        </div>
+      </div>
+
+      <!-- TEACHER INTERVENTION -->
+      <div class="page" id="intervention-teacher" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">💉 Phê duyệt Can thiệp</div>
+              <div class="card-subtitle">Duyệt các can thiệp được gợi ý bởi AI</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Sinh viên</th>
+                <th>Vấn đề</th>
+                <th>Gợi ý can thiệp</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="interventionTable">
+              <tr>
+                <td>Trần Văn A</td>
+                <td>Không nắm vững Database Design</td>
+                <td>Dạy lại + bài tập thêm</td>
+                <td>
+                  <button class="btn btn-primary btn-sm" onclick="approveIntervention()">✓ Phê duyệt</button>
+                  <button class="btn btn-secondary btn-sm">✗ Từ chối</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEACHER REPORTS -->
+      <div class="page" id="reports-teacher" style="display: none;">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📊 Thống kê Quiz</div>
+              </div>
+            </div>
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+              📈 Biểu đồ thống kê sẽ hiển thị ở đây
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📈 Phân bố thành thạo</div>
+              </div>
+            </div>
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+              📊 Biểu đồ phân bố sẽ hiển thị ở đây
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           ADMIN PAGES
+      ═══════════════════════════════════════════ -->
+
+      <!-- ADMIN DASHBOARD -->
+      <div class="page" id="dashboard-admin" style="display: none;">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="stat-value">250</div>
+            <div class="stat-label">Tổng sinh viên</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">45</div>
+            <div class="stat-label">Giáo viên</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">15</div>
+            <div class="stat-label">Môn học</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Uptime hệ thống</div>
+          </div>
+        </div>
+
+        <div class="card mt-24">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🤖 Trạng thái Agents</div>
+              <div class="card-subtitle">Tình trạng của tất cả AI agents</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Trạng thái</th>
+                <th>CPU</th>
+                <th>Memory</th>
+                <th>Last updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Student Modeling Agent</td>
+                <td><span class="badge badge-success">Online</span></td>
+                <td>12%</td>
+                <td>256MB</td>
+                <td>2024-05-28 14:32</td>
+              </tr>
+              <tr>
+                <td>Recommendation Agent</td>
+                <td><span class="badge badge-success">Online</span></td>
+                <td>8%</td>
+                <td>128MB</td>
+                <td>2024-05-28 14:32</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN ACCOUNTS -->
+      <div class="page" id="accounts-admin" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👤 Quản lý Tài khoản</div>
+              <div class="card-subtitle">Tạo, xóa, sửa tài khoản người dùng</div>
+            </div>
+            <button class="btn btn-primary" onclick="showAddUserForm()">➕ Thêm tài khoản mới</button>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tên đăng nhập</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="accountsTable">
+              <tr>
+                <td>sv001</td>
+                <td>sv001@tvu.edu.vn</td>
+                <td><span class="badge badge-info">Student</span></td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td><button class="btn btn-secondary btn-sm">Sửa</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN COURSES -->
+      <div class="page" id="courses-admin" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📖 Quản lý Môn học</div>
+              <div class="card-subtitle">Quản lý các khóa học</div>
+            </div>
+            <button class="btn btn-primary" onclick="showAddCourseForm()">➕ Thêm môn mới</button>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Mã môn</th>
+                <th>Tên môn</th>
+                <th>Giáo viên</th>
+                <th>Sinh viên</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTable">
+              <tr>
+                <td>SOA</td>
+                <td>Service Oriented Architecture</td>
+                <td>TS. Lê Văn X</td>
+                <td>45</td>
+                <td><button class="btn btn-secondary btn-sm">Sửa</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN USERS -->
+      <div class="page" id="users-admin" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👨‍💼 Quản lý Người dùng</div>
+              <div class="card-subtitle">Xem toàn bộ người dùng hệ thống</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tên</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr>
+                <td>Nguyễn Văn A</td>
+                <td>sv001@tvu.edu.vn</td>
+                <td>Student</td>
+                <td>2024-01-15</td>
+                <td><span class="badge badge-success">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN SETTINGS -->
+      <div class="page" id="settings-admin" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚙️ Cấu hình Hệ thống</div>
+              <div class="card-subtitle">Tùy chỉnh cài đặt toàn hệ</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tên trường đại học</label>
+            <input type="text" value="Đại học Trà Vinh">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email hỗ trợ</label>
+            <input type="email" value="support@tvu.edu.vn">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Giờ bắt đầu & kết thúc học tập</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <input type="time" value="07:00">
+              <input type="time" value="22:00">
+            </div>
+          </div>
+
+          <button class="btn btn-primary">💾 Lưu cài đặt</button>
+        </div>
+      </div>
+
+      <!-- ADMIN AGENTS -->
+      <div class="page" id="agents-admin" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🤖 Quản lý Agents & API</div>
+              <div class="card-subtitle">Cấu hình và giám sát các agents</div>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Endpoint</th>
+                <th>Port</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>StudentModel</td>
+                <td>localhost:8000/api/students</td>
+                <td>8000</td>
+                <td><span class="badge badge-success">Running</span></td>
+                <td><button class="btn btn-secondary btn-sm">Config</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN ANALYTICS -->
+      <div class="page" id="analytics-admin" style="display: none;">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📊 Active Users</div>
+              </div>
+            </div>
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+              📈 Biểu đồ active users sẽ hiển thị ở đây
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📈 System Performance</div>
+              </div>
+            </div>
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+              📊 Performance graph sẽ hiển thị ở đây
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMON DASHBOARD PAGE (Hiển thị cho tất cả roles) -->
+      <div class="page active" id="dashboard">
+        <!-- Sẽ được thay thế bằng role-specific dashboard -->
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═════════════════════════════════════════════════════════════
+// GLOBAL STATE
+// ═════════════════════════════════════════════════════════════
+
+let currentRole = 'student';
+let currentUser = null;
+const API_URL = 'http://localhost:8001/api';
+
+const demoAccounts = {
+  student: { username: 'sv001', password: '123456', name: 'Nguyễn Văn A', email: 'sv001@tvu.edu.vn', role: 'student', id: '1001' },
+  teacher: { username: 'gv001', password: '123456', name: 'TS. Lê Văn X', email: 'gv001@tvu.edu.vn', role: 'teacher', id: '2001' },
+  admin: { username: 'admin', password: '123456', name: 'Quản trị viên', email: 'admin@tvu.edu.vn', role: 'admin', id: '9001' }
+};
+
+// ═════════════════════════════════════════════════════════════
+// AUTH
+// ═════════════════════════════════════════════════════════════
+
+function switchRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(tab => tab.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  const account = demoAccounts[currentRole];
+  
+  if (username !== account.username || password !== account.password) {
+    document.getElementById('loginAlert').textContent = '❌ Sai tên đăng nhập hoặc mật khẩu';
+    document.getElementById('loginAlert').classList.remove('hidden');
+    return;
+  }
+
+  currentUser = account;
+  localStorage.setItem('tvu_session', JSON.stringify(currentUser));
+  
+  // Show app
+  document.getElementById('loginModal').style.display = 'none';
+  document.getElementById('appContainer').style.display = 'flex';
+  
+  // Update sidebar based on role
+  updateSidebarMenu();
+  
+  // Show role-specific dashboard
+  showDashboard();
+  
+  // Update header
+  document.getElementById('headerUserName').textContent = currentUser.name;
+  document.getElementById('headerUserRole').textContent = currentUser.role.toUpperCase();
+  document.getElementById('sidebarEmail').textContent = currentUser.email;
+  document.getElementById('roleBadge').textContent = getRoleLabel(currentUser.role);
+}
+
+function getRoleLabel(role) {
+  const labels = { student: '👥 Sinh viên', teacher: '👨‍🏫 Giáo viên', admin: '⚙️ Admin' };
+  return labels[role] || role;
+}
+
+function logout() {
+  localStorage.removeItem('tvu_session');
+  location.reload();
+}
+
+// ═════════════════════════════════════════════════════════════
+// SIDEBAR & NAVIGATION
+// ═════════════════════════════════════════════════════════════
+
+function updateSidebarMenu() {
+  document.getElementById('studentMenu').style.display = currentRole === 'student' ? 'block' : 'none';
+  document.getElementById('teacherMenu').style.display = currentRole === 'teacher' ? 'block' : 'none';
+  document.getElementById('adminMenu').style.display = currentRole === 'admin' ? 'block' : 'none';
+}
+
+function switchPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  
+  // Build role-specific page ID
+  const fullPageId = pageId === 'dashboard' 
+    ? `${pageId}-${currentRole}` 
+    : `${pageId}-${currentRole}`;
+  
+  // Show selected page or generic dashboard
+  const page = document.getElementById(fullPageId) || document.getElementById(pageId);
+  if (page) {
+    page.style.display = 'block';
+  }
+  
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  event.target.closest('.nav-item').classList.add('active');
+  
+  // Update header
+  const pageTitle = event.target.closest('.nav-item').textContent.trim();
+  document.getElementById('pageTitle').textContent = pageTitle;
+}
+
+function showDashboard() {
+  const dashboardId = `dashboard-${currentRole}`;
+  const dashboard = document.getElementById(dashboardId);
+  
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  if (dashboard) dashboard.style.display = 'block';
+  
+  // Update header
+  const titles = {
+    student: '📊 Dashboard - Học tập cá nhân',
+    teacher: '📊 Dashboard - Quản lý lớp',
+    admin: '📊 Dashboard - Hệ thống'
+  };
+  document.getElementById('pageTitle').textContent = titles[currentRole];
+}
+
+// ═════════════════════════════════════════════════════════════
+// PAGE-SPECIFIC FUNCTIONS
+// ═════════════════════════════════════════════════════════════
+
+function uploadContent() {
+  const title = document.getElementById('docTitle').value;
+  alert('✅ Tài liệu "' + title + '" đã được upload thành công');
+}
+
+function approveIntervention(studentId) {
+  alert('✓ Can thiệp cho sinh viên ' + studentId + ' đã được phê duyệt');
+}
+
+function showAddUserForm() {
+  alert('Hiển thị form thêm người dùng mới');
+}
+
+function showAddCourseForm() {
+  alert('Hiển thị form thêm môn học mới');
+}
+
+// ═════════════════════════════════════════════════════════════
+// LOAD STUDENT DATA (Demo)
+// ═════════════════════════════════════════════════════════════
+
+function loadStudentData() {
+  // Load courses
+  const coursesList = document.getElementById('studentCourses');
+  if (coursesList) {
+    coursesList.innerHTML = `
+      <div style="background: var(--bg-secondary); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-weight: 600; color: var(--accent); margin-bottom: 8px;">SOA</div>
+        <div style="font-size: 14px; margin-bottom: 8px;">Service Oriented Architecture</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">👨‍🏫 TS. Lê Văn X • Intermediate</div>
+        <div style="font-size: 12px; color: var(--accent);">→ Bắt đầu học</div>
+      </div>
+      <div style="background: var(--bg-secondary); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-weight: 600; color: var(--accent); margin-bottom: 8px;">DBS</div>
+        <div style="font-size: 14px; margin-bottom: 8px;">Database Systems</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">👨‍🏫 TS. Nguyễn Thị Y • Advanced</div>
+        <div style="font-size: 12px; color: var(--accent);">→ Bắt đầu học</div>
+      </div>
+    `;
+  }
+
+  // Load alerts
+  const alertsList = document.getElementById('alertsList');
+  if (alertsList) {
+    alertsList.innerHTML = `
+      <div class="alert alert-danger">
+        🚨 <strong>Database Design:</strong> Bạn đang trong tình trạng nguy cơ cao. Hãy hoàn thành các bài tập về thiết kế CSDL.
+      </div>
+      <div class="alert alert-info">
+        ℹ️ <strong>Gợi ý:</strong> Bạn nên xem lại slide "Database Normalization" trước khi làm bài tập tiếp theo.
+      </div>
+    `;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════
+// INIT
+// ═════════════════════════════════════════════════════════════
+
+window.onload = function() {
+  const session = localStorage.getItem('tvu_session');
+  if (session) {
+    currentUser = JSON.parse(session);
+    currentRole = currentUser.role;
+    document.getElementById('loginModal').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'flex';
+    updateSidebarMenu();
+    showDashboard();
+    document.getElementById('headerUserName').textContent = currentUser.name;
+    document.getElementById('headerUserRole').textContent = currentUser.role.toUpperCase();
+    document.getElementById('sidebarEmail').textContent = currentUser.email;
+    document.getElementById('roleBadge').textContent = getRoleLabel(currentUser.role);
+    
+    if (currentRole === 'student') {
+      loadStudentData();
+    }
+  }
+};
+</script>
+</body>
+</html>

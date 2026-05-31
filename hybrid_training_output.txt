@@ -1,0 +1,120 @@
+﻿python : Traceback (most recent call last):
+At line:1 char:1
++ python scale_data_and_train_hybrid.py 2>&1 | Out-File -FilePath hybri ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Multi-Agent\scale_data_and_train_hybrid.py", line 174, in train_dkt
+    metrics_dkt = model_dkt.evaluate(df_test)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"D:\Multi-Agent\tvu-multiagent-lms\knowledge_tracing\models\dkt_model.py", 
+line 245, in evaluate
+
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ                                                                    Γòæ
+Γòæ             SCALE DATA + TRAIN HYBRID MODEL (BKT + DKT)            Γòæ
+Γòæ                                                                    Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+======================================================================
+  STEP 1: Scale Data (10x)
+======================================================================
+[1.1] Loading original data: D:\Multi-Agent\tvu-multiagent-lms\data\processed\bkt_sequences.csv
+      Original: 1080 rows, 45 students
+
+[1.2] Scaling by factor 10...
+      ΓåÆ 10800 rows, 449 students
+
+[1.3] Saved ΓåÆ D:\Multi-Agent\tvu-multiagent-lms\data\processed\bkt_sequences_scaled.csv
+
+======================================================================
+  STEP 2: Retrain BKT Model
+======================================================================
+[2.1] Training BKT on scaled data (10800 rows)...
+      Train: 8640 rows (359 students)
+      Test:  2160 rows (90 students)
+
+[2.2] Fitting BKT (n_iter=100)...
+[BKT] Fitting 14 skills, 8,640 records...
+  [OK] hci_KQHT1                    L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] hci_KQHT2                    L0=0.300 T=0.050 G=0.200 S=0.050
+  [OK] hci_KQHT3                    L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] hci_KQHT4                    L0=0.300 T=0.050 G=0.200 S=0.050
+  [OK] hci_KQHT5                    L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] qlda_LO3                     L0=0.300 T=0.250 G=0.200 S=0.100
+  [OK] qlda_LO4                     L0=0.300 T=0.250 G=0.200 S=0.100
+  [OK] qlda_LO5                     L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] soa_LO2                      L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] soa_LO3                      L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] web_LO1                      L0=0.300 T=0.050 G=0.200 S=0.050
+  [OK] web_LO2                      L0=0.300 T=0.250 G=0.200 S=0.050
+  [OK] web_LO3                      L0=0.300 T=0.250 G=0.200 S=0.150
+  [OK] web_LO4                      L0=0.300 T=0.250 G=0.200 S=0.050
+
+[2.3] Evaluating BKT...
+
+[BKT] Evaluation:
+   AUC-ROC  : 0.5249  !! CHUA DAT
+   Accuracy : 0.4278
+      AUC-ROC:  0.5249
+      Accuracy: 0.4278
+[OK] Saved params -> D:\Multi-Agent\tvu-multiagent-lms\data\processed\bkt_params_scaled.json
+      Saved ΓåÆ D:\Multi-Agent\tvu-multiagent-lms\data\processed\bkt_params_scaled.json
+
+======================================================================
+  STEP 3: Train DKT Model
+======================================================================
+[3.1] Training DKT on scaled data...
+      Train: 8640 rows
+      Test:  2160 rows
+[DKT] 14 skills | device=cpu | epochs=10
+   Epoch      Train   Val Loss    Val AUC
+  ----------------------------------------
+       1     0.6610     0.6224     0.6195 Γÿà
+       5     0.5008     0.5079     0.6779 Γÿà
+      10     0.4868     0.4958     0.6966 Γÿà
+
+[DKT] Best model restored (val_loss=0.4958)
+
+[3.2] Evaluating DKT...
+      [!] DKT training failed: only length-1 arrays can be converted to Python scalars
+      Using fallback: BKT only
+
+======================================================================
+  STEP 4: Train Hybrid (BKT + DKT Ensemble) Model
+======================================================================
+[4.1] Creating ensemble model...
+      Test set: 2160 rows (90 students)
+
+[4.2] Getting predictions...
+      BKT predictions: 2160 samples
+      Using BKT only (DKT not available)
+
+[4.3] Hybrid Model Performance:
+      AUC-ROC:  0.5088
+      Accuracy: 0.4287
+
+======================================================================
+  STEP 5: Comparison Summary
+======================================================================
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Model          Γöé  AUC-ROC  Γöé  Accuracy Γöé  Status
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  BKT            Γöé    0.5249 Γöé    0.4278 Γöé  Γ£ù NEED IMPROVE
+  DKT            Γöé    N/A    Γöé    N/A    Γöé  (not trained)
+  Hybrid         Γöé    0.5088 Γöé    0.4287 Γöé  Γ£ù NEED IMPROVE
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+[Conclusion]
+  Γ£ù BKT model: AUC=0.5249 < 0.70 target
+
+Γ£ô All steps completed!
+
+    acc = float((yp >= 0.5) == ya.astype(bool))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: only length-1 arrays can be converted to Python scalars
