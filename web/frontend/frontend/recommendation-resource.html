@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học liệu RESTful API</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:#172033; background:#f4f8fa; line-height:1.6; }
+    main { width:min(920px,calc(100% - 32px)); margin:24px auto; background:#fff; border:1px solid #dce5ea; border-radius:8px; overflow:hidden; }
+    header { padding:24px 28px; background:#105b69; color:#fff; }
+    header small { display:block; color:#bfe6ec; font-weight:700; text-transform:uppercase; margin-bottom:5px; }
+    h1 { margin:0; font-size:26px; }
+    h2 { margin:26px 0 10px; font-size:19px; color:#105b69; }
+    .content { padding:4px 28px 30px; }
+    .callout { padding:13px 15px; border-left:4px solid #f59e0b; background:#fff8e8; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .tile { border:1px solid #dce5ea; border-radius:7px; padding:13px; background:#f9fbfc; }
+    .tile strong { color:#105b69; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; }
+    th,td { text-align:left; border:1px solid #dce5ea; padding:9px 11px; vertical-align:top; }
+    th { background:#edf6f8; }
+    code { font-family:Consolas,monospace; background:#edf2f5; padding:2px 5px; border-radius:4px; }
+    pre { padding:16px; overflow:auto; color:#e6edf3; background:#172033; border-radius:7px; line-height:1.5; }
+    ol li, ul li { margin-bottom:6px; }
+    .steps { counter-reset:step; display:grid; gap:10px; }
+    .step { display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start; padding:12px; border:1px solid #dce5ea; border-radius:7px; }
+    .step::before { counter-increment:step; content:counter(step); width:28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:#16889a; font-weight:700; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } header,.content { padding-left:18px; padding-right:18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><small id="kind">Học liệu đề xuất</small><h1 id="title">RESTful API</h1></header>
+    <article class="content" id="content"></article>
+  </main>
+  <script>
+    const lessons = {
+      soa_slide_lo2: {
+        kind: 'Slide bài giảng · Bloom: Understand',
+        title: 'RESTful API Design',
+        html: `<div class="callout"><strong>Mục tiêu:</strong> nhận diện tài nguyên, chọn HTTP method, status code và thiết kế endpoint nhất quán.</div>
+          <h2>1. Tư duy hướng tài nguyên</h2><p>URL biểu diễn <strong>danh từ</strong>, còn HTTP method biểu diễn hành động. Dùng <code>/orders/42</code> thay cho <code>/getOrder?id=42</code>.</p>
+          <div class="grid"><div class="tile"><strong>GET</strong><br>Đọc tài nguyên, không làm thay đổi trạng thái.</div><div class="tile"><strong>POST</strong><br>Tạo tài nguyên mới hoặc gửi một lệnh xử lý.</div><div class="tile"><strong>PUT / PATCH</strong><br>Thay thế toàn bộ / cập nhật một phần.</div><div class="tile"><strong>DELETE</strong><br>Xóa tài nguyên đã xác định.</div></div>
+          <h2>2. Status code thường dùng</h2><table><tr><th>Mã</th><th>Khi dùng</th></tr><tr><td>200 / 201</td><td>Thành công / tạo mới thành công</td></tr><tr><td>204</td><td>Thành công nhưng không trả body</td></tr><tr><td>400 / 422</td><td>Request sai định dạng / dữ liệu không hợp lệ</td></tr><tr><td>401 / 403</td><td>Chưa xác thực / không đủ quyền</td></tr><tr><td>404 / 409</td><td>Không tìm thấy / xung đột trạng thái</td></tr></table>
+          <h2>3. Checklist thiết kế</h2><ul><li>Danh từ số nhiều: <code>/projects</code>, <code>/projects/{id}/tasks</code>.</li><li>Phân trang và lọc bằng query string.</li><li>Response lỗi có mã, thông điệp và chi tiết trường lỗi.</li><li>Version API rõ ràng và tài liệu hóa bằng OpenAPI.</li></ul>`
+      },
+      soa_video_lo2: {
+        kind: 'Bài học trực quan · Bloom: Understand',
+        title: '6 ràng buộc cốt lõi của REST',
+        html: `<div class="callout">Đọc lần lượt sáu cảnh dưới đây như kịch bản video ngắn. Sau mỗi cảnh, tự nêu một ví dụ trong hệ thống LMS.</div><div class="steps"><div class="step"><div><strong>Client–Server</strong><br>Giao diện người dùng và lưu trữ dữ liệu có trách nhiệm tách biệt.</div></div><div class="step"><div><strong>Stateless</strong><br>Mỗi request mang đủ ngữ cảnh xác thực và xử lý; server không phụ thuộc request trước.</div></div><div class="step"><div><strong>Cacheable</strong><br>Response cho biết có được cache hay không để giảm độ trễ và tải server.</div></div><div class="step"><div><strong>Uniform Interface</strong><br>Tài nguyên có URI ổn định, thao tác qua HTTP method và biểu diễn JSON.</div></div><div class="step"><div><strong>Layered System</strong><br>Client không cần biết đang kết nối trực tiếp API hay qua gateway/proxy.</div></div><div class="step"><div><strong>Code on Demand (tùy chọn)</strong><br>Server có thể gửi mã thực thi cho client, nhưng đây không phải ràng buộc bắt buộc.</div></div></div><h2>Câu tự kiểm tra</h2><ol><li>JWT trong mỗi request hỗ trợ ràng buộc nào?</li><li><code>Cache-Control: max-age=300</code> giải quyết vấn đề gì?</li><li>API Gateway thuộc ràng buộc nào?</li></ol>`
+      },
+      soa_assignment_lo2: {
+        kind: 'Bài tập thực hành · Bloom: Apply',
+        title: 'Thiết kế REST API quản lý khóa học',
+        html: `<div class="callout"><strong>Yêu cầu:</strong> thiết kế API cho khóa học, sinh viên đăng ký và bài kiểm tra. Thời gian đề xuất: 45 phút.</div><h2>Nhiệm vụ</h2><ol><li>Liệt kê ba tài nguyên chính và quan hệ giữa chúng.</li><li>Thiết kế endpoint tạo khóa học, xem danh sách, đăng ký học và nộp bài kiểm tra.</li><li>Chọn status code cho các trường hợp thành công, không tìm thấy và đăng ký trùng.</li><li>Viết một response lỗi JSON thống nhất.</li></ol><h2>Mẫu đầu ra</h2><pre>POST /api/courses/soa/enrollments
+{
+  "student_id": "110122008"
+}
+
+201 Created
+{
+  "course_id": "soa",
+  "student_id": "110122008",
+  "status": "enrolled"
+}</pre><h2>Tiêu chí chấm</h2><table><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>URL hướng tài nguyên và nhất quán</td><td>3</td></tr><tr><td>HTTP method và status code đúng</td><td>3</td></tr><tr><td>Request/response rõ ràng</td><td>2</td></tr><tr><td>Xử lý lỗi và bảo mật</td><td>2</td></tr></table>`
+      },
+      soa_demo_lo2: {
+        kind: 'Demo code · Bloom: Apply',
+        title: 'REST API tối giản với Flask',
+        html: `<div class="callout">Demo minh họa endpoint danh sách và tạo khóa học. Chạy bằng <code>flask --app app run --debug</code>.</div><pre>from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+courses = [{"id": "soa", "name": "Service-Oriented Architecture"}]
+
+@app.get("/api/courses")
+def list_courses():
+    return jsonify(courses)
+
+@app.post("/api/courses")
+def create_course():
+    data = request.get_json(silent=True) or {}
+    if not data.get("id") or not data.get("name"):
+        return jsonify({"code": "VALIDATION_ERROR", "message": "id và name là bắt buộc"}), 422
+    if any(item["id"] == data["id"] for item in courses):
+        return jsonify({"code": "COURSE_EXISTS", "message": "Khóa học đã tồn tại"}), 409
+    courses.append(data)
+    return jsonify(data), 201</pre><h2>Thử nghiệm</h2><pre>curl http://127.0.0.1:5000/api/courses
+
+curl -X POST http://127.0.0.1:5000/api/courses -H "Content-Type: application/json" -d '{"id":"web","name":"Thiết kế Web"}'</pre><h2>Bài mở rộng</h2><p>Thêm <code>GET /api/courses/&lt;id&gt;</code>, <code>PATCH</code>, <code>DELETE</code> và viết kiểm thử cho trường hợp 404.</p>`
+      },
+      qlda_pert_cpm: {
+        kind: 'Bài học dự án · Bloom: Apply',
+        title: 'PERT/CPM và ước lượng dự án',
+        html: `<div class="callout"><strong>Mục tiêu:</strong> ước lượng thời gian kỳ vọng và xác định đường găng của dự án.</div><h2>Công thức PERT</h2><p>Thời gian kỳ vọng: <code>TE = (O + 4M + P) / 6</code>, trong đó O là lạc quan, M là khả dĩ nhất và P là bi quan.</p><h2>Quy trình CPM</h2><ol><li>Liệt kê công việc và quan hệ phụ thuộc.</li><li>Tính thời điểm sớm nhất và muộn nhất.</li><li>Tính độ dự trữ; công việc có dự trữ bằng 0 nằm trên đường găng.</li></ol><h2>Bài tập nhanh</h2><table><tr><th>Công việc</th><th>O</th><th>M</th><th>P</th></tr><tr><td>Phân tích yêu cầu</td><td>2</td><td>4</td><td>8</td></tr><tr><td>Thiết kế</td><td>3</td><td>5</td><td>7</td></tr></table><p>Hãy tính TE cho từng công việc và giải thích rủi ro lịch trình.</p>`
+      },
+      dbs_query_optimization: {
+        kind: 'Bài tập cơ sở dữ liệu · Bloom: Apply',
+        title: 'Thực hành tối ưu truy vấn SQL',
+        html: `<div class="callout"><strong>Mục tiêu:</strong> đọc execution plan và chọn chỉ mục phù hợp.</div><h2>Tình huống</h2><pre>SELECT student_id, AVG(score)
+FROM quiz_results
+WHERE course_id = 'DBS'
+  AND submitted_at >= '2026-01-01'
+GROUP BY student_id;</pre><h2>Nhiệm vụ</h2><ol><li>Dùng <code>EXPLAIN</code> để xác định full table scan.</li><li>Đề xuất composite index theo điều kiện lọc.</li><li>So sánh thời gian và số dòng quét trước/sau khi tạo index.</li></ol><h2>Gợi ý</h2><pre>CREATE INDEX idx_quiz_course_date
+ON quiz_results(course_id, submitted_at);</pre><p>Không tạo chỉ mục theo thói quen: cân nhắc độ chọn lọc, chi phí ghi và kích thước bảng.</p>`
+      },
+      web_dom_practice: {
+        kind: 'Demo Web · Bloom: Apply',
+        title: 'Bài thực hành JavaScript DOM',
+        html: `<div class="callout"><strong>Mục tiêu:</strong> cập nhật giao diện từ sự kiện mà không làm thay đổi bố cục ngoài ý muốn.</div><h2>Yêu cầu</h2><ol><li>Tạo danh sách môn học từ một mảng JavaScript.</li><li>Cho phép lọc theo tên môn.</li><li>Hiển thị số kết quả và trạng thái rỗng.</li><li>Đảm bảo input có label và cập nhật được bằng bàn phím.</li></ol><h2>Mã khởi đầu</h2><pre>const courses = ['SOA', 'DBS', 'WEB', 'QLDA'];
+const input = document.querySelector('#courseFilter');
+const list = document.querySelector('#courseList');
+
+function render(keyword = '') {
+  const rows = courses.filter(name =>
+    name.toLowerCase().includes(keyword.toLowerCase())
+  );
+  list.replaceChildren(...rows.map(name => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    return item;
+  }));
+}
+
+input.addEventListener('input', event => render(event.target.value));
+render();</pre>`
+      }
+    };
+    const id = new URLSearchParams(location.search).get('item') || 'soa_slide_lo2';
+    const lesson = lessons[id] || { kind:'Học liệu chưa tồn tại', title:'Không tìm thấy nội dung', html:'<p>Mã học liệu không hợp lệ hoặc chưa được LMS đồng bộ.</p>' };
+    document.getElementById('kind').textContent = lesson.kind;
+    document.getElementById('title').textContent = lesson.title;
+    document.getElementById('content').innerHTML = lesson.html;
+    document.title = `${lesson.title} - TVU Learning Portal`;
+  </script>
+</body>
+</html>

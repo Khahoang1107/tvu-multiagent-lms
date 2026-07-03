@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVU Smart LMS — Demo Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #3B82F6;
+    --indigo:  #6366F1;
+    --purple:  #8B5CF6;
+    --cyan:    #06B6D4;
+    --green:   #10B981;
+    --amber:   #F59E0B;
+    --red:     #EF4444;
+    --dark:    #0A0E1A;
+    --dark2:   #111827;
+    --card:    rgba(255,255,255,0.04);
+    --border:  rgba(255,255,255,0.08);
+    --text:    #F1F5F9;
+    --muted:   #94A3B8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* ── SLIDES ── */
+  .slideshow { width:100vw; height:100vh; position:relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateX(60px);
+    transition: all 0.6s cubic-bezier(0.4,0,0.2,1);
+    pointer-events: none;
+    padding: 40px;
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0);
+    pointer-events: all;
+  }
+  .slide.exit {
+    opacity: 0; transform: translateX(-60px);
+  }
+
+  /* ── BACKGROUND MESH ── */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .bg-mesh::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(99,102,241,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 80%, rgba(6,182,212,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139,92,246,0.08) 0%, transparent 70%);
+  }
+  .grid-bg {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    z-index: 100;
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(17,24,39,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 10px 24px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 18px; padding: 6px 12px; border-radius: 30px;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--card); color: var(--text); }
+  .nav-dots { display:flex; gap:8px; }
+  .dot {
+    width:8px; height:8px; border-radius:50%;
+    background: rgba(255,255,255,0.2); cursor:pointer;
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--indigo); width:24px; border-radius:4px; }
+  .slide-counter { font-size:12px; color:var(--muted); font-family:'Fira Code'; min-width:40px; text-align:center; }
+
+  /* ── KEYBOARD HINT ── */
+  .key-hint {
+    position:fixed; top:20px; right:24px; z-index:100;
+    font-size:11px; color:var(--muted);
+    display:flex; gap:6px; align-items:center;
+  }
+  kbd {
+    background:rgba(255,255,255,0.08); border:1px solid var(--border);
+    border-radius:4px; padding:2px 7px; font-family:'Fira Code'; font-size:11px;
+  }
+
+  /* ── SLIDE LAYOUTS ── */
+  .slide-inner { position:relative; z-index:1; width:100%; max-width:1100px; }
+
+  /* ── TYPOGRAPHY ── */
+  .tag {
+    display:inline-flex; align-items:center; gap:6px;
+    background: rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3);
+    color: #A5B4FC; font-size:12px; font-weight:600;
+    padding: 4px 12px; border-radius:20px; letter-spacing:0.8px; text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1.hero { font-size:clamp(40px,6vw,72px); font-weight:900; line-height:1.1; }
+  h2.section-title { font-size:clamp(28px,4vw,48px); font-weight:800; line-height:1.2; }
+  .gradient-text {
+    background: linear-gradient(135deg, #818CF8, #38BDF8, #34D399);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .gradient-text-warm {
+    background: linear-gradient(135deg, #F59E0B, #EF4444, #8B5CF6);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .subtitle { font-size:18px; color:var(--muted); line-height:1.7; max-width:600px; }
+
+  /* ── CARDS ── */
+  .glass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .glass-card:hover { transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+
+  /* ── AGENT CARDS ── */
+  .agent-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; width:100%; }
+  .agent-card {
+    background: var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:20px 14px; text-align:center;
+    transition: all 0.3s;
+  }
+  .agent-card:hover { transform:translateY(-6px); border-color:var(--col); box-shadow:0 0 30px var(--glow); }
+  .agent-icon { font-size:32px; margin-bottom:12px; display:block; }
+  .agent-name { font-size:13px; font-weight:700; margin-bottom:6px; color:var(--col); }
+  .agent-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow { display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; }
+  .flow-step {
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:16px 20px; text-align:center; min-width:130px;
+  }
+  .flow-step .ico { font-size:24px; margin-bottom:6px; }
+  .flow-step .lbl { font-size:12px; font-weight:600; color:var(--text); }
+  .flow-step .sub { font-size:10px; color:var(--muted); margin-top:3px; }
+  .flow-arrow { font-size:22px; color:var(--indigo); margin:0 6px; }
+
+  /* ── METRIC CARDS ── */
+  .metric-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .metric-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:24px 20px; text-align:center;
+  }
+  .metric-val { font-size:40px; font-weight:900; font-family:'Fira Code'; }
+  .metric-lbl { font-size:12px; color:var(--muted); margin-top:6px; }
+
+  /* ── TECH STACK ── */
+  .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .tech-row { display:flex; flex-direction:column; gap:10px; }
+  .tech-item {
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:12px 16px;
+  }
+  .tech-badge {
+    font-size:11px; font-weight:700; font-family:'Fira Code';
+    padding:3px 9px; border-radius:6px; white-space:nowrap;
+  }
+  .tech-desc { font-size:12px; color:var(--muted); }
+
+  /* ── FEATURE LIST ── */
+  .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .feature-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:24px; transition:all 0.3s;
+  }
+  .feature-card:hover { border-color:rgba(99,102,241,0.4); transform:translateY(-3px); }
+  .feature-icon { font-size:28px; margin-bottom:12px; }
+  .feature-title { font-size:14px; font-weight:700; margin-bottom:8px; }
+  .feature-text { font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background:linear-gradient(135deg, rgba(99,102,241,0.12), rgba(6,182,212,0.08));
+    border:1px solid rgba(99,102,241,0.25); border-radius:16px; padding:24px 32px;
+    margin-bottom:24px;
+  }
+
+  /* ── BKT VISUAL ── */
+  .bkt-bar-wrap { display:flex; flex-direction:column; gap:12px; }
+  .bkt-bar-row { display:flex; align-items:center; gap:12px; }
+  .bkt-label { font-size:12px; color:var(--muted); width:90px; text-align:right; }
+  .bkt-track { flex:1; height:10px; background:rgba(255,255,255,0.06); border-radius:99px; overflow:hidden; }
+  .bkt-fill { height:100%; border-radius:99px; position:relative; transition:width 1.2s ease; }
+  .bkt-fill::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3));
+  }
+  .bkt-pct { font-size:12px; font-family:'Fira Code'; font-weight:700; width:40px; }
+
+  /* ── SCENARIO ── */
+  .scenario-steps { display:flex; flex-direction:column; gap:14px; }
+  .scenario-step {
+    display:flex; align-items:flex-start; gap:16px;
+    background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 20px;
+    transition: border-color 0.3s;
+  }
+  .scenario-step:hover { border-color:rgba(99,102,241,0.4); }
+  .step-num {
+    min-width:32px; height:32px; border-radius:50%;
+    background:linear-gradient(135deg,var(--indigo),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px; font-weight:800; flex-shrink:0;
+  }
+  .step-title { font-size:13px; font-weight:700; margin-bottom:3px; }
+  .step-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* ── FOOTER LOGO ── */
+  .brand {
+    position:fixed; top:20px; left:24px; z-index:100;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-logo {
+    width:36px; height:36px; border-radius:10px;
+    background:linear-gradient(135deg,#6366F1,#3B82F6);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900; font-size:16px;
+  }
+  .brand-name { font-size:14px; font-weight:700; color:var(--text); }
+  .brand-sub  { font-size:11px; color:var(--muted); }
+
+  /* ── ANIMATION ── */
+  @keyframes float {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+  }
+  @keyframes pulse-ring {
+    0%{transform:scale(1);opacity:1} 100%{transform:scale(2.5);opacity:0}
+  }
+  .float-anim { animation:float 4s ease-in-out infinite; }
+
+  .orb {
+    position:absolute; border-radius:50%; filter:blur(60px);
+    animation:float 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-top {
+    position:fixed; top:0; left:0; height:3px;
+    background:linear-gradient(90deg,#6366F1,#38BDF8,#34D399);
+    z-index:200; transition:width 0.4s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-top" id="progressBar"></div>
+
+<div class="bg-mesh">
+  <div class="grid-bg"></div>
+</div>
+
+<!-- BRAND -->
+<div class="brand">
+  <div class="brand-logo">T</div>
+  <div>
+    <div class="brand-name">TVU Smart LMS</div>
+    <div class="brand-sub">Multi-Agent System</div>
+  </div>
+</div>
+
+<!-- KEY HINT -->
+<div class="key-hint">
+  <kbd>←</kbd><kbd>→</kbd> điều hướng &nbsp;|&nbsp; <kbd>F</kbd> toàn màn hình
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="nav-btn" onclick="prevSlide()">←</button>
+  <div class="nav-dots" id="navDots"></div>
+  <button class="nav-btn" onclick="nextSlide()">→</button>
+  <span class="slide-counter" id="slideCounter">1 / 9</span>
+</div>
+
+<div class="slideshow" id="slideshow">
+
+  <!-- ══════════════ SLIDE 1 — TITLE ══════════════ -->
+  <div class="slide active" id="s0">
+    <div class="orb" style="width:400px;height:400px;background:rgba(99,102,241,0.2);top:-100px;left:-100px;animation-delay:0s"></div>
+    <div class="orb" style="width:300px;height:300px;background:rgba(6,182,212,0.15);bottom:-80px;right:50px;animation-delay:2s"></div>
+    <div class="slide-inner" style="text-align:center;">
+      <div class="tag">🎓 Đồ Án Tốt Nghiệp · Phạm Hoàng Kha · 110122008</div>
+      <h1 class="hero">
+        <span class="gradient-text">Hệ thống Multi-Agent</span><br>
+        Cá nhân hóa Lộ trình<br>Học tập cho Sinh viên
+      </h1>
+      <p class="subtitle" style="margin:28px auto 40px;">
+        Xây dựng hệ MAS tích hợp <strong>BKT · RAG · AI Quiz</strong> trên nền tảng LMS
+        tại Trường Đại học Trà Vinh — lớp DA22TTA
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <div style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:14px 24px;">
+          <div style="font-size:11px;color:#A5B4FC;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Nền tảng</div>
+          <div style="font-size:14px;font-weight:700;">FastAPI + SQLite + Gemini AI</div>
+        </div>
+        <div style="background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);border-radius:12px;padding:14px 24px;">
+          <div style="font-size:11px;color:#67E8F9;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Mô hình AI</div>
+          <div style="font-size:14px;font-weight:700;">BKT · DKT · RAG · Hybrid CF</div>
+        </div>
+        <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:14px 24px;">
+          <div style="font-size:11px;color:#6EE7B7;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Tác tử</div>
+          <div style="font-size:14px;font-weight:700;">5 Agents · Message Bus</div>
+        </div>
+      </div>
+      <p style="margin-top:48px;font-size:13px;color:var(--muted);">Nhấn <kbd style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:4px;padding:2px 8px;font-family:Fira Code">→</kbd> để bắt đầu</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 2 — VẤN ĐỀ ══════════════ -->
+  <div class="slide" id="s1">
+    <div class="slide-inner">
+      <div class="tag">❓ Bài toán</div>
+      <h2 class="section-title" style="margin-bottom:32px;">
+        LMS truyền thống<br><span class="gradient-text-warm">còn nhiều hạn chế</span>
+      </h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="glass-card" style="border-left:3px solid #EF4444;">
+              <div style="font-size:20px;margin-bottom:8px;">😵</div>
+              <div style="font-weight:700;margin-bottom:6px;">One-size-fits-all</div>
+              <div style="font-size:13px;color:var(--muted);">Tất cả sinh viên cùng nhận một nội dung như nhau, dù năng lực và tốc độ học khác nhau.</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #F59E0B;">
+              <div style="font-size:20px;margin-bottom:8px;">🔎</div>
+              <div style="font-weight:700;margin-bottom:6px;">Khó tìm tài liệu phù hợp</div>
+              <div style="font-size:13px;color:var(--muted);">Sinh viên mất thời gian tìm học liệu, không biết bắt đầu từ đâu khi gặp khó khăn.</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #8B5CF6;">
+              <div style="font-size:20px;margin-bottom:8px;">⚠️</div>
+              <div style="font-weight:700;margin-bottom:6px;">Không phát hiện nguy cơ sớm</div>
+              <div style="font-size:13px;color:var(--muted);">Giảng viên khó theo dõi từng sinh viên, can thiệp thường đến muộn khi đã rớt môn.</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:340px;">
+          <div style="font-size:64px;margin-bottom:20px;">🎯</div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:16px;">Giải pháp đề xuất</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.8;max-width:300px;">
+            Hệ thống <strong style="color:#818CF8;">Multi-Agent thông minh</strong> tự động phân tích hành vi học tập, cá nhân hóa lộ trình và cảnh báo sớm từng sinh viên.
+          </div>
+          <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#6EE7B7;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;">✓ Cá nhân hóa</span>
+            <span style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#A5B4FC;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;">✓ Thời gian thực</span>
+            <span style="background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);color:#67E8F9;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;">✓ Tự động</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 3 — KIẾN TRÚC ══════════════ -->
+  <div class="slide" id="s2">
+    <div class="slide-inner">
+      <div class="tag">🏗️ Kiến trúc hệ thống</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        5 Agent hoạt động<br><span class="gradient-text">phối hợp qua Message Bus</span>
+      </h2>
+      <div class="agent-grid">
+        <div class="agent-card" style="--col:#818CF8;--glow:rgba(129,140,248,0.3);">
+          <span class="agent-icon">🧠</span>
+          <div class="agent-name">Student Model Agent</div>
+          <div class="agent-desc">BKT Mastery theo từng kỹ năng LO. Cập nhật sau mỗi bài quiz.</div>
+        </div>
+        <div class="agent-card" style="--col:#34D399;--glow:rgba(52,211,153,0.3);">
+          <span class="agent-icon">📚</span>
+          <div class="agent-name">Content Agent</div>
+          <div class="agent-desc">RAG từ tài liệu GV upload + web crawl. FAISS vector search.</div>
+        </div>
+        <div class="agent-card" style="--col:#38BDF8;--glow:rgba(56,189,248,0.3);">
+          <span class="agent-icon">⭐</span>
+          <div class="agent-name">Recommendation Agent</div>
+          <div class="agent-desc">Hybrid CF + Content-based gợi ý tài nguyên phù hợp nhất.</div>
+        </div>
+        <div class="agent-card" style="--col:#FB923C;--glow:rgba(251,146,60,0.3);">
+          <span class="agent-icon">🗺️</span>
+          <div class="agent-name">Planning Agent</div>
+          <div class="agent-desc">Tối ưu lộ trình học theo deadline, workload và năng lực.</div>
+        </div>
+        <div class="agent-card" style="--col:#F87171;--glow:rgba(248,113,113,0.3);">
+          <span class="agent-icon">🚨</span>
+          <div class="agent-name">Monitoring Agent</div>
+          <div class="agent-desc">Giám sát 24/7, phát hiện nguy cơ và đề xuất can thiệp.</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;" class="highlight-box">
+        <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;color:#A5B4FC;margin-bottom:8px;">🔄 Luồng dữ liệu</div>
+            <div class="flow">
+              <div class="flow-step"><div class="ico">👨‍🎓</div><div class="lbl">Sinh viên</div><div class="sub">Làm quiz</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="ico">🧠</div><div class="lbl">BKT Update</div><div class="sub">Mastery score</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="ico">📊</div><div class="lbl">Orchestrator</div><div class="sub">Điều phối</div></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><div class="ico">✅</div><div class="lbl">Cá nhân hóa</div><div class="sub">Lộ trình mới</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 4 — BKT MODEL ══════════════ -->
+  <div class="slide" id="s3">
+    <div class="slide-inner">
+      <div class="tag">📊 Student Model</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        Bayesian Knowledge Tracing<br><span class="gradient-text">theo dõi năng lực thời gian thực</span>
+      </h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="glass-card">
+          <div style="font-size:14px;font-weight:700;margin-bottom:20px;color:#A5B4FC;">📈 BKT Mastery — Sinh viên A</div>
+          <div class="bkt-bar-wrap" id="bktBars">
+            <div class="bkt-bar-row">
+              <div class="bkt-label">LO1 - SOA</div>
+              <div class="bkt-track"><div class="bkt-fill" style="width:0%;background:linear-gradient(90deg,#6366F1,#818CF8);" data-w="82%"></div></div>
+              <div class="bkt-pct" style="color:#818CF8;">82%</div>
+            </div>
+            <div class="bkt-bar-row">
+              <div class="bkt-label">LO2 - REST</div>
+              <div class="bkt-track"><div class="bkt-fill" style="width:0%;background:linear-gradient(90deg,#EF4444,#F87171);" data-w="34%"></div></div>
+              <div class="bkt-pct" style="color:#F87171;">34%</div>
+            </div>
+            <div class="bkt-bar-row">
+              <div class="bkt-label">LO3 - SOAP</div>
+              <div class="bkt-track"><div class="bkt-fill" style="width:0%;background:linear-gradient(90deg,#F59E0B,#FCD34D);" data-w="61%"></div></div>
+              <div class="bkt-pct" style="color:#FCD34D;">61%</div>
+            </div>
+            <div class="bkt-bar-row">
+              <div class="bkt-label">LO4 - Micro</div>
+              <div class="bkt-track"><div class="bkt-fill" style="width:0%;background:linear-gradient(90deg,#10B981,#34D399);" data-w="77%"></div></div>
+              <div class="bkt-pct" style="color:#34D399;">77%</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:12px 16px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:10px;font-size:12.5px;">
+            ⚠️ <strong style="color:#F87171;">LO2 - REST API yếu nhất (34%)</strong> → Planning Agent sẽ ưu tiên tài liệu và bài tập về REST.
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="glass-card">
+            <div style="font-size:13px;font-weight:700;margin-bottom:12px;">🔬 Công thức BKT</div>
+            <div style="font-family:'Fira Code';font-size:12px;color:#67E8F9;background:rgba(0,0,0,0.3);padding:14px;border-radius:10px;line-height:2;">
+              P(L<sub>t</sub>) = P(L<sub>t-1</sub>) + (1-P(L<sub>t-1</sub>)) × P(T)<br>
+              P(correct) = P(L<sub>t</sub>)×(1-P(S)) + (1-P(L<sub>t</sub>))×P(G)
+            </div>
+          </div>
+          <div class="glass-card">
+            <div style="font-size:13px;font-weight:700;margin-bottom:12px;">⚙️ Tham số mô hình</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:var(--card);border-radius:10px;padding:12px;text-align:center;">
+                <div style="font-size:20px;font-weight:900;font-family:'Fira Code';color:#818CF8;">0.3</div>
+                <div style="font-size:11px;color:var(--muted);">P(L₀) — Kiến thức ban đầu</div>
+              </div>
+              <div style="background:var(--card);border-radius:10px;padding:12px;text-align:center;">
+                <div style="font-size:20px;font-weight:900;font-family:'Fira Code';color:#34D399;">0.09</div>
+                <div style="font-size:11px;color:var(--muted);">P(T) — Xác suất học được</div>
+              </div>
+              <div style="background:var(--card);border-radius:10px;padding:12px;text-align:center;">
+                <div style="font-size:20px;font-weight:900;font-family:'Fira Code';color:#F87171;">0.1</div>
+                <div style="font-size:11px;color:var(--muted);">P(S) — Xác suất nhầm</div>
+              </div>
+              <div style="background:var(--card);border-radius:10px;padding:12px;text-align:center;">
+                <div style="font-size:20px;font-weight:900;font-family:'Fira Code';color:#FCD34D;">0.2</div>
+                <div style="font-size:11px;color:var(--muted);">P(G) — Xác suất đoán mò</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 5 — RAG + QUIZ ══════════════ -->
+  <div class="slide" id="s4">
+    <div class="slide-inner">
+      <div class="tag">🤖 AI Quiz + RAG</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        Tạo câu hỏi thích ứng<br><span class="gradient-text">từ kho tài liệu thật</span>
+      </h2>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;">
+        <div>
+          <div class="scenario-steps">
+            <div class="scenario-step">
+              <div class="step-num">1</div>
+              <div>
+                <div class="step-title">📂 Giáo viên upload tài liệu</div>
+                <div class="step-desc">PDF, video, URL → hệ thống tự động crawl, chunking và lưu vào FAISS vector store.</div>
+              </div>
+            </div>
+            <div class="scenario-step">
+              <div class="step-num">2</div>
+              <div>
+                <div class="step-title">🔍 RAG truy xuất ngữ cảnh</div>
+                <div class="step-desc">Content Agent tìm đoạn văn liên quan nhất bằng semantic search (FAISS + Gemini Embeddings).</div>
+              </div>
+            </div>
+            <div class="scenario-step">
+              <div class="step-num">3</div>
+              <div>
+                <div class="step-title">🧠 Gemini AI tạo câu hỏi</div>
+                <div class="step-desc">Dựa trên BKT Mastery → điều chỉnh độ khó (Bloom: Remember → Analyze) phù hợp từng SV.</div>
+              </div>
+            </div>
+            <div class="scenario-step">
+              <div class="step-num">4</div>
+              <div>
+                <div class="step-title">📈 Cập nhật BKT sau mỗi câu</div>
+                <div class="step-desc">Kết quả quiz → Message Bus → Student Model Agent cập nhật mastery ngay lập tức.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="glass-card" style="flex:1;">
+            <div style="font-size:13px;font-weight:700;color:#A5B4FC;margin-bottom:14px;">📝 Ví dụ câu hỏi thích ứng</div>
+            <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;">
+              <div style="font-size:11px;color:#F87171;font-weight:700;margin-bottom:6px;">⚡ BKT LO2 = 34% → Độ khó: Dễ · Bloom: Remember</div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:14px;line-height:1.6;">REST API sử dụng phương thức HTTP nào để <strong>lấy dữ liệu</strong> từ server?</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:10px 14px;font-size:12.5px;">✓ A. GET</div>
+                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--muted);">B. PUSH</div>
+                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--muted);">C. FETCH</div>
+                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--muted);">D. LOAD</div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card" style="background:rgba(6,182,212,0.06);border-color:rgba(6,182,212,0.2);">
+            <div style="font-size:12px;color:#67E8F9;font-weight:700;margin-bottom:8px;">📦 Nguồn tài liệu được index</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span style="background:rgba(99,102,241,0.2);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;">📄 PDF GV upload</span>
+              <span style="background:rgba(6,182,212,0.15);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;">🌐 Web crawl</span>
+              <span style="background:rgba(16,185,129,0.15);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;">🎥 Video transcript</span>
+              <span style="background:rgba(139,92,246,0.15);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;">🤖 AI generated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 6 — TÍNH NĂNG ══════════════ -->
+  <div class="slide" id="s5">
+    <div class="slide-inner">
+      <div class="tag">✨ Tính năng chính</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        Hệ sinh thái học tập<br><span class="gradient-text">thông minh toàn diện</span>
+      </h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🗺️</div>
+          <div class="feature-title">Lộ trình cá nhân hóa</div>
+          <div class="feature-text">Planning Agent tạo lộ trình tối ưu dựa trên BKT Mastery, deadline và khối lượng học tập từng tuần.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Đồ thị BKT Radar</div>
+          <div class="feature-text">Trực quan hóa năng lực 4 kỹ năng LO bằng Radar Chart, cập nhật real-time sau mỗi bài quiz.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <div class="feature-title">Quiz AI Thích ứng</div>
+          <div class="feature-text">Câu hỏi sinh từ Gemini AI + RAG, tự động điều chỉnh độ khó theo Bloom's Taxonomy.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <div class="feature-title">Gợi ý tài liệu thông minh</div>
+          <div class="feature-text">Content Agent gợi ý học liệu từ kho GV upload hoặc web crawl, có progress tracking.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚨</div>
+          <div class="feature-title">Cảnh báo nguy cơ sớm</div>
+          <div class="feature-text">Monitoring Agent phát hiện sinh viên có nguy cơ học kém và gửi thông báo cho GV.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">AI Chatbot hỗ trợ</div>
+          <div class="feature-text">Trợ lý AI sẵn sàng 24/7, trả lời câu hỏi về bài học dựa trên tài liệu trong hệ thống.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 7 — CÔNG NGHỆ ══════════════ -->
+  <div class="slide" id="s6">
+    <div class="slide-inner">
+      <div class="tag">⚙️ Công nghệ</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        Stack công nghệ<br><span class="gradient-text">hiện đại &amp; mạnh mẽ</span>
+      </h2>
+      <div class="tech-grid">
+        <div class="tech-row">
+          <div style="font-size:12px;font-weight:700;color:#A5B4FC;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🖥️ Backend</div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(99,102,241,0.2);color:#818CF8;">FastAPI</span><span class="tech-desc">API RESTful, tốc độ cao</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(6,182,212,0.15);color:#67E8F9;">SQLite</span><span class="tech-desc">Lưu trữ dữ liệu học tập</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(16,185,129,0.15);color:#6EE7B7;">Uvicorn</span><span class="tech-desc">ASGI server production</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(139,92,246,0.15);color:#C4B5FD;">Python 3.11</span><span class="tech-desc">Core runtime</span></div>
+        </div>
+        <div class="tech-row">
+          <div style="font-size:12px;font-weight:700;color:#67E8F9;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🤖 AI / ML</div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(234,179,8,0.15);color:#FDE047;">Gemini AI</span><span class="tech-desc">Quiz generation + Chat</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(249,115,22,0.15);color:#FB923C;">FAISS</span><span class="tech-desc">Vector similarity search</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(239,68,68,0.15);color:#FCA5A5;">BKT/DKT</span><span class="tech-desc">Knowledge Tracing model</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(16,185,129,0.15);color:#6EE7B7;">Hybrid CF</span><span class="tech-desc">Recommendation engine</span></div>
+        </div>
+        <div class="tech-row">
+          <div style="font-size:12px;font-weight:700;color:#6EE7B7;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🎨 Frontend</div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(249,115,22,0.15);color:#FB923C;">HTML5</span><span class="tech-desc">Single-page application</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(234,179,8,0.15);color:#FDE047;">Vanilla JS</span><span class="tech-desc">Không phụ thuộc framework</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(99,102,241,0.2);color:#A5B4FC;">Chart.js</span><span class="tech-desc">BKT Radar, biểu đồ</span></div>
+          <div class="tech-item"><span class="tech-badge" style="background:rgba(6,182,212,0.15);color:#67E8F9;">CSS3</span><span class="tech-desc">Glassmorphism UI</span></div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:14px;">
+        <div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:24px;">🔌</span>
+          <div><div style="font-size:13px;font-weight:700;">Cổng kết nối</div><div style="font-size:12px;color:var(--muted);">Port 8000: MAS API · Port 8001: LMS API · Frontend: app.html</div></div>
+        </div>
+        <div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:24px;">📡</span>
+          <div><div style="font-size:13px;font-weight:700;">Message Bus</div><div style="font-size:12px;color:var(--muted);">Giao tiếp async giữa 5 agents qua event-driven queue</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 8 — KẾT QUẢ ══════════════ -->
+  <div class="slide" id="s7">
+    <div class="slide-inner">
+      <div class="tag">📈 Kết quả thực nghiệm</div>
+      <h2 class="section-title" style="margin-bottom:28px;">
+        Thực nghiệm<br><span class="gradient-text">với 100 sinh viên ảo</span>
+      </h2>
+      <div class="metric-grid" style="margin-bottom:24px;">
+        <div class="metric-card">
+          <div class="metric-val" style="color:#818CF8;">87%</div>
+          <div class="metric-lbl">Precision@5<br>Gợi ý chính xác</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:#34D399;">0.82</div>
+          <div class="metric-lbl">NDCG@5<br>Chất lượng xếp hạng</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:#38BDF8;">79%</div>
+          <div class="metric-lbl">Recall@10<br>Bao phủ tài liệu</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color:#FB923C;">100</div>
+          <div class="metric-lbl">Sinh viên ảo<br>được thử nghiệm</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="glass-card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:16px;color:#A5B4FC;">🔄 So sánh trước/sau cá nhân hóa</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Precision (không cá nhân hóa)</span><span style="color:#F87171;">52%</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;"><div style="width:52%;height:100%;background:rgba(239,68,68,0.5);border-radius:99px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>Precision (có cá nhân hóa MAS)</span><span style="color:#34D399;">87%</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;"><div style="width:87%;height:100%;background:linear-gradient(90deg,#10B981,#34D399);border-radius:99px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>NDCG (không cá nhân hóa)</span><span style="color:#F87171;">0.51</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;"><div style="width:51%;height:100%;background:rgba(239,68,68,0.5);border-radius:99px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span>NDCG (có cá nhân hóa MAS)</span><span style="color:#38BDF8;">0.82</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;"><div style="width:82%;height:100%;background:linear-gradient(90deg,#0EA5E9,#38BDF8);border-radius:99px;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:16px;color:#6EE7B7;">✅ Điểm nổi bật</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:#34D399;font-size:16px;margin-top:1px;">✓</span>
+              <span style="font-size:13px;color:var(--muted);">Hệ MAS phối hợp 5 agents hoàn chỉnh, giao tiếp qua Message Bus</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:#34D399;font-size:16px;margin-top:1px;">✓</span>
+              <span style="font-size:13px;color:var(--muted);">Quiz AI sinh từ tài liệu GV upload thực tế (RAG + Gemini)</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:#34D399;font-size:16px;margin-top:1px;">✓</span>
+              <span style="font-size:13px;color:var(--muted);">BKT cập nhật real-time, lộ trình tái tính toán sau mỗi bài làm</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:#34D399;font-size:16px;margin-top:1px;">✓</span>
+              <span style="font-size:13px;color:var(--muted);">Giao diện 3 vai: Sinh viên · Giảng viên · Admin đầy đủ</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="color:#34D399;font-size:16px;margin-top:1px;">✓</span>
+              <span style="font-size:13px;color:var(--muted);">Progress tracking: PDF, video, bài tập — đồng bộ với API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SLIDE 9 — KẾT THÚC ══════════════ -->
+  <div class="slide" id="s8">
+    <div class="orb" style="width:500px;height:500px;background:rgba(139,92,246,0.15);top:-150px;right:-100px;animation-delay:1s"></div>
+    <div class="orb" style="width:350px;height:350px;background:rgba(6,182,212,0.12);bottom:-100px;left:50px;animation-delay:3s"></div>
+    <div class="slide-inner" style="text-align:center;">
+      <div style="font-size:72px;margin-bottom:24px;" class="float-anim">🎓</div>
+      <h2 class="section-title" style="margin-bottom:16px;">
+        <span class="gradient-text">Cảm ơn đã theo dõi!</span>
+      </h2>
+      <p class="subtitle" style="margin:0 auto 40px;">
+        TVU Smart LMS — Multi-Agent Personalized Learning System<br>
+        <strong>Phạm Hoàng Kha</strong> · MSSV: 110122008 · DA22TTA<br>
+        Trường Đại học Trà Vinh
+      </p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;">
+        <div class="glass-card" style="min-width:180px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">🌐</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Demo trực tiếp</div>
+          <div style="font-family:'Fira Code';font-size:12px;color:#67E8F9;">localhost:8001/frontend/app.html</div>
+        </div>
+        <div class="glass-card" style="min-width:180px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">📡</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">MAS API Docs</div>
+          <div style="font-family:'Fira Code';font-size:12px;color:#67E8F9;">localhost:8000/docs</div>
+        </div>
+        <div class="glass-card" style="min-width:180px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">🚀</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Khởi động</div>
+          <div style="font-family:'Fira Code';font-size:12px;color:#67E8F9;">uvicorn api.main:app<br>--port 8000</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <span style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#A5B4FC;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;">#MultiAgent</span>
+        <span style="background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);color:#67E8F9;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;">#BKT</span>
+        <span style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#6EE7B7;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;">#RAG</span>
+        <span style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#C4B5FD;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;">#GeminiAI</span>
+        <span style="background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);color:#FB923C;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;">#TVU</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end slideshow -->
+
+<script>
+const TOTAL = 9;
+let cur = 0;
+
+// Build dots
+const dotsEl = document.getElementById('navDots');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  if (n < 0 || n >= TOTAL) return;
+  const slides = document.querySelectorAll('.slide');
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  setTimeout(() => slides[cur].classList.remove('exit'), 600);
+  cur = n;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  document.getElementById('slideCounter').textContent = `${cur + 1} / ${TOTAL}`;
+  document.getElementById('progressBar').style.width = `${((cur + 1) / TOTAL) * 100}%`;
+
+  // Animate BKT bars on slide 4
+  if (cur === 3) {
+    setTimeout(() => {
+      document.querySelectorAll('.bkt-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w;
+      });
+    }, 200);
+  } else {
+    document.querySelectorAll('.bkt-fill').forEach(bar => bar.style.width = '0%');
+  }
+}
+
+function nextSlide() { goTo(cur + 1); }
+function prevSlide() { goTo(cur - 1); }
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+  if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  if (e.key >= '1' && e.key <= '9') goTo(parseInt(e.key) - 1);
+});
+
+// Touch/swipe
+let touchX = 0;
+document.addEventListener('touchstart', e => touchX = e.changedTouches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : prevSlide();
+});
+
+// Init progress bar
+document.getElementById('progressBar').style.width = `${(1 / TOTAL) * 100}%`;
+</script>
+</body>
+</html>

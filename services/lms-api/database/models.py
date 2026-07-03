@@ -183,6 +183,8 @@ class User(Base):
     name = Column(String(255))
     email = Column(String(255), unique=True, nullable=True)
     role = Column(String(50))  # student | teacher | admin
+    allowed_course_codes = Column(JSON, nullable=True)  # ["SOA", "WEB"] for teacher-scoped permissions
+    allowed_class_codes = Column(JSON, nullable=True)  # 1-3 class sections normally assigned to a teacher
 
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -192,7 +194,9 @@ class User(Base):
             "username": self.username,
             "name": self.name,
             "email": self.email,
-            "role": self.role
+            "role": self.role,
+            "allowed_course_codes": self.allowed_course_codes or [],
+            "allowed_class_codes": self.allowed_class_codes or [],
         }
 
 
@@ -206,6 +210,10 @@ class Course(Base):
     teacher_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     skill_id = Column(String(100), nullable=True)
     difficulty = Column(String(50), nullable=True)
+    term = Column(String(100), nullable=True)
+    start_date = Column(DateTime, nullable=True)
+    end_date = Column(DateTime, nullable=True)
+    weeks = Column(Integer, nullable=True)
 
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -216,7 +224,11 @@ class Course(Base):
             "name": self.name,
             "teacher_id": self.teacher_id,
             "skill_id": self.skill_id,
-            "difficulty": self.difficulty
+            "difficulty": self.difficulty,
+            "term": self.term,
+            "start_date": self.start_date.date().isoformat() if self.start_date else None,
+            "end_date": self.end_date.date().isoformat() if self.end_date else None,
+            "weeks": self.weeks
         }
 
 
@@ -225,7 +237,9 @@ class CourseDocument(Base):
     __tablename__ = "course_documents"
 
     id = Column(Integer, primary_key=True, index=True)
+    doc_id = Column(String(100), unique=True, index=True, nullable=True)
     course_code = Column(String(50), index=True)
+    skill_id = Column(String(100), nullable=True)
     title = Column(String(255))
     filename = Column(String(500))
     url = Column(String(1000))
@@ -236,7 +250,9 @@ class CourseDocument(Base):
     def to_dict(self):
         return {
             "id": self.id,
+            "doc_id": self.doc_id or str(self.id),
             "course_code": self.course_code,
+            "skill_id": self.skill_id,
             "title": self.title,
             "filename": self.filename,
             "url": self.url,
@@ -271,6 +287,40 @@ class QuizJob(Base):
             "result": self.result,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class StudyTimeLog(Base):
+    """Log thời gian học theo từng sinh viên và từng môn học."""
+    __tablename__ = "study_time_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(String(50), index=True)
+    course_code = Column(String(50), index=True)
+    activity_type = Column(String(50), index=True)  # page_view | resource | quiz | chat | planning
+    page_id = Column(String(100), nullable=True)
+    item_id = Column(String(100), nullable=True)
+    duration_sec = Column(Integer, default=0)
+    started_at = Column(DateTime, nullable=True)
+    ended_at = Column(DateTime, default=datetime.utcnow)
+    source = Column(String(50), default="frontend")
+    extra = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "student_id": self.student_id,
+            "course_code": self.course_code,
+            "activity_type": self.activity_type,
+            "page_id": self.page_id,
+            "item_id": self.item_id,
+            "duration_sec": self.duration_sec,
+            "started_at": self.started_at.isoformat() if self.started_at else None,
+            "ended_at": self.ended_at.isoformat() if self.ended_at else None,
+            "source": self.source,
+            "extra": self.extra or {},
+            "created_at": self.created_at.isoformat() if self.created_at else None,
         }
 
 

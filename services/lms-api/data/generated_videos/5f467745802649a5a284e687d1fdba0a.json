@@ -1,0 +1,40 @@
+{
+  "job_id": "5f467745802649a5a284e687d1fdba0a",
+  "doc_id": "80cea28c",
+  "title": "test_rag.txt",
+  "scenes": [
+    {
+      "title": "test_rag.txt",
+      "bullets": [
+        "Môn học: SOA",
+        "Kỹ năng: soa_LO2"
+      ],
+      "narration": "Xin chào. Trong bài học này, chúng ta cùng tìm hiểu tài liệu test_rag.txt.",
+      "source": "test_rag.txt"
+    },
+    {
+      "title": "Nội dung trọng tâm 1",
+      "bullets": [
+        "SOA la kien truc huong dich vu.",
+        "REST dung HTTP methods: GET POST PUT DELETE.",
+        "SOAP dung XML va WSDL.",
+        "Microservices chia ung dung thanh nhieu service nho."
+      ],
+      "narration": "SOA la kien truc huong dich vu. REST dung HTTP methods: GET POST PUT DELETE. SOAP dung XML va WSDL. Microservices chia ung dung thanh nhieu service nho.",
+      "source": "test_rag.txt (chunk 1/1)"
+    },
+    {
+      "title": "Tổng kết",
+      "bullets": [
+        "Ôn lại các khái niệm trọng tâm",
+        "Đối chiếu với tài liệu nguồn",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Bạn vừa hoàn thành phần nội dung chính. Hãy xem lại tài liệu nguồn và làm bài trắc nghiệm để củng cố kiến thức.",
+      "source": "test_rag.txt"
+    }
+  ],
+  "voice_engine": "windows_sapi",
+  "created_at": "2026-07-02T14:26:23.854693+00:00",
+  "video_url": "/videos/5f467745802649a5a284e687d1fdba0a/file"
+}

@@ -4,6 +4,7 @@ Seed Database with Sample Data
 
 import sys
 import os
+from pathlib import Path
 from sqlalchemy.orm import sessionmaker
 
 # Add to path
@@ -23,7 +24,8 @@ import random
 from sqlalchemy.exc import IntegrityError
 
 # Database setup
-DATABASE_URL = get_db_url("d:/Multi-Agent/services/lms-api/database/lms.db")
+DEFAULT_DB_PATH = str((Path(__file__).resolve().parent / "lms.db"))
+DATABASE_URL = get_db_url(os.getenv("LMS_DB_PATH", DEFAULT_DB_PATH))
 engine = create_tables(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -139,8 +141,12 @@ def seed_users_and_courses():
 
     # Users: teachers and admin
     users = [
-        {"username": "gv001", "name": "TS. Lê Văn X", "email": "gv001@tvu.edu.vn", "role": "teacher"},
-        {"username": "gv002", "name": "TS. Nguyễn Thị Y", "email": "gv002@tvu.edu.vn", "role": "teacher"},
+        {"username": "gv001", "name": "TS. Lê Văn X", "email": "gv001@tvu.edu.vn", "role": "teacher", "courses": ["QLDA_CNTT"], "classes": ["DA22TTA", "DA22TTB", "DA22TTC"]},
+        {"username": "gv002", "name": "TS. Nguyễn Thị Y", "email": "gv002@tvu.edu.vn", "role": "teacher", "courses": ["DBS"], "classes": ["DBS22A", "DBS22B"]},
+        {"username": "gv003", "name": "ThS. Trần Minh K", "email": "gv003@tvu.edu.vn", "role": "teacher", "courses": ["SOA"], "classes": ["SOA22A", "SOA22B"]},
+        {"username": "gv004", "name": "ThS. Phạm Thu H", "email": "gv004@tvu.edu.vn", "role": "teacher", "courses": ["WEB"], "classes": ["WEB22A", "WEB22B"]},
+        {"username": "gv005", "name": "ThS. Võ Thị M", "email": "gv005@tvu.edu.vn", "role": "teacher", "courses": ["QLDA_CNTT"], "classes": ["DA22TTD"]},
+        {"username": "gv006", "name": "ThS. Nguyễn Văn G", "email": "gv006@tvu.edu.vn", "role": "teacher", "courses": ["220245"], "classes": ["12526"]},
         {"username": "admin", "name": "Quản trị viên", "email": "admin@tvu.edu.vn", "role": "admin"},
     ]
 
@@ -149,9 +155,15 @@ def seed_users_and_courses():
         # check exists
         existing = db.query(User).filter(User.username == u["username"]).first()
         if existing:
+            existing.name = u["name"]
+            existing.email = u["email"]
+            existing.role = u["role"]
+            existing.allowed_course_codes = u.get("courses")
+            existing.allowed_class_codes = u.get("classes")
+            db.commit()
             created[u["username"]] = existing.id
             continue
-        user = User(username=u["username"], name=u["name"], email=u["email"], role=u["role"])
+        user = User(username=u["username"], name=u["name"], email=u["email"], role=u["role"], allowed_course_codes=u.get("courses"), allowed_class_codes=u.get("classes"))
         db.add(user)
         try:
             db.commit()
@@ -162,15 +174,21 @@ def seed_users_and_courses():
 
     # Courses (map teacher by username)
     courses = [
-        {"code": "SOA", "name": "Service Oriented Architecture", "teacher_username": "gv001", "skill_id": "soa" , "difficulty": "Intermediate"},
+        {"code": "SOA", "name": "Service Oriented Architecture", "teacher_username": "gv003", "skill_id": "soa" , "difficulty": "Intermediate"},
+        {"code": "QLDA_CNTT", "name": "Quản trị dự án CNTT", "teacher_username": "gv001", "skill_id": "qlda", "difficulty": "Intermediate"},
         {"code": "DBS", "name": "Database Systems", "teacher_username": "gv002", "skill_id": "dbs", "difficulty": "Advanced"},
-        {"code": "WEB", "name": "Web Development", "teacher_username": "gv001", "skill_id": "web", "difficulty": "Beginner"},
+        {"code": "WEB", "name": "Web Development", "teacher_username": "gv004", "skill_id": "web", "difficulty": "Beginner"},
     ]
 
     for c in courses:
         existing = db.query(Course).filter(Course.code == c["code"]).first()
         teacher_id = created.get(c["teacher_username"]) if c.get("teacher_username") else None
         if existing:
+            existing.name = c["name"]
+            existing.teacher_id = teacher_id
+            existing.skill_id = c["skill_id"]
+            existing.difficulty = c.get("difficulty")
+            db.commit()
             continue
         course = Course(code=c["code"], name=c["name"], teacher_id=teacher_id, skill_id=c["skill_id"], difficulty=c.get("difficulty"))
         db.add(course)

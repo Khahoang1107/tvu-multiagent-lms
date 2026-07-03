@@ -10,3 +10,9 @@ data/uploads/
 *.db
 .DS_Store
 node_modules/
+
+.venv-multiagent/
+*.log
+.cache/
+*.err.log
+*.out.log

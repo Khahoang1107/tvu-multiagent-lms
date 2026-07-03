@@ -1,0 +1,1 @@
+SOA la kien truc huong dich vu. REST dung HTTP methods: GET POST PUT DELETE. SOAP dung XML va WSDL. Microservices chia ung dung thanh nhieu service nho.

@@ -73,7 +73,8 @@ else:
 
 # ─── Database Setup ───────────────────────────────────────
 
-DATABASE_URL = get_db_url("d:/Multi-Agent/services/lms-api/database/lms.db")
+DEFAULT_DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "database", "lms.db"))
+DATABASE_URL = get_db_url(os.getenv("LMS_DB_PATH", DEFAULT_DB_PATH))
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

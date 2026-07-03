@@ -79,14 +79,12 @@ mas-lms/                                    ← Root monorepo
 │
 ├── 📁 notebooks/                           ← Jupyter notebooks nghiên cứu
 │
-├── 📁 data/                                ← Datasets (gitignored raw data)
-│   ├── raw/
-│   ├── processed/
+├── 📁 data/                                ← Uploads và benchmark assets
 │   └── benchmarks/
 │
 ├── 📁 scripts/                             ← Utility scripts
-│   ├── setup_kg.py
-│   ├── seed_data.py
+│   ├── seed_project_management_portal_mongo.py
+│   ├── seed_project_management_test_system_simulated.py
 │   └── run_experiment.py
 │
 ├── 📁 docker/                              ← Docker configs

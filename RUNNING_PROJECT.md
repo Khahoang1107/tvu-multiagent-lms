@@ -1,24 +1,24 @@
-# 🚀 Hướng dẫn Chạy Dự án TVU Multi-Agent LMS
+﻿# ðŸš€ HÆ°á»›ng dáº«n Cháº¡y Dá»± Ã¡n TVU Multi-Agent LMS
 
-## 📋 Tóm Tắt
+## ðŸ“‹ TÃ³m Táº¯t
 
-Dự án có **2 phần chính**:
+Dá»± Ã¡n cÃ³ **2 pháº§n chÃ­nh**:
 
 ```
 1. Backend API (Multi-Agent System)
-   └─ Port 8000
-   └─ FastAPI + LangGraph + BKT
+   â””â”€ Port 8000
+   â””â”€ FastAPI + LangGraph + BKT
 
 2. Frontend/LMS (Web Dashboard)
-   └─ Port 8001 (Backend) + 3000+ (Frontend)
-   └─ HTML5 + FastAPI + SQLite
+   â””â”€ Port 8001 (Backend) + 3000+ (Frontend)
+   â””â”€ HTML5 + FastAPI + SQLite
 ```
 
 ---
 
-## ⚡ Cách Chạy Nhanh Nhất (5 phút)
+## âš¡ CÃ¡ch Cháº¡y Nhanh Nháº¥t (5 phÃºt)
 
-### **Option 1: Chạy Backend MAS + Frontend HTML (Recommended)**
+### **Option 1: Cháº¡y Backend MAS + Frontend HTML (Recommended)**
 
 ```bash
 # Terminal 1: Backend API (Multi-Agent System)
@@ -26,45 +26,45 @@ cd d:\Multi-Agent\tvu-multiagent-lms
 pip install -r requirements.txt
 uvicorn api.main:app --reload --port 8000
 
-# Terminal 2: Mở Frontend
-# Mở file này trong trình duyệt:
+# Terminal 2: Má»Ÿ Frontend
+# Má»Ÿ file nÃ y trong trÃ¬nh duyá»‡t:
 d:\Multi-Agent\lms-web\frontend\app.html
 ```
 
-**Kết quả:**
+**Káº¿t quáº£:**
 ```
-✅ API running:    http://localhost:8000
-✅ Swagger UI:     http://localhost:8000/docs
-✅ Frontend:       Mở file app.html trực tiếp (no server needed)
+âœ… API running:    http://localhost:8000
+âœ… Swagger UI:     http://localhost:8000/docs
+âœ… Frontend:       Má»Ÿ file app.html trá»±c tiáº¿p (no server needed)
 ```
 
 ---
 
-## 🧭 Đề xuất Tái Cấu Trúc (không phá vỡ mã hiện tại)
+## ðŸ§­ Äá» xuáº¥t TÃ¡i Cáº¥u TrÃºc (khÃ´ng phÃ¡ vá»¡ mÃ£ hiá»‡n táº¡i)
 
-Hiện tại repository có hai mã backend ở hai thư mục: `tvu-multiagent-lms` (MAS) và `lms-web` (LMS/Quiz API + frontend). Để rõ ràng và dễ deploy, đề xuất giữ mã nguyên vẹn nhưng nhóm chúng theo cấu trúc logical sau ở mức top-level:
+Hiá»‡n táº¡i repository cÃ³ hai mÃ£ backend á»Ÿ hai thÆ° má»¥c: `tvu-multiagent-lms` (MAS) vÃ  `lms-web` (LMS/Quiz API + frontend). Äá»ƒ rÃµ rÃ ng vÃ  dá»… deploy, Ä‘á» xuáº¥t giá»¯ mÃ£ nguyÃªn váº¹n nhÆ°ng nhÃ³m chÃºng theo cáº¥u trÃºc logical sau á»Ÿ má»©c top-level:
 
 ```
 services/
-   multiagent/      # nội dung hiện tại của tvu-multiagent-lms
-   lms-api/         # nội dung backend của lms-web (quiz_api, document_processor, knowledge_base)
+   multiagent/      # ná»™i dung hiá»‡n táº¡i cá»§a tvu-multiagent-lms
+   lms-api/         # ná»™i dung backend cá»§a lms-web (quiz_api, document_processor, knowledge_base)
 web/
-   frontend/        # nội dung frontend trong lms-web/frontend
+   frontend/        # ná»™i dung frontend trong lms-web/frontend
 data/              # shared data (lms-web/data)
 docs/
 ```
 
-Lợi ích:
-- Giữ boundary rõ ràng giữa 2 service (riêng dependencies, deploy, Dockerfile).
-- Dễ viết CI/CD riêng cho từng service.
+Lá»£i Ã­ch:
+- Giá»¯ boundary rÃµ rÃ ng giá»¯a 2 service (riÃªng dependencies, deploy, Dockerfile).
+- Dá»… viáº¿t CI/CD riÃªng cho tá»«ng service.
 
-Ghi chú thực hiện an toàn (không tự động sửa imports):
-- Bước an toàn đầu tiên là tạo các thư mục `services/*` và `web/frontend` và thêm `README` hướng dẫn.
-- Việc di chuyển mã (git mv hoặc copy) nên thực hiện cùng commit; sau khi di chuyển, kiểm tra imports và scripts (nếu có đường dẫn tương đối không còn hợp lệ thì sửa thủ công).
-- Nếu bạn muốn, tôi có thể tạo các README và thực hiện di chuyển từng phần, ghi lại các thay đổi cần sửa trong code.
+Ghi chÃº thá»±c hiá»‡n an toÃ n (khÃ´ng tá»± Ä‘á»™ng sá»­a imports):
+- BÆ°á»›c an toÃ n Ä‘áº§u tiÃªn lÃ  táº¡o cÃ¡c thÆ° má»¥c `services/*` vÃ  `web/frontend` vÃ  thÃªm `README` hÆ°á»›ng dáº«n.
+- Viá»‡c di chuyá»ƒn mÃ£ (git mv hoáº·c copy) nÃªn thá»±c hiá»‡n cÃ¹ng commit; sau khi di chuyá»ƒn, kiá»ƒm tra imports vÃ  scripts (náº¿u cÃ³ Ä‘Æ°á»ng dáº«n tÆ°Æ¡ng Ä‘á»‘i khÃ´ng cÃ²n há»£p lá»‡ thÃ¬ sá»­a thá»§ cÃ´ng).
+- Náº¿u báº¡n muá»‘n, tÃ´i cÃ³ thá»ƒ táº¡o cÃ¡c README vÃ  thá»±c hiá»‡n di chuyá»ƒn tá»«ng pháº§n, ghi láº¡i cÃ¡c thay Ä‘á»•i cáº§n sá»­a trong code.
 
 
-### **Option 2: Chạy Cả Backend + LMS Backend**
+### **Option 2: Cháº¡y Cáº£ Backend + LMS Backend**
 
 ```bash
 # Terminal 1: MAS API
@@ -76,39 +76,43 @@ cd d:\Multi-Agent\lms-web
 pip install -r requirements.txt
 python backend/main.py
 
-# Terminal 3: Mở Frontend
-# Trình duyệt: http://localhost:8000/frontend/index.html
+# Terminal 3: Má»Ÿ Frontend
+# TrÃ¬nh duyá»‡t: http://localhost:8000/frontend/index.html
 ```
 
 ---
 
-### **Option 3: Chạy với Streamlit Dashboard**
+## **MÃ´i TrÆ°á»ng Khuyáº¿n Nghá»‹**
 
-```bash
-# Terminal 1: MAS API
-cd d:\Multi-Agent\tvu-multiagent-lms
-uvicorn api.main:app --reload --port 8000
+Khuyáº¿n nghá»‹ cháº¡y MAS API vÃ  LMS API tÃ¡ch riÃªng, sau Ä‘Ã³ má»Ÿ frontend HTML/JS.
 
-# Terminal 2: Streamlit Dashboard
-cd d:\Multi-Agent\tvu-multiagent-lms
-streamlit run streamlit_app.py --port 8501
+### 1) Backend FastAPI / LMS API
+
+```powershell
+cd D:\Multi-Agent\services\lms-api
+python -m venv .venv-backend
+.\.venv-backend\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload --port 8001
 ```
 
-**Kết quả:**
+### 2) Frontend tÄ©nh (HTML/JS)
+
+```powershell
+cd D:\Multi-Agent\web\frontend\frontend
+python -m http.server 3000
 ```
-✅ API:              http://localhost:8000
-✅ Dashboard:        http://localhost:8501
-✅ Swagger UI:       http://localhost:8000/docs
-```
+
+Má»Ÿ: http://localhost:8001/frontend/app.html
 
 ---
 
-## 📖 Chi Tiết Từng Bước
+## ðŸ“– Chi Tiáº¿t Tá»«ng BÆ°á»›c
 
-### **Bước 1: Chuẩn Bị (Lần Đầu)**
+### **BÆ°á»›c 1: Chuáº©n Bá»‹ (Láº§n Äáº§u)**
 
 ```bash
-# Tải dependencies
+# Táº£i dependencies
 cd d:\Multi-Agent\tvu-multiagent-lms
 pip install -r requirements.txt
 
@@ -116,36 +120,36 @@ cd d:\Multi-Agent\lms-web
 pip install -r requirements.txt
 ```
 
-### **Bước 2: Chạy Backend API**
+### **BÆ°á»›c 2: Cháº¡y Backend API**
 
 ```bash
 cd d:\Multi-Agent\tvu-multiagent-lms
 
-# Cách 1: Direct (simple)
+# CÃ¡ch 1: Direct (simple)
 uvicorn api.main:app --reload --port 8000
 
-# Cách 2: Via Python (full control)
+# CÃ¡ch 2: Via Python (full control)
 python -m uvicorn api.main:app --reload --port 8000
 
-# Cách 3: Check health first
+# CÃ¡ch 3: Check health first
 curl http://localhost:8000/health
 ```
 
-**Output khi thành công:**
+**Output khi thÃ nh cÃ´ng:**
 ```
 INFO:     Uvicorn running on http://0.0.0.0:8000
 INFO:     Press CTRL+C to quit
 ```
 
-### **Bước 3: Chạy LMS Backend (Optional)**
+### **BÆ°á»›c 3: Cháº¡y LMS Backend (Optional)**
 
 ```bash
 cd d:\Multi-Agent\lms-web
 
-# Setup database (lần đầu)
+# Setup database (láº§n Ä‘áº§u)
 python database/seed.py
 
-# Chạy server
+# Cháº¡y server
 python backend/main.py
 ```
 
@@ -155,9 +159,9 @@ INFO:     Started server process
 INFO:     Uvicorn running on http://0.0.0.0:8001
 ```
 
-### **Bước 4: Mở Frontend**
+### **BÆ°á»›c 4: Má»Ÿ Frontend**
 
-**Option A: Mở HTML File Trực Tiếp (Easiest)**
+**Option A: Má»Ÿ HTML File Trá»±c Tiáº¿p (Easiest)**
 ```bash
 # Windows
 start d:\Multi-Agent\lms-web\frontend\app.html
@@ -169,60 +173,47 @@ open d:\Multi-Agent\lms-web\frontend\app.html
 xdg-open d:\Multi-Agent\lms-web\frontend\app.html
 ```
 
-**Option B: Dùng Live Server (VS Code)**
+**Option B: DÃ¹ng Live Server (VS Code)**
 1. Install "Live Server" extension
 2. Right-click `app.html`
 3. Click "Open with Live Server"
-4. Trình duyệt mở tự động
+4. TrÃ¬nh duyá»‡t má»Ÿ tá»± Ä‘á»™ng
 
-**Option C: Dùng Python HTTP Server**
+**Option C: DÃ¹ng Python HTTP Server**
 ```bash
 cd d:\Multi-Agent\lms-web\frontend
 python -m http.server 3000
-# Mở: http://localhost:3000/app.html
+# Má»Ÿ: http://localhost:8001/frontend/app.html
 ```
 
-**Option D: Streamlit Dashboard**
-```bash
-cd d:\Multi-Agent\tvu-multiagent-lms
-streamlit run streamlit_app.py --port 8501
-```
-
----
-
-## 🌐 Access Points (URLs)
+## ðŸŒ Access Points (URLs)
 
 ### **MAS API (Port 8000)**
 ```
-📋 Swagger UI:          http://localhost:8000/docs
-🏥 Health Check:        http://localhost:8000/health
-📊 Student State:       http://localhost:8000/api/students/1001/state
-💡 Recommendations:     http://localhost:8000/api/students/1001/recommendations
-🗺️  Learning Path:      http://localhost:8000/api/students/1001/plan
-⚠️  Monitoring:         http://localhost:8000/api/monitoring/dashboard
+ðŸ“‹ Swagger UI:          http://localhost:8000/docs
+ðŸ¥ Health Check:        http://localhost:8000/health
+ðŸ“Š Student State:       http://localhost:8000/api/students/1001/state
+ðŸ’¡ Recommendations:     http://localhost:8000/api/students/1001/recommendations
+ðŸ—ºï¸  Learning Path:      http://localhost:8000/api/students/1001/plan
+âš ï¸  Monitoring:         http://localhost:8000/api/monitoring/dashboard
 ```
 
 ### **LMS Backend (Port 8001)**
 ```
-📚 Students:            http://localhost:8001/students
-📖 Content:             http://localhost:8001/content
-🧠 Quiz:                http://localhost:8001/quiz
+ðŸ“š Students:            http://localhost:8001/students
+ðŸ“– Content:             http://localhost:8001/content
+ðŸ§  Quiz:                http://localhost:8001/quiz
 ```
 
 ### **Frontend (Static)**
 ```
-🎯 Main Interface:      file://d:/Multi-Agent/lms-web/frontend/app.html
-📊 Old Dashboard:       file://d:/Multi-Agent/lms-web/frontend/index.html
-```
-
-### **Streamlit Dashboard (Port 8501)**
-```
-📈 Interactive UI:      http://localhost:8501
+ðŸŽ¯ Main Interface:      file://d:/Multi-Agent/lms-web/frontend/app.html
+ðŸ“Š Dashboard HTML:      file://d:/Multi-Agent/lms-web/frontend/index.html
 ```
 
 ---
 
-## 🧪 Test Quick
+## ðŸ§ª Test Quick
 
 ### **Test 1: Check API Health**
 ```bash
@@ -248,11 +239,11 @@ curl http://localhost:8000/api/students/1001/recommendations
 ```
 http://localhost:8000/docs
 ```
-Click các endpoints và test trực tiếp!
+Click cÃ¡c endpoints vÃ  test trá»±c tiáº¿p!
 
 ---
 
-## 📦 Dependencies
+## ðŸ“¦ Dependencies
 
 ### **MAS (tvu-multiagent-lms/requirements.txt)**
 ```
@@ -275,17 +266,17 @@ sqlalchemy
 
 ---
 
-## ❌ Troubleshooting
+## âŒ Troubleshooting
 
 ### **"Port 8000 already in use"**
 ```bash
-# Tìm process dùng port 8000
+# TÃ¬m process dÃ¹ng port 8000
 netstat -ano | findstr :8000
 
 # Kill process
 taskkill /PID <PID> /F
 
-# Hoặc dùng port khác
+# Hoáº·c dÃ¹ng port khÃ¡c
 uvicorn api.main:app --port 8002
 ```
 
@@ -294,7 +285,7 @@ uvicorn api.main:app --port 8002
 # Reinstall dependencies
 pip install --upgrade -r requirements.txt
 
-# Hoặc xóa và cài lại
+# Hoáº·c xÃ³a vÃ  cÃ i láº¡i
 pip uninstall -r requirements.txt -y
 pip install -r requirements.txt
 ```
@@ -306,19 +297,19 @@ cd d:\Multi-Agent\lms-web
 python database/seed.py
 ```
 
-### **"Frontend không load"**
+### **"Frontend khÃ´ng load"**
 ```bash
-# Nếu dùng file trực tiếp: browser security issue
-# Solution: Dùng local server
+# Náº¿u dÃ¹ng file trá»±c tiáº¿p: browser security issue
+# Solution: DÃ¹ng local server
 python -m http.server 3000
-# Mở: http://localhost:3000/frontend/app.html
+# Má»Ÿ: http://localhost:8001/frontend/app.html
 ```
 
 ---
 
-## 🎯 Recommended Setup
+## ðŸŽ¯ Recommended Setup
 
-### **Development (Tối ưu cho lập trình viên)**
+### **Development (Tá»‘i Æ°u cho láº­p trÃ¬nh viÃªn)**
 ```bash
 # Terminal 1: Backend API
 cd d:\Multi-Agent\tvu-multiagent-lms
@@ -329,10 +320,10 @@ cd d:\Multi-Agent\lms-web
 python backend/main.py --reload --port 8001
 
 # Terminal 3: Live Server (VS Code)
-Right-click app.html → Open with Live Server
+Right-click app.html â†’ Open with Live Server
 ```
 
-### **Demo (Tối ưu cho khách hàng)**
+### **Demo (Tá»‘i Æ°u cho khÃ¡ch hÃ ng)**
 ```bash
 # Terminal 1: Backend API only
 cd d:\Multi-Agent\tvu-multiagent-lms
@@ -342,31 +333,31 @@ uvicorn api.main:app --port 8000
 Open: d:\Multi-Agent\lms-web\frontend\app.html
 ```
 
-### **Dashboard (Tối ưu cho monitoring)**
+### **Dashboard (Tá»‘i Æ°u cho monitoring)**
 ```bash
 # Terminal 1: Backend API
 cd d:\Multi-Agent\tvu-multiagent-lms
 uvicorn api.main:app --port 8000
 
-# Terminal 2: Streamlit
-cd d:\Multi-Agent\tvu-multiagent-lms
-streamlit run streamlit_app.py --port 8501
+# Terminal 2: LMS API
+cd d:\Multi-Agent\services\lms-api
+python -m uvicorn backend.main:app --port 8001
 ```
 
 ---
 
-## 🚀 Quick Commands (Copy & Paste)
+## ðŸš€ Quick Commands (Copy & Paste)
 
 ### **Windows PowerShell**
 ```powershell
-# Setup lần đầu
+# Setup láº§n Ä‘áº§u
 cd d:\Multi-Agent\tvu-multiagent-lms
 pip install -r requirements.txt
 cd ..\lms-web
 pip install -r requirements.txt
 python database/seed.py
 
-# Chạy hàng ngày
+# Cháº¡y hÃ ng ngÃ y
 # Terminal 1
 cd d:\Multi-Agent\tvu-multiagent-lms
 uvicorn api.main:app --reload --port 8000
@@ -403,37 +394,36 @@ xdg-open d:\Multi-Agent\lms-web\frontend\app.html
 
 ---
 
-## 📊 Project Structure Reminder
+## ðŸ“Š Project Structure Reminder
 
 ```
 d:\Multi-Agent\
-├── tvu-multiagent-lms/          ← Multi-Agent System (Port 8000)
-│   ├── agents/                  ← 5 AI agents
-│   │   ├── student_model/
-│   │   ├── recommendation/
-│   │   ├── planning/
-│   │   ├── monitoring/
-│   │   └── intervention/
-│   ├── api/main.py              ← FastAPI server
-│   ├── streamlit_app.py         ← Dashboard
-│   └── requirements.txt
-│
-└── lms-web/                     ← Frontend + LMS (Port 8001)
-    ├── frontend/
-    │   ├── app.html             ← ✨ New: Complete interface
-    │   ├── index.html           ← Old: Dashboard
-    │   └── ...
-    ├── backend/
-    │   └── main.py              ← LMS API
-    ├── database/
-    │   ├── models.py
-    │   └── seed.py
-    └── requirements.txt
+â”œâ”€â”€ tvu-multiagent-lms/          â† Multi-Agent System (Port 8000)
+â”‚   â”œâ”€â”€ agents/                  â† 5 AI agents
+â”‚   â”‚   â”œâ”€â”€ student_model/
+â”‚   â”‚   â”œâ”€â”€ recommendation/
+â”‚   â”‚   â”œâ”€â”€ planning/
+â”‚   â”‚   â”œâ”€â”€ monitoring/
+â”‚   â”‚   â””â”€â”€ intervention/
+â”‚   â”œâ”€â”€ api/main.py              â† FastAPI server
+â”‚   â””â”€â”€ requirements.txt
+â”‚
+â””â”€â”€ lms-web/                     â† Frontend + LMS (Port 8001)
+    â”œâ”€â”€ frontend/
+    â”‚   â”œâ”€â”€ app.html             â† âœ¨ New: Complete interface
+    â”‚   â”œâ”€â”€ index.html           â† Old: Dashboard
+    â”‚   â””â”€â”€ ...
+    â”œâ”€â”€ backend/
+    â”‚   â””â”€â”€ main.py              â† LMS API
+    â”œâ”€â”€ database/
+    â”‚   â”œâ”€â”€ models.py
+    â”‚   â””â”€â”€ seed.py
+    â””â”€â”€ requirements.txt
 ```
 
 ---
 
-## ✅ Checklist
+## âœ… Checklist
 
 - [ ] Python installed (3.8+)
 - [ ] Dependencies installed (`pip install -r requirements.txt`)
@@ -446,29 +436,30 @@ d:\Multi-Agent\
 
 ---
 
-## 🎓 Next Steps
+## ðŸŽ“ Next Steps
 
-1. ✅ Chạy backend API
-2. ✅ Mở frontend (app.html)
-3. ✅ Đăng nhập với demo account
-4. ✅ Duyệt dashboard
-5. ✅ Test API endpoints
-6. ✅ Tích hợp backend (nếu cần)
+1. âœ… Cháº¡y backend API
+2. âœ… Má»Ÿ frontend (app.html)
+3. âœ… ÄÄƒng nháº­p vá»›i demo account
+4. âœ… Duyá»‡t dashboard
+5. âœ… Test API endpoints
+6. âœ… TÃ­ch há»£p backend (náº¿u cáº§n)
 
 ---
 
-## 📞 Quick Help
+## ðŸ“ž Quick Help
 
-| Vấn đề | Giải pháp |
+| Váº¥n Ä‘á» | Giáº£i phÃ¡p |
 |--------|----------|
-| Cổng bận | `lsof -i :8000` (Mac/Linux) hoặc `netstat -ano` (Windows) |
-| Module thiếu | `pip install --upgrade -r requirements.txt` |
+| Cá»•ng báº­n | `lsof -i :8000` (Mac/Linux) hoáº·c `netstat -ano` (Windows) |
+| Module thiáº¿u | `pip install --upgrade -r requirements.txt` |
 | Database error | `python database/seed.py` |
-| Frontend load fail | Dùng `python -m http.server` |
-| API không respond | Kiểm tra: `curl http://localhost:8000/health` |
+| Frontend load fail | DÃ¹ng `python -m http.server` |
+| API khÃ´ng respond | Kiá»ƒm tra: `curl http://localhost:8000/health` |
 
 ---
 
-**Ready to run! 🚀**
+**Ready to run! ðŸš€**
 
-Choose your setup above and start coding! 🎓
+Choose your setup above and start coding! ðŸŽ“
+

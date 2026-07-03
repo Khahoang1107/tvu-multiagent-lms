@@ -12,6 +12,13 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
+
+import numpy as np
+import torch
+from transformers import AutoModel, AutoTokenizer
+
 # ─── Storage Paths ────────────────────────────────────────────
 
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -19,6 +26,47 @@ KB_FILE  = DATA_DIR / "knowledge_base.json"
 SRC_FILE = DATA_DIR / "sources.json"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+_embedding_model = None
+_embedding_tokenizer = None
+_embedding_cache = {"fingerprint": None, "matrix": None}
+
+
+def _get_embedding_model():
+    global _embedding_model, _embedding_tokenizer
+    if _embedding_model is None:
+        _embedding_tokenizer = AutoTokenizer.from_pretrained(EMBEDDING_MODEL_NAME, local_files_only=True)
+        _embedding_model = AutoModel.from_pretrained(EMBEDDING_MODEL_NAME, local_files_only=True)
+        _embedding_model.eval()
+    return _embedding_tokenizer, _embedding_model
+
+
+def _encode_embeddings(texts: List[str]) -> np.ndarray:
+    tokenizer, model = _get_embedding_model()
+    vectors = []
+    for start in range(0, len(texts), 16):
+        batch = tokenizer(texts[start:start + 16], padding=True, truncation=True, max_length=256, return_tensors="pt")
+        with torch.no_grad():
+            output = model(**batch).last_hidden_state
+        mask = batch["attention_mask"].unsqueeze(-1).expand(output.size()).float()
+        pooled = (output * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
+        pooled = torch.nn.functional.normalize(pooled, p=2, dim=1)
+        vectors.append(pooled.cpu().numpy())
+    return np.vstack(vectors)
+
+
+def _embedding_scores(query: str, chunks: List[Dict]) -> List[float]:
+    """Return cosine similarities for multilingual semantic embeddings."""
+    if not chunks:
+        return []
+    texts = [str(chunk.get("text", "")) for chunk in chunks]
+    fingerprint = hash(tuple((chunk.get("doc_id"), chunk.get("chunk_idx"), text) for chunk, text in zip(chunks, texts)))
+    if _embedding_cache["fingerprint"] != fingerprint:
+        _embedding_cache["matrix"] = _encode_embeddings(texts)
+        _embedding_cache["fingerprint"] = fingerprint
+    query_vector = _encode_embeddings([query])[0]
+    return np.dot(_embedding_cache["matrix"], query_vector).astype(float).tolist()
 
 
 # ─── JSON helpers ─────────────────────────────────────────────
@@ -139,11 +187,29 @@ def list_documents() -> List[Dict]:
     return list(kb["documents"].values())
 
 
+def get_document_content(doc_id: str) -> Optional[Dict]:
+    """Return document metadata together with stored chunks."""
+    kb = _load_kb()
+    doc = (kb.get("documents") or {}).get(doc_id)
+    if not doc:
+        return None
+    chunks = [
+        chunk for chunk in kb.get("chunks", [])
+        if chunk.get("doc_id") == doc_id
+    ]
+    chunks.sort(key=lambda item: int(item.get("chunk_idx", 0)))
+    return {
+        "document": doc,
+        "chunks": chunks,
+    }
+
+
 def search_chunks(
     query: str,
     skill_id: Optional[str] = None,
     subject: Optional[str] = None,
     source_type: Optional[str] = None,  # "document" | "url" | None
+    doc_ids: Optional[List[str]] = None,
     top_k: int = 5,
     min_score: float = 0.0
 ) -> List[Dict]:
@@ -162,7 +228,11 @@ def search_chunks(
     filtered = []
     for chunk in all_chunks:
         doc = docs.get(chunk.get("doc_id"), {})
+        if doc_ids and chunk.get("doc_id") not in doc_ids:
+            continue
         if skill_id and doc.get("skill_id") and doc["skill_id"] != skill_id:
+            continue
+        if subject and doc.get("subject") and subject.lower() != str(doc["subject"]).lower():
             continue
         if subject and doc.get("subject") and subject.lower() not in doc["subject"].lower():
             pass  # Don't filter hard on subject – just rank
@@ -172,7 +242,7 @@ def search_chunks(
 
     if not filtered:
         # Fallback: use all chunks if filter too strict
-        filtered = [(chunk, docs.get(chunk.get("doc_id"), {})) for chunk in all_chunks]
+        return []
 
     chunks_only = [item[0] for item in filtered]
     docs_only   = [item[1] for item in filtered]
@@ -186,17 +256,24 @@ def search_chunks(
             result.append({**chunk, "score": 0.5, "doc_meta": doc})
         return result
 
-    scores = _tfidf_score(query_tokens, chunks_only)
+    scores = _embedding_scores(query, chunks_only)
 
     # Sort by score
     ranked = sorted(zip(scores, chunks_only, docs_only), key=lambda x: x[0], reverse=True)
 
     result = []
+    seen_text = set()
     for score, chunk, doc in ranked[:top_k]:
         if score >= min_score:
+            normalized = re.sub(r'\s+', ' ', str(chunk.get("text", ""))).strip().lower()
+            fingerprint = normalized[:500]
+            if not normalized or fingerprint in seen_text:
+                continue
+            seen_text.add(fingerprint)
             result.append({
                 **chunk,
                 "score": round(score, 4),
+                "retrieval_method": "embedding_cosine",
                 "doc_meta": doc,
                 "source_label": chunk.get("source_label", doc.get("filename", "Unknown"))
             })
@@ -263,13 +340,15 @@ def add_url_source(
     return src_id
 
 
-def update_url_source_status(src_id: str, status: str, doc_id: Optional[str] = None):
+def update_url_source_status(src_id: str, status: str, doc_id: Optional[str] = None, skill_id: Optional[str] = None):
     sources = _load_sources()
     for s in sources["sources"]:
         if s["src_id"] == src_id:
             s["status"] = status
             if doc_id:
                 s["doc_id"] = doc_id
+            if skill_id:
+                s["skill_id"] = skill_id
             s["crawled_at"] = datetime.utcnow().isoformat()
             break
     _save_sources(sources)

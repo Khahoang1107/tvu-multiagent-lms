@@ -10,9 +10,9 @@
 | **MSSV** | 110122008 |
 | **Lớp** | DA22TTA |
 | **Khóa** | 2022 – 2026 |
-| **Giảng viên hướng dẫn** | *(Cần điền thông tin)* |
-| **Khoa/Bộ môn** | *(Cần điền thông tin)* |
-| **Học kỳ thực hiện** | *(Cần điền thông tin)* |
+| **Giảng viên hướng dẫn** | [ĐIỀN TÊN GIẢNG VIÊN VÀO ĐÂY] |
+| **Khoa/Bộ môn** | Công nghệ Thông tin |
+| **Học kỳ thực hiện** | [ĐIỀN HỌC KỲ, VD: Học kỳ 2, 2025-2026] |
 
 ---
 
@@ -96,9 +96,8 @@ Xây dựng một hệ thống Multi-Agent thông minh tích hợp với nền t
 - Thiết kế hệ Multi-Agent với các tác tử:
   - **Student Modeling Agent**: Thu thập và cập nhật hồ sơ người học động.
   - **Recommendation Agent**: Gợi ý tài nguyên và khóa học phù hợp.
-  - **Planning Agent**: Xây dựng và tối ưu hóa lộ trình học tập.
-  - **Monitoring Agent**: Theo dõi tiến độ học tập liên tục.
-  - **Intervention Agent**: Phát hiện và xử lý nguy cơ học kém.
+  - **Learning Coach Agent (LLM-based)**: Tương tác tự nhiên, tối ưu hóa lộ trình và giải đáp thắc mắc.
+  - **Monitoring & Intervention Agent**: Theo dõi tiến độ học tập, phát hiện và xử lý nguy cơ học kém.
 - Xây dựng cơ chế giao tiếp giữa các tác tử (Agent Communication Protocol – ACP).
 - Thiết kế các sơ đồ UML: Use Case, Sequence, Activity và Class Diagram.
 - Thiết kế cơ sở dữ liệu phục vụ lưu trữ và xử lý thông tin học tập.
@@ -127,7 +126,8 @@ Xây dựng một hệ thống Multi-Agent thông minh tích hợp với nền t
 
 - Thực hiện kiểm thử chức năng và hiệu năng hệ thống.
 - Đánh giá chất lượng gợi ý dựa trên các chỉ số như Precision, Recall, NDCG.
-- So sánh hiệu quả giữa hệ thống có cá nhân hóa và không cá nhân hóa.
+- So sánh hiệu quả giữa hệ thống gợi ý có cá nhân hóa (Hybrid) và không cá nhân hóa (Random Baseline).
+- Ứng dụng phương pháp A/B Testing để đo lường mức độ cải thiện năng lực (Learning Gain) trước và sau khi được hệ thống can thiệp.
 - Phân tích kết quả và đề xuất hướng cải tiến.
 
 ---
@@ -170,11 +170,11 @@ Sử dụng các kỹ thuật xây dựng hệ gợi ý:
 - Xây dựng mô hình biểu diễn dữ liệu người học và khóa học.
 - Áp dụng các phương pháp phân tích dữ liệu học tập (Learning Analytics).
 
-### 5.6. Phương pháp tối ưu hóa
+### 5.6. Phương pháp tối ưu hóa (Reranking)
 
-- Mô hình hóa bài toán lập kế hoạch học tập như một bài toán tối ưu (Optimization Problem).
-- Áp dụng các phương pháp heuristic hoặc rule-based để tìm lời giải phù hợp.
-- Cân bằng giữa khối lượng học tập, thời gian và hiệu quả học tập.
+- Mô hình hóa bài toán lập lộ trình học tập như một bài toán tối ưu (Optimization Problem).
+- Áp dụng thuật toán **MMR (Maximal Marginal Relevance)** để cân bằng giữa độ chính xác (Relevance) và tính đa dạng (Diversity) của danh sách tài liệu gợi ý.
+- Cân bằng giữa khối lượng học tập, thời gian và hiệu quả tiếp thu dựa trên mô hình BKT/DKT.
 
 ### 5.7. Phương pháp kiểm thử và đánh giá
 
@@ -189,6 +189,7 @@ Sử dụng các kỹ thuật xây dựng hệ gợi ý:
 | NDCG | Normalized Discounted Cumulative Gain – đánh giá chất lượng xếp hạng |
 | F1-Score | Trung bình điều hòa của Precision và Recall |
 
+- Phân tích đối chứng (A/B Testing) để đánh giá tác động của can thiệp cá nhân hóa đối với sự tiến bộ của người học.
 - So sánh kết quả giữa các phương pháp và mô hình khác nhau.
 
 ---
@@ -199,11 +200,11 @@ Sử dụng các kỹ thuật xây dựng hệ gợi ý:
 
 | Thành phần | Công nghệ | Lý do lựa chọn |
 |---|---|---|
-| Backend | Python (FastAPI hoặc Flask) | Hỗ trợ tốt cho AI/ML, hiệu năng cao |
-| Frontend | React.js / Next.js | Giao diện hiện đại, component-based |
-| AI/ML Service | Python (scikit-learn, PyTorch/TensorFlow) | Thư viện phong phú cho ML/DL |
-| Agent Framework | LangChain / CrewAI / AutoGen | Framework cho hệ Multi-Agent |
-| Vector Search | FAISS / ChromaDB | Tìm kiếm embedding hiệu quả |
+| Backend | Python (FastAPI) | Hỗ trợ tốt cho AI/ML, hiệu năng cao, bất đồng bộ |
+| Frontend | React.js / Streamlit | Giao diện hiện đại, phát triển nhanh chóng |
+| AI/ML Service | PyTorch, NumPy, Gemini 2.0 Flash API | Huấn luyện DKT/BKT và cốt lõi ngôn ngữ cho Agent |
+| Agent Framework | LangGraph | Hỗ trợ thiết kế luồng đồ thị trạng thái (StateGraph) có bộ nhớ |
+| Vector Search | FAISS | Tìm kiếm embedding hiệu quả |
 
 ### 6.2. Cơ sở dữ liệu
 
@@ -236,7 +237,7 @@ Sử dụng các kỹ thuật xây dựng hệ gợi ý:
 
 ### 7.1. Sản phẩm hệ thống
 
-- **Hệ thống Multi-Agent** hoàn chỉnh bao gồm 5 tác tử: Student Modeling, Recommendation, Planning, Monitoring, Intervention Agent.
+- **Hệ thống Multi-Agent** hoàn chỉnh bao gồm 4 khối tác tử chính: Student Modeling, Recommendation, Learning Coach (LLM), và Monitoring/Intervention Agent.
 - **Backend API** cung cấp các dịch vụ phân tích học tập và gợi ý lộ trình.
 - **Giao diện Frontend** thân thiện với người dùng, hiển thị lộ trình học tập được cá nhân hóa.
 - **Module tích hợp LMS** cho phép đồng bộ dữ liệu từ Moodle.
@@ -318,8 +319,8 @@ Tôi xin cam kết rằng đề tài này là công trình nghiên cứu độc 
 | | Sinh viên thực hiện | Giảng viên hướng dẫn | Trưởng Bộ môn/Khoa |
 |---|---|---|---|
 | **Ký tên** | | | |
-| **Họ tên** | Phạm Hoàng Kha | *(Cần điền)* | *(Cần điền)* |
-| **Ngày** | &nbsp; &nbsp; /&nbsp; &nbsp; /2025 | &nbsp; &nbsp; /&nbsp; &nbsp; /2025 | &nbsp; &nbsp; /&nbsp; &nbsp; /2025 |
+| **Họ tên** | Phạm Hoàng Kha | [ĐIỀN TÊN GIẢNG VIÊN] | [ĐIỀN TÊN TRƯỞNG BỘ MÔN] |
+| **Ngày** | &nbsp; &nbsp; /&nbsp; &nbsp; /2026 | &nbsp; &nbsp; /&nbsp; &nbsp; /2026 | &nbsp; &nbsp; /&nbsp; &nbsp; /2026 |
 
 ---
 

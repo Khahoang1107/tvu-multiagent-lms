@@ -1,0 +1,1 @@
+Xin chào. Trong bài học này, chúng ta cùng tìm hiểu tài liệu test_rag.txt.
