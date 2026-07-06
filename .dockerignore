@@ -1,4 +1,6 @@
 .git
+.agents
+.cache
 .idea
 .vscode
 .venv*
@@ -7,6 +9,8 @@
 **/.pytest_cache
 **/*.log
 logs
+exports
+services/lms-api/data/generated_videos
 .env
 .env.docker
 .coverage

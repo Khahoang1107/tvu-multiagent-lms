@@ -1,0 +1,61 @@
+{
+  "job_id": "352ab5df80de4e3183937f9053325430",
+  "doc_id": "80cea28c",
+  "title": "test_rag.txt",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "test_rag.txt",
+      "bullets": [
+        "Môn học: SOA",
+        "Kỹ năng: soa_LO2"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về test_rag.txt. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "test_rag.txt"
+    },
+    {
+      "type": "content",
+      "title": "Tổng Quan Kiến Trúc Dịch Vụ",
+      "bullets": [
+        "SOA là kiến trúc hướng dịch vụ, tập trung tái sử dụng các chức năng nghiệp vụ.",
+        "RESTful API dùng các phương thức HTTP (GET, POST, PUT, DELETE) cho các thao tác dữ liệu.",
+        "SOAP sử dụng XML để truyền dữ liệu và WSDL để mô tả dịch vụ.",
+        "Microservices chia ứng dụng thành các dịch vụ nhỏ, độc lập, dễ phát triển và triển khai."
+      ],
+      "narration": "Chào các em, trên slide này chúng ta sẽ cùng điểm qua một số kiến trúc dịch vụ quan trọng trong phát triển phần mềm hiện đại. Mỗi kiến trúc lại có những đặc điểm riêng biệt và phù hợp với từng loại dự án khác nhau. Hiểu rõ từng loại sẽ giúp chúng ta lựa chọn giải pháp tối ưu cho ứng dụng của mình. Hãy cùng xem xét kỹ hơn nhé.",
+      "source": "test_rag.txt (chunk 1/1)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về test_rag.txt. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "test_rag.txt"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "test_rag.txt",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Tổng Quan Kiến Trúc Dịch Vụ",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "windows_sapi",
+  "llm_used": true,
+  "created_at": "2026-07-05T11:58:14.901991+00:00",
+  "video_url": "/videos/352ab5df80de4e3183937f9053325430/file"
+}

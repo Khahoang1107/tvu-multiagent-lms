@@ -1,0 +1,112 @@
+{
+  "job_id": "d0a22877b83148cc862fa46ff9757d0c",
+  "doc_id": "74180f0a",
+  "title": "qlda",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "qlda",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: MULTI_CLO"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về qlda. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "qldn.ppt.pptx"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát Thực hiện và Giải quyết Vấn đề Dự án",
+      "bullets": [
+        "Xây dựng kế hoạch tỉ mỉ, nỗ lực thực hiện theo. Nếu có sai lệch, cần điều tra nguyên nhân, khắc phục và điều chỉnh kế hoạch.",
+        "Luôn nắm rõ hiện trạng dự án, điều phối kịp thời khi có trở ngại. Ưu tiên kiểm soát chất lượng, lịch trình, nguồn lực và chi phí.",
+        "Vấn đề là không thể tránh khỏi trong dự án. Cần sớm phát hiện và hành động thích hợp, hiệu quả để giải quyết chúng.",
+        "Khuyến khích thành viên thẳng thắn chia sẻ vấn đề trong các buổi họp, đối thoại hàng ngày để kịp thời nhận diện."
+      ],
+      "narration": "Chào các bạn, hôm nay chúng ta sẽ đi sâu vào phần kiểm soát và điều phối dự án. Khi thực hiện một dự án, điều quan trọng là phải bám sát kế hoạch đã đề ra. Tuy nhiên, nếu có bất kỳ sai lệch nào, chúng ta phải ngay lập tức tìm hiểu nguyên nhân, đưa ra giải pháp và điều chỉnh lại kế hoạch cho phù hợp. Điều này đòi hỏi người quản lý dự án phải luôn chủ động theo dõi và giải quyết các vấn đề phát sinh một cách nhanh chóng, hiệu quả. Hãy nhớ, việc tạo ra môi trường cởi mở để mọi người dễ dàng chia sẻ khó khăn là chìa khóa để dự án thành công.",
+      "source": "qldn.ppt.pptx (chunk 1/4)"
+    },
+    {
+      "type": "content",
+      "title": "Báo cáo Trạng thái Dự án",
+      "bullets": [
+        "So sánh thực trạng với kế hoạch, nhận diện sai khác để kịp thời đề xuất hành động sửa chữa cần thiết.",
+        "Thiết lập hệ thống trao đổi thông tin hiệu quả, hỗ trợ cả báo cáo chính thức và phi chính thức.",
+        "Phân chia tần suất báo cáo (ngày, tuần, tháng) nhằm nắm bắt trạng thái dự án kịp thời và liên tục.",
+        "Báo cáo tuần cần đầy đủ thông tin về hoạt động, tiến độ, thay đổi, vấn đề và rủi ro hiện tại của dự án."
+      ],
+      "narration": "Chào các em, slide hôm nay chúng ta sẽ cùng tìm hiểu về một khía cạnh rất quan trọng trong quản lý dự án: đó là báo cáo trạng thái dự án. Việc nắm bắt chính xác tình hình hiện tại của dự án là nền tảng để đưa ra các quyết định kịp thời và hiệu quả. Chúng ta cần so sánh thực tế với kế hoạch ban đầu, qua đó nhận diện được những điểm chênh lệch và chủ động đưa ra các giải pháp khắc phục. Một hệ thống trao đổi thông tin rõ ràng, minh bạch sẽ giúp chúng ta tổng hợp dữ liệu từ mọi thành viên, đảm bảo mọi người đều nắm được bức tranh chung của dự án. Đừng quên, việc duy trì tần suất báo cáo đều đặn là chìa khóa để dự án luôn đi đúng hướng nhé.",
+      "source": "qldn.ppt.pptx (chunk 2/4)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát tiến độ dự án",
+      "bullets": [
+        "Hiểu trạng thái tiến độ dự án so với kế hoạch đã đề ra.",
+        "Kịp thời phát hiện các vấn đề, sai lệch so với kế hoạch ban đầu.",
+        "Đề xuất và xây dựng các biện pháp sửa chữa, giải quyết vấn đề hiệu quả.",
+        "Thu thập thông tin, so sánh thực tế với kế hoạch để lập báo cáo."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ cùng tìm hiểu về kiểm soát tiến độ dự án. Đây là một công việc cực kỳ quan trọng giúp chúng ta nắm bắt được dự án đang đi đến đâu so với kế hoạch ban đầu. Việc thường xuyên thu thập thông tin và so sánh thực tế với kế hoạch sẽ giúp chúng ta phát hiện sớm các vấn đề. Từ đó, chúng ta có thể nhanh chóng tìm ra giải pháp để đưa dự án trở lại đúng quỹ đạo hoặc điều chỉnh kế hoạch một cách phù hợp.",
+      "source": "qldn.ppt.pptx (chunk 3/4)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát chi phí dự án",
+      "bullets": [
+        "Theo dõi, so sánh chi phí thực tế với kế hoạch để đảm bảo dự án không vượt ngân sách.",
+        "Đánh giá hiệu quả chi phí dựa trên ba nhân tố cơ sở chính: BCWS, BCWP và ACWP.",
+        "BCWS (Chi phí theo ngân sách của công việc theo lịch) là chi phí dự kiến cho công việc đã lên kế hoạch.",
+        "BCWP (Chi phí theo ngân sách của công việc đã làm) là chi phí dự kiến cho công việc đã hoàn thành; ACWP là chi phí thực tế đã bỏ ra."
+      ],
+      "narration": "Chào các em. Hôm nay chúng ta sẽ cùng tìm hiểu về một khía cạnh rất quan trọng trong quản lý dự án, đó là kiểm soát chi phí. Để dự án thành công, chúng ta cần liên tục theo dõi và đảm bảo rằng chi phí thực tế không vượt quá ngân sách đã được duyệt. Việc sử dụng các công cụ như BCWS, BCWP, và ACWP sẽ giúp chúng ta có cái nhìn rõ ràng về tình hình tài chính của dự án và đưa ra các điều chỉnh kịp thời khi cần thiết. Nắm vững những khái niệm này sẽ giúp các em quản lý tài chính dự án một cách hiệu quả.",
+      "source": "qldn.ppt.pptx (chunk 4/4)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về qlda. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "qldn.ppt.pptx"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "qlda",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Kiểm soát Thực hiện và Giải quyết Vấn đề Dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Báo cáo Trạng thái Dự án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Kiểm soát tiến độ dự án",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Kiểm soát chi phí dự án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "windows_sapi",
+  "llm_used": true,
+  "created_at": "2026-07-05T11:44:36.491394+00:00",
+  "video_url": "/videos/d0a22877b83148cc862fa46ff9757d0c/file"
+}

@@ -25,7 +25,7 @@ import json
 import uuid
 import html
 import re
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 
@@ -220,6 +220,151 @@ def get_difficulty_for_mastery(p: float) -> str:
     if p < 0.40: return "easy"
     if p < 0.70: return "medium"
     return "hard"
+
+
+def _split_mcq_text(raw_text: str) -> tuple[str, List[Dict[str, str]]]:
+    """Split Moodle/test_system question text into stem + A/B/C/D options."""
+    text = re.sub(r"\s+", " ", str(raw_text or "")).strip()
+    if not text:
+        return "", []
+
+    matches = list(re.finditer(r"([A-D])\.\s*", text))
+    ordered_matches = []
+    next_label = "A"
+    for match in matches:
+        if match.group(1) == next_label:
+            ordered_matches.append(match)
+            if next_label == "D":
+                break
+            next_label = chr(ord(next_label) + 1)
+    if len(ordered_matches) != 4:
+        return text, []
+
+    stem = text[:ordered_matches[0].start()].strip()
+    options: List[Dict[str, str]] = []
+    for index, match in enumerate(ordered_matches):
+        option_id = match.group(1)
+        start = match.end()
+        end = ordered_matches[index + 1].start() if index < 3 else len(text)
+        option_text = text[start:end].strip()
+        if option_text:
+            options.append({"id": option_id, "text": option_text})
+    return stem, options
+
+
+def _normalize_course_code(value: str) -> str:
+    code = str(value or "").strip().upper()
+    if code in {"QLDA", "QLDA-CNTT"}:
+        return "QLDA_CNTT"
+    return code
+
+
+def _load_real_quiz_questions_from_mongo(request: QuizGenerateRequest, allow_ungraded: bool = False) -> List[QuizQuestion]:
+    """Load canonical questions from MongoDB question_bank."""
+    try:
+        from pymongo import MongoClient
+    except Exception:
+        return []
+
+    course_code = _normalize_course_code(request.course_code or request.subject)
+    if not course_code:
+        return []
+
+    try:
+        uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+        db_name = os.getenv("MONGO_DATABASE", "mas_lms_learning")
+        client = MongoClient(uri, serverSelectionTimeoutMS=2500)
+        client.admin.command("ping")
+        collection = client[db_name].question_bank
+        target_skills = {
+            str(s.skill_id).strip().upper()
+            for s in request.skill_states
+            if str(s.skill_id or "").strip()
+        }
+        query: Dict[str, Any] = {
+            "CourseID": course_code,
+            "IsActive": {"$ne": False},
+        }
+        if not allow_ungraded:
+            query["CorrectAnswer"] = {"$exists": True, "$nin": ["", None]}
+        if target_skills:
+            query["CLOID"] = {"$in": sorted(target_skills)}
+
+        rows = list(
+            collection.find(query).sort(
+                [("TestID", 1), ("QuestID", 1)]
+            ).limit(max(int(request.num_questions or 10) * 3, 30))
+        )
+    except Exception:
+        return []
+
+    questions: List[QuizQuestion] = []
+    for row in rows:
+        stem = str(row.get("QuestionText") or "").strip()
+        options = row.get("Options") or []
+        if len(options) != 4:
+            stem, options = _split_mcq_text(stem)
+        answer = str(row.get("CorrectAnswer") or "").strip()[:1].upper()
+        if not stem or len(options) != 4:
+            continue
+        if answer not in {"A", "B", "C", "D"} and not allow_ungraded:
+            continue
+        p_mastery = 0.5
+        # CLO is the course-level outcome assessed by a course question.
+        skill_id = str(row.get("CLOID") or "general")
+        for state in request.skill_states:
+            if str(state.skill_id).strip().upper() == skill_id.upper():
+                p_mastery = state.p_mastery
+                break
+        questions.append(QuizQuestion(
+            id=len(questions) + 1,
+            question=stem,
+            options=[QuizOption(**option) for option in options],
+            correct_answer=answer if answer in {"A", "B", "C", "D"} else "",
+            explanation=(
+                str(row.get("Explanation") or "").strip()
+                or f"Câu hỏi thật từ MongoDB question_bank ({row.get('TestID', '')}/{row.get('QuestID', '')})."
+                if answer in {"A", "B", "C", "D"}
+                else "Câu hỏi thật từ MongoDB question_bank; chưa có CorrectAnswer nên chỉ dùng ở chế độ luyện tập chưa chấm điểm."
+            ),
+            bloom_level=get_bloom_for_mastery(p_mastery),
+            skill_id=skill_id,
+            difficulty=get_difficulty_for_mastery(p_mastery),
+            difficulty_reason=(
+                "Câu hỏi thật từ question_bank; độ khó hiển thị theo BKT hiện tại."
+                if answer in {"A", "B", "C", "D"}
+                else "Câu hỏi thật từ QLDA question_bank; chưa chấm điểm vì thiếu CorrectAnswer."
+            ),
+            source_label=f"MongoDB question_bank · {course_code}",
+            source_id=str(row.get("QuestionBankID") or row.get("QuestID") or ""),
+            grounding_score=1.0,
+        ))
+        if len(questions) >= request.num_questions:
+            break
+    return questions
+
+
+def _mongo_question_bank_counts(course_code: str) -> Dict[str, int]:
+    course = _normalize_course_code(course_code)
+    if not course:
+        return {"total": 0, "with_correct_answer": 0}
+    try:
+        from pymongo import MongoClient
+        uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+        db_name = os.getenv("MONGO_DATABASE", "mas_lms_learning")
+        client = MongoClient(uri, serverSelectionTimeoutMS=2500)
+        client.admin.command("ping")
+        collection = client[db_name].question_bank
+        active_query = {"CourseID": course, "IsActive": {"$ne": False}}
+        return {
+            "total": int(collection.count_documents(active_query)),
+            "with_correct_answer": int(collection.count_documents({
+                **active_query,
+                "CorrectAnswer": {"$exists": True, "$nin": ["", None]},
+            })),
+        }
+    except Exception:
+        return {"total": 0, "with_correct_answer": 0}
 
 def _rag_source_from_chunk(chunk: Dict[str, Any]) -> Dict[str, Any]:
     meta = chunk.get("doc_meta") or {}
@@ -474,35 +619,6 @@ async def generate_with_gemini(
         })
     return grounded_questions, "Câu hỏi được tạo từ các chunk có độ tương đồng embedding cao nhất.", "Không sử dụng dữ liệu mô phỏng."
 
-    # Legacy fallback kept unreachable for backward compatibility.
-    def _simple_question(i: int) -> dict:
-        qtxt = f"{subject} - câu hỏi cơ bản {i+1}"
-        if has_context:
-            excerpt = context_text.split('\n')[0][:120]
-            qtxt = f"Theo tài liệu: {excerpt}... Hỏi: {subject} - câu {i+1}"
-        opts = [
-            {"id":"A","text":"Đáp án A (đúng)"},
-            {"id":"B","text":"Đáp án B"},
-            {"id":"C","text":"Đáp án C"},
-            {"id":"D","text":"Đáp án D"},
-        ]
-        return {
-            "question": qtxt,
-            "options": opts,
-            "correct_answer": "A",
-            "explanation": "Đáp án A đúng theo tóm tắt tài liệu.",
-            "bloom_level": get_bloom_for_mastery(skill_states[0].p_mastery) if skill_states else "remember",
-            "skill_id": skill_states[0].skill_id if skill_states else "general",
-            "difficulty": get_difficulty_for_mastery(skill_states[0].p_mastery) if skill_states else "easy",
-            "difficulty_reason": "Tự động (fallback)",
-            "source_label": "Tài liệu nội bộ" if has_context else "Kiến thức chung",
-        }
-
-    questions = [_simple_question(i) for i in range(num_questions)]
-    ai_assessment = "Sinh viên cần củng cố phần cơ bản của môn học (fallback)."
-    adaptive_note = "Tạo câu hỏi đơn giản do Gemini không khả dụng."
-    return questions, ai_assessment, adaptive_note
-
 # ─── Endpoints
 @app.post("/quiz/generate", response_model=GeneratedQuiz)
 async def generate_quiz(request: QuizGenerateRequest):
@@ -569,9 +685,13 @@ async def upload_document(
     file:     UploadFile = File(...),
     skill_id: str  = Form(default=""),
     subject:  str  = Form(default=""),
-    uploaded_by: str = Form(default="teacher")
+    uploaded_by: str = Form(default="teacher"),
+    title: str = Form(default=""),
+    doc_type: str = Form(default="document"),
 ):
     ext = Path(file.filename).suffix.lower()
+    if ext == ".ppt":
+        raise HTTPException(400, "File .ppt là định dạng PowerPoint cũ. Vui lòng Save As sang .pptx hoặc xuất PDF rồi upload lại.")
     if ext not in get_supported_extensions():
         raise HTTPException(400, f"Dinh dang '{ext}' khong duoc ho tro. Ho tro: {get_supported_extensions()}")
 
@@ -588,8 +708,12 @@ async def upload_document(
         doc_meta = {
             "doc_id": doc_id,
             "filename": file.filename,
+            "title": title or file.filename,
+            "type": doc_type,
             "file_type": result.get('file_type','file'),
             "skill_id": resolved_skill_id,
+            "skill_ids": result.get("skill_ids", []),
+            "clo_ids": result.get("clo_ids", []),
             "subject": subject,
             "uploaded_by": uploaded_by,
             "source_type": "document",
@@ -600,7 +724,7 @@ async def upload_document(
             "added_at": datetime.utcnow().isoformat(),
         }
         add_document(doc_meta, result['chunks'])
-        return {"success":True, "doc_id":doc_id, "filename":file.filename, "skill_id": resolved_skill_id, "auto_skill": result.get("auto_skill"), "skill_auto_detected": result.get("skill_auto_detected", False), "total_chunks":result['total_chunks'], "total_chars":result['total_chars'], "preview":result.get('preview','')[:300], "message":f"Da xu ly thanh cong: {result['total_chunks']} chunks"}
+        return {"success":True, "doc_id":doc_id, "title": title or file.filename, "filename":file.filename, "type": doc_type, "subject": subject, "skill_id": resolved_skill_id, "skill_ids": result.get("skill_ids", []), "clo_ids": result.get("clo_ids", []), "auto_skill": result.get("auto_skill"), "skill_auto_detected": result.get("skill_auto_detected", False), "total_chunks":result['total_chunks'], "total_chars":result['total_chars'], "preview":result.get('preview','')[:300], "message":f"Da xu ly thanh cong: {result['total_chunks']} chunks / {len(result.get('clo_ids', []))} CLO"}
     except HTTPException:
         raise
     except Exception as e:
@@ -671,6 +795,12 @@ async def crawl_source(src_id: str):
             "chunk_idx": i,
             "source_label": f"{src['title']} (Web chunk {i+1})",
             "doc_id": doc_id,
+            "subject": src.get("subject", ""),
+            "course_code": src.get("subject", ""),
+            "skill_id": resolved_skill_id,
+            "clo_id": resolved_skill_id,
+            "clo_confidence": 1.0 if src.get("skill_id") and src.get("skill_id") != "__auto__" else auto_skill.get("confidence", 0.0),
+            "clo_method": "teacher_selected_url" if src.get("skill_id") and src.get("skill_id") != "__auto__" else auto_skill.get("method", "auto"),
         })
         
     doc_meta = {
@@ -781,44 +911,109 @@ def _is_allowed_rag_file(path: Path) -> bool:
         return False
 
 
-def _build_study_guide_html(doc: Dict[str, Any], chunks: List[Dict[str, Any]]) -> str:
-    title = html.escape(str(doc.get("title") or doc.get("filename") or "Học liệu RAG"))
-    sections = [
-        str(chunk.get("text", "")).strip()
-        for chunk in chunks
-        if str(chunk.get("text", "")).strip()
+def _resolve_rag_file(file_path: str = "", filename: str = "") -> Optional[Path]:
+    """Resolve persisted upload paths across Windows host and Linux containers."""
+    allowed_roots = [
+        UPLOAD_DIR.resolve(),
+        (Path(__file__).resolve().parents[2] / "multiagent" / "data" / "uploads").resolve(),
+        (Path(__file__).resolve().parents[3] / "data" / "uploads").resolve(),
     ]
-    full_text = " ".join(sections)
-    intro = html.escape(full_text[:850] or "Chưa có đủ nội dung để tạo tài liệu học tập.")
-    keyword_values = []
-    for token in full_text.replace("\n", " ").split():
-        clean = token.strip(".,:;()[]{}\"'").strip()
-        key = clean.lower()
-        if len(clean) >= 5 and key not in {"trang", "slide", "chuong", "module", "content"} and key not in keyword_values:
-            keyword_values.append(key)
-        if len(keyword_values) >= 10:
-            break
-    keywords = "".join(f"<li>{html.escape(word)}</li>" for word in keyword_values) or "<li>Đọc tài liệu gốc để bổ sung thuật ngữ.</li>"
-    body = "".join(
-        f"<section><h3>{idx}. Nội dung trọng tâm</h3><p>{html.escape(text[:1600])}</p></section>"
-        for idx, text in enumerate(sections[:8], start=1)
-    ) or "<p>Chưa có nội dung học tập phù hợp trong kho tri thức.</p>"
+
+    if file_path:
+        direct_path = Path(file_path)
+        if direct_path.exists() and direct_path.is_file() and _is_allowed_rag_file(direct_path):
+            return direct_path.resolve()
+
+    candidate_names = []
+    for value in (filename, file_path):
+        if not value:
+            continue
+        # Metadata may contain a Windows absolute path even when running in Linux.
+        name = PureWindowsPath(str(value)).name
+        if name and name not in candidate_names:
+            candidate_names.append(name)
+
+    for root in allowed_roots:
+        if not root.exists():
+            continue
+        for name in candidate_names:
+            for candidate in root.rglob(name):
+                if candidate.is_file() and _is_allowed_rag_file(candidate):
+                    return candidate.resolve()
+    return None
+
+
+def _build_study_guide_html(doc: Dict[str, Any], chunks: List[Dict[str, Any]]) -> str:
+    raw_title = str(doc.get("title") or doc.get("filename") or "Học liệu RAG")
+    title = html.escape(raw_title)
+    source_sections = []
+    for index, chunk in enumerate(chunks):
+        text = re.sub(r"\s+", " ", str(chunk.get("text", ""))).strip()
+        if len(text) < 40:
+            continue
+        source_sections.append({
+            "text": text,
+            "label": str(chunk.get("source_label") or f"Đoạn nguồn {index + 1}"),
+        })
+    full_text = " ".join(item["text"] for item in source_sections)
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+|(?=\[Trang\s+\d+\])", full_text)
+        if len(sentence.strip()) >= 35
+    ]
+    summary_sentences = sentences[:6]
+    intro = html.escape(" ".join(summary_sentences)[:1800] or "Chưa có đủ nội dung để tạo tài liệu học tập.")
+
+    stop_words = {"trang", "slide", "chuong", "module", "content", "được", "trong", "những", "không", "các", "một", "this", "that", "with", "from", "have", "your", "about"}
+    frequency: Dict[str, int] = {}
+    display_value: Dict[str, str] = {}
+    for token in re.findall(r"[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ0-9_-]{3,}", full_text):
+        key = token.casefold()
+        if key in stop_words or key.isdigit():
+            continue
+        frequency[key] = frequency.get(key, 0) + 1
+        display_value.setdefault(key, token)
+    keyword_values = sorted(frequency, key=lambda key: (-frequency[key], key))[:12]
+    keywords = "".join(
+        f"<li><strong>{html.escape(display_value[key])}</strong> <span style='color:#64748b'>({frequency[key]} lần trong nguồn)</span></li>"
+        for key in keyword_values
+    ) or "<li>Đọc tài liệu gốc để bổ sung thuật ngữ.</li>"
+
+    body_parts = []
+    for idx, item in enumerate(source_sections[:12], start=1):
+        text = item["text"][:2600]
+        page_match = re.search(r"\[Trang\s+(\d+)\]", text, flags=re.I)
+        heading = f"Phần {idx}"
+        if page_match:
+            heading += f" · từ trang {page_match.group(1)}"
+        body_parts.append(
+            f"<section><h3>{heading}</h3><p>{html.escape(text)}</p>"
+            f"<small style='color:#64748b'>Nguồn: {html.escape(item['label'])}</small></section>"
+        )
+    body = "".join(body_parts) or "<p>Chưa có nội dung học tập phù hợp trong kho tri thức.</p>"
+    skill = html.escape(str(doc.get("skill_id") or doc.get("subject") or "chưa gắn kỹ năng"))
+    chunk_count = len(source_sections)
+    estimated_minutes = max(5, round(len(full_text.split()) / 180))
     return (
         f"<article class='rag-study-guide'><h2>{title}</h2>"
         f"<p><strong>Nguồn:</strong> {html.escape(str(doc.get('source_type', 'document')))} | "
-        f"<strong>Kỹ năng:</strong> {html.escape(str(doc.get('skill_id', '')))}</p>"
+        f"<strong>Kỹ năng:</strong> {skill} | <strong>Phạm vi:</strong> {chunk_count} đoạn nguồn | "
+        f"<strong>Thời gian đọc:</strong> khoảng {estimated_minutes} phút</p>"
         f"<section><h3>Mục tiêu học tập</h3><ul>"
-        f"<li>Nắm được các ý chính trong tài liệu giáo viên đã cung cấp.</li>"
-        f"<li>Liên hệ nội dung với kỹ năng/PLO {html.escape(str(doc.get('skill_id', '')))}.</li>"
-        f"<li>Có thể tự tóm tắt và áp dụng vào bài tập hoặc tình huống liên quan.</li>"
+        f"<li>Giải thích được các khái niệm và luận điểm chính bằng ngôn ngữ của người học.</li>"
+        f"<li>Liên hệ từng phần nội dung với kỹ năng/CLO <strong>{skill}</strong> đang được đề xuất.</li>"
+        f"<li>Vận dụng kiến thức vào ví dụ, bài tập hoặc tình huống tương tự.</li>"
+        f"<li>Đối chiếu câu trả lời với đúng đoạn nguồn thay vì suy đoán ngoài tài liệu.</li>"
         f"</ul></section>"
-        f"<section><h3>Tóm tắt nhanh</h3><p>{intro}</p></section>"
+        f"<section><h3>Tóm tắt có căn cứ</h3><p>{intro}</p></section>"
         f"{body}"
         f"<section><h3>Thuật ngữ và ý cần ghi nhớ</h3><ul>{keywords}</ul></section>"
         f"<section><h3>Câu hỏi tự kiểm tra</h3><ol>"
-        f"<li>Ý tưởng trung tâm của tài liệu này là gì?</li>"
-        f"<li>Nội dung nào liên quan trực tiếp đến kỹ năng/PLO đang yếu?</li>"
-        f"<li>Nếu áp dụng vào bài tập thực hành, bạn sẽ làm bước nào đầu tiên?</li>"
+        f"<li>Ba luận điểm quan trọng nhất của tài liệu là gì? Nêu đoạn nguồn hỗ trợ.</li>"
+        f"<li>Nội dung nào liên quan trực tiếp đến kỹ năng/CLO {skill} và liên quan như thế nào?</li>"
+        f"<li>Hãy tạo một ví dụ đúng và một phản ví dụ cho khái niệm trung tâm.</li>"
+        f"<li>Nếu áp dụng vào bài tập thực hành, bạn sẽ làm các bước nào và kiểm tra kết quả ra sao?</li>"
+        f"<li>Phần nào bạn còn chưa chắc? Hãy mở tài liệu gốc và ghi lại trang/đoạn cần xem lại.</li>"
         f"</ol></section>"
         f"</article>"
     )
@@ -833,8 +1028,8 @@ def get_rag_document_content(doc_id: str):
     doc = content["document"]
     chunks = content["chunks"]
     public_url = _public_upload_url(doc.get("file_path", ""), doc.get("url", ""))
-    file_path = doc.get("file_path", "")
-    if not public_url and file_path and _is_allowed_rag_file(Path(file_path)):
+    resolved_file = _resolve_rag_file(doc.get("file_path", ""), doc.get("filename", ""))
+    if not public_url and resolved_file:
         public_url = f"/api/documents/{doc_id}/file"
     return {
         "doc_id": doc_id,
@@ -858,11 +1053,13 @@ def get_rag_document_file(doc_id: str):
     content = get_document_content(doc_id)
     if not content:
         raise HTTPException(404, "Document not found")
-    file_path = content["document"].get("file_path", "")
-    if not file_path:
+    document = content["document"]
+    file_path = document.get("file_path", "")
+    filename = document.get("filename", "")
+    if not file_path and not filename:
         raise HTTPException(404, "Document has no local file")
-    path = Path(file_path)
-    if not path.exists() or not _is_allowed_rag_file(path):
+    path = _resolve_rag_file(file_path, filename)
+    if path is None:
         raise HTTPException(404, "File not found")
     return FileResponse(str(path), filename=path.name, content_disposition_type="inline")
 

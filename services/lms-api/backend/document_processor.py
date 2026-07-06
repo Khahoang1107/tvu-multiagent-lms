@@ -104,6 +104,9 @@ def parse_pdf(file_path: str) -> str:
 
 def parse_pptx(file_path: str) -> str:
     """Extract text from PowerPoint slides"""
+    if Path(file_path).suffix.lower() == ".ppt":
+        raise ValueError("File .ppt cũ cần chuyển sang .pptx hoặc PDF trước khi upload.")
+
     try:
         from pptx import Presentation
         prs = Presentation(file_path)
@@ -211,10 +214,13 @@ SKILL_KEYWORDS: Dict[str, Dict[str, List[str]]] = {
         ],
     },
     "QLDA_CNTT": {
-        "PLO1": ["project charter", "stakeholder", "wbs", "work breakdown", "scope", "lap ke hoach", "ke hoach du an"],
-        "PLO2": ["risk", "risk management", "scope management", "rui ro", "pham vi", "change request", "requirement"],
-        "PLO3": ["estimate", "estimation", "cost", "budget", "schedule", "critical path", "pert", "cocomo", "uoc luong", "chi phi", "thoi gian"],
-        "PLO4": ["progress", "tracking", "gantt", "earned value", "evm", "report", "monitoring", "tien do", "bao cao"],
+        "CLO1": ["project", "du an", "project charter", "stakeholder", "life cycle", "sdlc", "khoi tao", "muc tieu"],
+        "CLO2": ["communication", "giao tiep", "truyen thong", "lang nghe", "thuyet trinh", "xung dot", "dam phan", "bao cao"],
+        "CLO3": ["estimate", "estimation", "function point", "cocomo", "loc", "effort", "uoc luong", "diem chuc nang", "nguoi ngay", "chi phi", "ngan sach"],
+        "CLO4": ["schedule", "critical path", "pert", "cpm", "gantt", "float", "slack", "lap lich", "lich bieu", "so do mang", "tien do", "duong gang", "tha noi"],
+        "CLO5": ["monitoring", "control", "earned value", "planned value", "evm", "cpi", "spi", "pv", "ev", "ac", "gia tri thu duoc", "chi so thuc hien", "bien dong chi phi", "giam sat", "kiem soat du an", "bao cao tien do", "bao cao tuan", "dieu chinh ke hoach"],
+        "CLO6": ["scope", "wbs", "work breakdown", "quality", "integration", "change control", "pham vi", "chat luong", "pareto", "tich hop", "ban dieu khien thay doi", "ccb"],
+        "CLO7": ["resource", "risk", "microsoft project", "ms project", "herzberg", "maslow", "nhan luc", "tai nguyen", "rui ro"],
     },
     "DBS": {
         "dbs_LO1": [
@@ -240,7 +246,12 @@ def _normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", text.lower())
 
 
-def detect_skill_from_text(text: str, filename: str = "", subject: str = "") -> Dict[str, Any]:
+def detect_skill_from_text(
+    text: str,
+    filename: str = "",
+    subject: str = "",
+    allow_fallback: bool = True,
+) -> Dict[str, Any]:
     """Infer the most likely course skill/LO from parsed teaching material."""
     course = (subject or "").strip().upper()
     candidates = SKILL_KEYWORDS.get(course)
@@ -256,9 +267,16 @@ def detect_skill_from_text(text: str, filename: str = "", subject: str = "") -> 
         found: List[str] = []
         for keyword in keywords:
             key = _normalize_text(keyword)
-            count = haystack.count(key)
+            # Short outcome acronyms such as EV/AC/PV must match whole words;
+            # substring counting would classify ordinary Vietnamese text as EVM.
+            count = (
+                len(re.findall(rf"\b{re.escape(key)}\b", haystack))
+                if len(key) <= 3
+                else haystack.count(key)
+            )
             if count:
-                score += count * (2.0 if " " in key else 1.0)
+                phrase_weight = 1.0 + min(key.count(" "), 4)
+                score += count * phrase_weight
                 found.append(keyword)
 
         lo_token = _normalize_text(skill.split("_")[-1])
@@ -271,13 +289,17 @@ def detect_skill_from_text(text: str, filename: str = "", subject: str = "") -> 
             matches[skill] = found[:5]
 
     if not scores:
-        fallback = next(iter(candidates), "")
+        fallback = next(iter(candidates), "") if allow_fallback else ""
         return {
             "skill_id": fallback,
             "confidence": 0.0,
             "matched_keywords": [],
-            "method": "fallback",
-            "reason": "No strong keyword match; used first course LO as fallback.",
+            "method": "fallback" if fallback else "unclassified",
+            "reason": (
+                "No strong keyword match; used first course CLO as fallback."
+                if fallback
+                else "No strong keyword match in this chunk."
+            ),
         }
 
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
@@ -335,27 +357,72 @@ def process_document(
         raise ValueError("Không thể trích xuất nội dung từ file này")
 
     auto_skill = detect_skill_from_text(raw_text, filename=filename, subject=subject)
-    final_skill_id = skill_id if skill_id and skill_id != "__auto__" else auto_skill.get("skill_id", "")
+    is_auto = not (skill_id and skill_id != "__auto__")
 
     # Chunk the text. Keep one chunk for short teaching materials so RAG still has context.
     text_chunks = chunk_text(raw_text)
     if not text_chunks and raw_text.strip():
         text_chunks = [raw_text.strip()]
 
+    chunk_analyses = []
+    for chunk_text_item in text_chunks:
+        if is_auto:
+            chunk_analyses.append(detect_skill_from_text(
+                chunk_text_item, subject=subject, allow_fallback=False
+            ))
+        else:
+            chunk_analyses.append({
+                "skill_id": skill_id, "confidence": 1.0,
+                "matched_keywords": [], "method": "teacher_selected",
+                "reason": "CLO selected by teacher.",
+            })
+
+    classified_positions = [
+        index for index, item in enumerate(chunk_analyses) if item.get("skill_id")
+    ]
+    document_fallback = auto_skill.get("skill_id", "")
+    for index, item in enumerate(chunk_analyses):
+        if item.get("skill_id"):
+            continue
+        if classified_positions:
+            nearest = min(classified_positions, key=lambda pos: abs(pos - index))
+            inherited = chunk_analyses[nearest]
+            item.update({
+                "skill_id": inherited.get("skill_id", ""),
+                "confidence": 0.25,
+                "method": "section_inheritance",
+                "reason": f"Inherited from neighboring chunk {nearest + 1}.",
+            })
+        else:
+            item.update({"skill_id": document_fallback, "confidence": 0.0})
+
     chunks = []
-    for i, chunk_text_item in enumerate(text_chunks):
+    for i, (chunk_text_item, chunk_auto) in enumerate(zip(text_chunks, chunk_analyses)):
+        chunk_skill_id = chunk_auto.get("skill_id", "")
         chunks.append({
             "text": chunk_text_item,
             "chunk_idx": i,
             "source_label": f"{filename} (chunk {i+1}/{len(text_chunks)})",
             "doc_id": doc_id,
+            "skill_id": chunk_skill_id,
+            "clo_id": chunk_skill_id,
+            "clo_confidence": chunk_auto.get("confidence", 0.0),
+            "clo_method": chunk_auto.get("method", "unclassified"),
+            "matched_keywords": chunk_auto.get("matched_keywords", []),
         })
+
+    skill_ids = list(dict.fromkeys(
+        chunk.get("skill_id") for chunk in chunks if chunk.get("skill_id")
+    ))
+    final_skill_id = skill_ids[0] if len(skill_ids) == 1 else "MULTI_CLO"
 
     return {
         "doc_id": doc_id,
         "filename": filename,
         "file_type": file_type,
         "skill_id": final_skill_id,
+        "skill_ids": skill_ids,
+        "clo_ids": skill_ids,
         "subject": subject,
         "uploaded_by": uploaded_by,
         "total_chunks": len(chunks),
@@ -363,9 +430,9 @@ def process_document(
         "chunks": chunks,
         "preview": raw_text[:500] + "..." if len(raw_text) > 500 else raw_text,
         "auto_skill": auto_skill,
-        "skill_auto_detected": not (skill_id and skill_id != "__auto__"),
+        "skill_auto_detected": is_auto,
     }
 
 
 def get_supported_extensions() -> List[str]:
-    return ['.pdf', '.pptx', '.ppt', '.docx', '.doc', '.txt']
+    return ['.pdf', '.pptx', '.docx', '.txt']

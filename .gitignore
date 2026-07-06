@@ -16,3 +16,23 @@ node_modules/
 .cache/
 *.err.log
 *.out.log
+# Ignore tests and checks
+test_*.py
+tests/
+check_*.py
+tmp_check_*.py
+inspect_db.py
+extract_*.py
+search_*.py
+manual_*.py
+fix_*.py
+patch_*.py
+find_*.py
+build_*.py
+add_*.py
+restore_*.py
+update_*.py
+inc_*.py
+inject_*.py
+create_presentation*.py
+.coverage

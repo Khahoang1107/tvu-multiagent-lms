@@ -1,0 +1,127 @@
+{
+  "job_id": "7052ad2301fd4ad0a04d13667a854448",
+  "doc_id": "7daa3d7f",
+  "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: MULTI_CLO"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    },
+    {
+      "type": "content",
+      "title": "Dự án: Khái niệm, đặc trưng và mục tiêu",
+      "bullets": [
+        "Dự án là nỗ lực tạm thời tạo ra sản phẩm, dịch vụ hoặc kết quả độc nhất.",
+        "Có điểm khởi đầu, kết thúc rõ ràng, kết quả độc đáo, mục tiêu cụ thể, sử dụng tài nguyên.",
+        "Dự án CNTT tập trung phát triển phần mềm, hệ thống, hạ tầng mạng, hoặc dịch vụ số.",
+        "Đạt được mục tiêu cụ thể về phạm vi, thời gian, chi phí, chất lượng, và nguồn lực."
+      ],
+      "narration": "Hôm nay, chúng ta sẽ bắt đầu với những khái niệm cơ bản về dự án. Các bạn cần hiểu rằng, một dự án luôn là một nỗ lực tạm thời nhằm tạo ra sản phẩm, dịch vụ hoặc kết quả độc nhất. Nó có những đặc trưng rất riêng như có điểm khởi đầu, kết thúc rõ ràng và hướng tới những mục tiêu cụ thể về phạm vi, thời gian, chi phí. Và trong chương trình này, chúng ta sẽ tập trung nhiều vào các dự án công nghệ thông tin (IT projects) - loại dự án đặc thù và ngày càng quan trọng.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 1/126)"
+    },
+    {
+      "type": "content",
+      "title": "Các Kỹ Thuật Ước Lượng Dự Án",
+      "bullets": [
+        "Tham vấn chuyên gia: Thu thập đánh giá từ những người có kinh nghiệm, kiến thức sâu về dự án.",
+        "Phân tích dữ liệu lịch sử: Dựa vào thông tin từ các dự án tương tự đã thực hiện trong quá khứ.",
+        "Áp dụng công thức: Sử dụng các mô hình toán học đã được thiết lập để tính toán ước lượng."
+      ],
+      "narration": "Trong quá trình ước lượng dự án, có nhiều kỹ thuật khác nhau mà chúng ta có thể áp dụng. Một trong số đó là sử dụng đánh giá của các chuyên gia; những người có kinh nghiệm sẽ đưa ra nhận định dựa trên kiến thức sâu rộng của họ. Bên cạnh đó, việc phân tích dữ liệu từ các dự án tương tự đã thực hiện trong quá khứ cũng cung cấp một cơ sở rất đáng tin cậy. Cuối cùng, chúng ta cũng có thể vận dụng các mô hình và công thức toán học đã được chuẩn hóa để tính toán các giá trị ước lượng một cách khách quan và có hệ thống.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 2/126)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát dự án hiệu quả",
+      "bullets": [
+        "Giám sát dự án chặt chẽ từ nhiều bên liên quan (Ban chỉ đạo, quản lý cấp cao, khách hàng).",
+        "Chủ động phát hiện, phân tích và giải quyết triệt để các vấn đề phát sinh.",
+        "Thực hiện kiểm soát thông qua các buổi họp định kỳ, tổng quan kỹ thuật và báo cáo."
+      ],
+      "narration": "Chào các em, việc kiểm soát dự án là một hoạt động vô cùng quan trọng để đảm bảo dự án đi đúng hướng. Chúng ta cần có sự giám sát liên tục từ nhiều phía, từ ban chỉ đạo, các cấp quản lý cho đến chính khách hàng. Đồng thời, khi có bất kỳ vấn đề nào xuất hiện, chúng ta phải nhanh chóng phát hiện và tìm cách giải quyết ngay lập tức. Các em nhớ nhé, các buổi họp định kỳ, đánh giá kỹ thuật và hệ thống báo cáo chính là những công cụ then chốt giúp chúng ta duy trì sự kiểm soát hiệu quả.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 3/126)"
+    },
+    {
+      "type": "content",
+      "title": "Quy trình quản lý rủi ro dự án",
+      "bullets": [
+        "Nhận diện, phân tích các rủi ro tiềm ẩn, đánh giá khả năng xảy ra và mức độ ảnh hưởng.",
+        "Loại bỏ rủi ro ngay từ đầu nếu có thể, hoặc giảm thiểu tác động tối đa.",
+        "Lập kế hoạch ứng phó chi tiết, chuẩn bị phương án dự phòng khi rủi ro xảy ra.",
+        "Kiểm soát, theo dõi rủi ro liên tục, hành động kịp thời khi phát hiện sự cố."
+      ],
+      "narration": "Các em thân mến, quản lý rủi ro (Risk Management) là một phần không thể thiếu của bất kỳ dự án nào. Để thành công, chúng ta cần một quy trình bài bản, bắt đầu từ việc chủ động nhận diện và phân tích kỹ lưỡng các nguy cơ tiềm ẩn. Sau khi dự đoán, việc quan trọng tiếp theo là tìm mọi cách để loại bỏ hoặc ít nhất là giảm thiểu tác động của chúng. Cuối cùng, chúng ta phải luôn sẵn sàng với các kế hoạch ứng phó và thực hiện kiểm soát chặt chẽ để đảm bảo dự án luôn đi đúng hướng.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 4/126)"
+    },
+    {
+      "type": "content",
+      "title": "Khái niệm cơ bản về Dự án và CNTT",
+      "bullets": [
+        "Dự án là hoạt động có phương pháp để tạo ra sản phẩm hoặc thực tế mới, với nguồn lực xác định.",
+        "Mục tiêu dự án phải cụ thể, rõ ràng, nhằm đáp ứng một nhu cầu chuyên biệt của người dùng.",
+        "Dự án không phải là nghiên cứu trừu tượng hay các đề tài nghiên cứu triển khai.",
+        "Dự án CNTT là tập hợp công việc của nhiều chuyên môn nhằm đạt kết quả, thời gian, kinh phí dự kiến."
+      ],
+      "narration": "Chào các em. Hôm nay, chúng ta sẽ bắt đầu với các khái niệm nền tảng về dự án và đặc biệt là dự án CNTT. Các em cần hình dung, một dự án là một hoạt động có định hướng rõ ràng, được thực hiện có phương pháp để tạo ra một kết quả hoặc một thực tế hoàn toàn mới mẻ, nhằm đáp ứng một nhu cầu cụ thể. Điểm quan trọng là dự án luôn có mục tiêu xác định và có thời điểm kết thúc, khác với các hoạt động duy trì hay nghiên cứu thuần túy. Đặc biệt trong lĩnh vực công nghệ thông tin, một dự án là sự phối hợp của nhiều chuyên gia để hoàn thành một sản phẩm cụ thể, trong giới hạn về thời gian và ngân sách cho phép.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 5/126)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Dự án: Khái niệm, đặc trưng và mục tiêu",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Các Kỹ Thuật Ước Lượng Dự Án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Kiểm soát dự án hiệu quả",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Quy trình quản lý rủi ro dự án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Khái niệm cơ bản về Dự án và CNTT",
+      "type": "content"
+    },
+    {
+      "index": 7,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-05T18:50:25.777379+00:00",
+  "video_url": "/videos/7052ad2301fd4ad0a04d13667a854448/file"
+}

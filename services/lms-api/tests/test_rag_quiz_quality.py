@@ -1,5 +1,26 @@
 from backend.quiz_api import _normalize_and_ground_question
 from backend.knowledge_base import search_chunks
+from backend.document_processor import process_document
+
+
+def test_long_document_is_classified_per_chunk_into_multiple_clos(tmp_path):
+    sections = [
+        "SOA service oriented architecture loose coupling service contract " * 35,
+        "RESTful API HTTP method endpoint resource status code OpenAPI " * 35,
+        "SOAP WSDL XML XSD web service envelope UDDI " * 35,
+        "Microservices Docker Kubernetes API gateway circuit breaker deployment " * 35,
+    ]
+    source = tmp_path / "soa-book.txt"
+    source.write_text("\n\n".join(sections), encoding="utf-8")
+
+    result = process_document(
+        str(source), "doc-multi", source.name, "__auto__", "SOA", "teacher"
+    )
+
+    assert result["total_chunks"] > 1
+    assert len(result["clo_ids"]) >= 3
+    assert result["skill_id"] == "MULTI_CLO"
+    assert all(chunk.get("clo_id") for chunk in result["chunks"])
 
 
 def test_retrieval_removes_duplicate_chunks():

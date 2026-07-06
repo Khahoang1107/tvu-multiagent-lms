@@ -1,0 +1,109 @@
+{
+  "job_id": "fac0dc9043464db1bbcaa1f9d55c254c",
+  "doc_id": "74180f0a",
+  "title": "qlda",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "qlda",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: MULTI_CLO"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về qlda. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "qldn.ppt.pptx"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát quá trình thực hiện dự án",
+      "bullets": [
+        "Thực hiện dự án theo kế hoạch; phát hiện sai lệch, điều tra nguyên nhân, khắc phục và điều chỉnh kịp thời.",
+        "Luôn nắm rõ hiện trạng dự án, điều phối các hoạt động để đạt mục tiêu, đặc biệt về chất lượng, tiến độ, chi phí, nguồn lực.",
+        "Chủ động phát hiện vấn đề sớm, xử lý kịp thời để tránh ảnh hưởng dự án; khuyến khích thành viên nêu vấn đề."
+      ],
+      "narration": "Khi dự án bắt đầu triển khai, chúng ta cần liên tục theo dõi sát sao tiến độ và hiệu suất. Việc này giúp sớm phát hiện mọi sai lệch so với kế hoạch ban đầu, từ đó có thể điều tra nguyên nhân và kịp thời điều chỉnh. Mục tiêu là đảm bảo dự án luôn đi đúng hướng, đạt được các cam kết về chất lượng, thời gian và chi phí. Đồng thời, một môi trường làm việc cởi mở sẽ khuyến khích mọi người chủ động nêu vấn đề, giúp chúng ta xử lý chúng hiệu quả hơn.",
+      "source": "qldn.ppt.pptx (chunk 1/4)"
+    },
+    {
+      "type": "content",
+      "title": "Báo cáo trạng thái dự án hiệu quả",
+      "bullets": [
+        "So sánh thực tế với kế hoạch để nhận diện sai lệch, thực hiện điều chỉnh cần thiết kịp thời.",
+        "Thiết lập hệ thống trao đổi thông tin hiệu quả, hỗ trợ báo cáo chính thức và không chính thức.",
+        "Phân chia thời gian, tần suất để nắm bắt trạng thái dự án: theo ngày, tuần hoặc tháng.",
+        "Báo cáo cần cung cấp thông tin về hoạt động, tiến độ, các thay đổi, vấn đề, rủi ro của dự án."
+      ],
+      "narration": "Chào các em. Để quản lý dự án hiệu quả, việc nắm bắt và hiểu rõ trạng thái dự án là vô cùng quan trọng. Chúng ta cần thường xuyên so sánh thực tế triển khai với kế hoạch ban đầu, qua đó phát hiện kịp thời các sai lệch và đưa ra hành động điều chỉnh. Để làm được điều này, một hệ thống trao đổi thông tin hiệu quả, linh hoạt cho cả báo cáo chính thức và phi chính thức là cần thiết. Và tất nhiên, việc phân chia tần suất báo cáo, từ hàng ngày, hàng tuần đến hàng tháng, sẽ giúp chúng ta luôn có cái nhìn tổng quan về hoạt động, tiến độ cũng như các vấn đề và rủi ro có thể phát sinh.",
+      "source": "qldn.ppt.pptx (chunk 2/4)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát tiến độ dự án hiệu quả",
+      "bullets": [
+        "Mục đích là nắm bắt tiến độ thực tế so với kế hoạch, phát hiện vấn đề và xây dựng giải pháp kịp thời.",
+        "Tiến độ được nắm bắt qua báo cáo từ thành viên, họp định kỳ và các báo cáo viết chính thức.",
+        "Quy trình gồm thu thập dữ liệu, so sánh với kế hoạch, phân tích vấn đề và đưa ra biện pháp khắc phục, sau đó lập báo cáo."
+      ],
+      "narration": "Thưa các em, kiểm soát tiến độ là một phần cực kỳ quan trọng trong quản lý dự án. Nó giúp chúng ta không chỉ biết dự án đang đi đến đâu mà còn so sánh được với kế hoạch ban đầu, từ đó sớm nhìn ra những rủi ro hay vấn đề phát sinh. Chúng ta cần thiết lập các cơ chế để thu thập thông tin liên tục, ví dụ như qua các cuộc họp định kỳ hay báo cáo từ các thành viên. Khi phát hiện sai lệch, điều quan trọng là phải phân tích nguyên nhân và nhanh chóng đưa ra các biện pháp điều chỉnh để đảm bảo dự án đi đúng hướng.",
+      "source": "qldn.ppt.pptx (chunk 3/4)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát chi phí dự án hiệu quả",
+      "bullets": [
+        "Thường xuyên theo dõi, kiểm soát chặt chẽ các khoản chi phí phát sinh.",
+        "So sánh chi phí thực tế với ngân sách kế hoạch để kịp thời điều chỉnh.",
+        "Đánh giá hiệu suất chi phí bằng ba chỉ số: BCWS, BCWP và ACWP."
+      ],
+      "narration": "Các em thân mến, kiểm soát chi phí là một công tác trọng yếu giúp dự án đi đúng hướng tài chính. Chúng ta cần liên tục theo dõi, so sánh chi phí thực tế với ngân sách đã định để sớm phát hiện các vấn đề. Các công cụ như Chi phí theo ngân sách của công việc theo lịch (BCWS), Chi phí theo ngân sách của công việc đã làm (BCWP), và Chi phí thực của công việc đã làm (ACWP) sẽ giúp chúng ta đánh giá hiệu suất chi phí một cách khách quan. Nắm vững những chỉ số này là chìa khóa để quản lý ngân sách hiệu quả đó các em.",
+      "source": "qldn.ppt.pptx (chunk 4/4)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về qlda. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "qldn.ppt.pptx"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "qlda",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Kiểm soát quá trình thực hiện dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Báo cáo trạng thái dự án hiệu quả",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Kiểm soát tiến độ dự án hiệu quả",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Kiểm soát chi phí dự án hiệu quả",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-05T14:42:27.560948+00:00",
+  "video_url": "/videos/fac0dc9043464db1bbcaa1f9d55c254c/file"
+}

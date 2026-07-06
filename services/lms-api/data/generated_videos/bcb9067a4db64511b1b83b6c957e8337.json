@@ -1,0 +1,110 @@
+{
+  "job_id": "bcb9067a4db64511b1b83b6c957e8337",
+  "doc_id": "evm_clo5_aae1",
+  "title": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: CLO5"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "curated_earned_value_management_clo5.html"
+    },
+    {
+      "type": "content",
+      "title": "Quản lý giá trị đạt được (EVM) tổng quan",
+      "bullets": [
+        "EVM tích hợp ba chiều: phạm vi, tiến độ và chi phí để giám sát dự án.",
+        "Vượt ngoài chi phí, EVM đánh giá giá trị công việc đã hoàn thành so với kế hoạch.",
+        "Các chỉ số cơ bản gồm: Giá trị kế hoạch (PV), Giá trị đạt được (EV), Chi phí thực tế (AC) và Ngân sách khi hoàn thành (BAC)."
+      ],
+      "narration": "Chào các em. Hôm nay chúng ta sẽ cùng tìm hiểu về một kỹ thuật rất quan trọng trong quản lý dự án, đó là Quản lý Giá trị đạt được, hay còn gọi là EVM. Kỹ thuật này giúp chúng ta không chỉ biết dự án đã tiêu bao nhiêu tiền, mà còn đánh giá được giá trị công việc thực sự đã hoàn thành so với kế hoạch đề ra. EVM tích hợp chặt chẽ ba yếu tố chính: phạm vi công việc, tiến độ thực hiện và chi phí thực tế. Để làm được điều đó, chúng ta sẽ cần nắm vững các khái niệm cơ bản như Giá trị kế hoạch (Planned Value – PV), Giá trị đạt được (Earned Value – EV) và Chi phí thực tế (Actual Cost – AC).",
+      "source": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n (Web curated chunk 1/4)"
+    },
+    {
+      "type": "content",
+      "title": "Đo lường hiệu quả chi phí dự án",
+      "bullets": [
+        "Biến động chi phí (CV = EV - AC) chỉ ra dự án vượt hay tiết kiệm so với giá trị công việc hoàn thành.",
+        "Chỉ số hiệu suất chi phí (CPI = EV / AC) đo lường hiệu quả sử dụng chi phí của dự án.",
+        "CPI < 1 báo hiệu chi phí thực tế vượt quá giá trị thu được; CPI > 1 thể hiện hiệu quả tốt hơn kế hoạch.",
+        "Khi phân tích CPI, cần xem xét bối cảnh ban đầu (baseline), các thay đổi phạm vi và chất lượng dữ liệu."
+      ],
+      "narration": "Chào các em, để đánh giá sức khỏe tài chính của một dự án, chúng ta có hai chỉ số rất quan trọng là Biến động chi phí (Cost Variance) và Chỉ số hiệu suất chi phí (Cost Performance Index). Biến động chi phí cho biết chúng ta đang chi tiêu vượt hay tiết kiệm so với giá trị công việc đã hoàn thành. Còn Chỉ số hiệu suất chi phí lại đo lường mức độ hiệu quả trong việc sử dụng ngân sách. Khi phân tích các chỉ số này, đặc biệt là CPI, các em cần xem xét cả bối cảnh ban đầu của dự án và các yếu tố liên quan để có cái nhìn toàn diện nhất.",
+      "source": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n (Web curated chunk 2/4)"
+    },
+    {
+      "type": "content",
+      "title": "Đánh giá Tiến độ Dự án: SV và SPI",
+      "bullets": [
+        "SV = EV - PV và SPI = EV / PV giúp xác định dự án nhanh hay chậm tiến độ.",
+        "Chỉ số SPI < 1 cho thấy dự án đang thực hiện chậm hơn so với kế hoạch.",
+        "SPI truyền thống có giới hạn, đặc biệt khi dự án gần hoàn thành.",
+        "Cần kết hợp SPI với đường cong S, mốc quan trọng và đánh giá rủi ro."
+      ],
+      "narration": "Chào các em, trong quản lý dự án, việc đánh giá tiến độ là cực kỳ quan trọng. Chúng ta sẽ sử dụng hai chỉ số chính là Schedule Variance (SV) và Schedule Performance Index (SPI) để biết dự án đang nhanh hay chậm hơn kế hoạch. Một điều cần ghi nhớ là khi chỉ số SPI nhỏ hơn 1, nó báo hiệu dự án đang thực hiện chậm hơn so với lịch trình. Tuy nhiên, các em cần lưu ý rằng SPI truyền thống có những giới hạn, nhất là ở cuối dự án, vì vậy chúng ta cần kết hợp nó với phân tích đường cong S (S-curve), các mốc quan trọng (milestones) và đánh giá rủi ro để đưa ra quyết định chính xác nhất nhé.",
+      "source": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n (Web curated chunk 3/4)"
+    },
+    {
+      "type": "content",
+      "title": "EVM: Các chỉ số dự báo và đánh giá hiệu suất",
+      "bullets": [
+        "EVM dự báo hiệu suất tương lai qua các chỉ số: EAC, ETC và TCPI.",
+        "EAC cho biết tổng chi phí dự kiến để hoàn thành dự án dựa trên hiệu suất hiện tại.",
+        "ETC và TCPI đánh giá hiệu quả cần thiết cho phần việc còn lại hoặc khi cần cập nhật kế hoạch."
+      ],
+      "narration": "Chào các bạn, hôm nay chúng ta sẽ cùng tìm hiểu cách EVM không chỉ đánh giá mà còn giúp chúng ta dự báo hiệu suất của dự án trong tương lai. Cụ thể, chỉ số Ước tính tại thời điểm hoàn thành (Estimate at Completion - EAC) sẽ trả lời câu hỏi quan trọng là: nếu chúng ta cứ tiếp tục với hiệu suất hiện tại, thì tổng chi phí để hoàn tất dự án sẽ là bao nhiêu. Và để biết liệu phần việc còn lại có cần hiệu quả hơn không, hay khi nào chúng ta cần phải điều chỉnh lại kế hoạch, chúng ta sẽ sử dụng các chỉ số như Ước tính để hoàn thành (Estimate to Complete - ETC) và Chỉ số hiệu suất hoàn thành (To-Complete Performance Index - TCPI). Việc nắm vững các chỉ số này sẽ giúp chúng ta đưa ra quyết định quản lý kịp thời và hiệu quả cho dự án.",
+      "source": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n (Web curated chunk 4/4)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "curated_earned_value_management_clo5.html"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Curated Web Note - Earned Value Management, CPI/SPI v? ki?m so?t d? ?n",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Quản lý giá trị đạt được (EVM) tổng quan",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Đo lường hiệu quả chi phí dự án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Đánh giá Tiến độ Dự án: SV và SPI",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "EVM: Các chỉ số dự báo và đánh giá hiệu suất",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-05T15:04:31.564100+00:00",
+  "video_url": "/videos/bcb9067a4db64511b1b83b6c957e8337/file"
+}

@@ -12,6 +12,11 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 
+try:
+    from pymongo import ASCENDING, MongoClient, ReplaceOne
+except Exception:  # pragma: no cover - Mongo is optional fallback
+    ASCENDING = MongoClient = ReplaceOne = None
+
 os.environ.setdefault("USE_TF", "0")
 os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
 
@@ -24,6 +29,12 @@ from transformers import AutoModel, AutoTokenizer
 DATA_DIR = Path(__file__).parent.parent / "data"
 KB_FILE  = DATA_DIR / "knowledge_base.json"
 SRC_FILE = DATA_DIR / "sources.json"
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+MONGO_DATABASE = os.getenv("MONGO_DATABASE", "mas_lms_learning")
+RAG_USE_MONGO = os.getenv("RAG_USE_MONGO", "1").lower() not in {"0", "false", "no"}
+RAG_DOCS_COLLECTION = os.getenv("RAG_DOCS_COLLECTION", "rag_documents")
+RAG_CHUNKS_COLLECTION = os.getenv("RAG_CHUNKS_COLLECTION", "rag_chunks")
+RAG_SOURCES_COLLECTION = os.getenv("RAG_SOURCES_COLLECTION", "rag_sources")
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -31,6 +42,40 @@ EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12
 _embedding_model = None
 _embedding_tokenizer = None
 _embedding_cache = {"fingerprint": None, "matrix": None}
+_mongo_client = None
+_mongo_available = None
+
+
+def _strip_mongo_id(row: Dict) -> Dict:
+    row = dict(row)
+    row.pop("_id", None)
+    return row
+
+
+def _get_mongo_db():
+    """Return Mongo database for RAG storage, or None to use JSON fallback."""
+    global _mongo_client, _mongo_available
+    if not RAG_USE_MONGO or MongoClient is None:
+        return None
+    if _mongo_available is False:
+        return None
+    try:
+        if _mongo_client is None:
+            _mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=1500)
+            _mongo_client.admin.command("ping")
+            _mongo_available = True
+        return _mongo_client[MONGO_DATABASE]
+    except Exception:
+        _mongo_available = False
+        return None
+
+
+def _ensure_mongo_indexes(db):
+    db[RAG_DOCS_COLLECTION].create_index("doc_id", unique=True, name="uq_rag_document_doc_id")
+    db[RAG_DOCS_COLLECTION].create_index([("subject", ASCENDING), ("skill_id", ASCENDING)], name="idx_rag_document_subject_skill")
+    db[RAG_CHUNKS_COLLECTION].create_index([("doc_id", ASCENDING), ("chunk_idx", ASCENDING)], unique=True, name="uq_rag_chunk_doc_chunk")
+    db[RAG_CHUNKS_COLLECTION].create_index([("subject", ASCENDING), ("skill_id", ASCENDING), ("clo_id", ASCENDING)], name="idx_rag_chunk_subject_skill_clo")
+    db[RAG_SOURCES_COLLECTION].create_index("src_id", unique=True, name="uq_rag_source_src_id")
 
 
 def _get_embedding_model():
@@ -72,6 +117,20 @@ def _embedding_scores(query: str, chunks: List[Dict]) -> List[float]:
 # ─── JSON helpers ─────────────────────────────────────────────
 
 def _load_kb() -> Dict:
+    db = _get_mongo_db()
+    if db is not None:
+        docs = {
+            doc["doc_id"]: _strip_mongo_id(doc)
+            for doc in db[RAG_DOCS_COLLECTION].find({})
+            if doc.get("doc_id")
+        }
+        chunks = [
+            _strip_mongo_id(chunk)
+            for chunk in db[RAG_CHUNKS_COLLECTION].find({}).sort([("doc_id", ASCENDING), ("chunk_idx", ASCENDING)])
+        ]
+        if docs or chunks:
+            return {"documents": docs, "chunks": chunks}
+
     if KB_FILE.exists():
         try:
             with open(KB_FILE, 'r', encoding='utf-8') as f:
@@ -82,11 +141,48 @@ def _load_kb() -> Dict:
 
 
 def _save_kb(data: Dict):
+    db = _get_mongo_db()
+    if db is not None:
+        _ensure_mongo_indexes(db)
+        docs = list((data.get("documents") or {}).values())
+        chunks = list(data.get("chunks") or [])
+        if docs:
+            db[RAG_DOCS_COLLECTION].bulk_write(
+                [
+                    ReplaceOne({"doc_id": doc["doc_id"]}, _strip_mongo_id(doc), upsert=True)
+                    for doc in docs
+                    if doc.get("doc_id")
+                ],
+                ordered=False,
+            )
+        known_doc_ids = [doc.get("doc_id") for doc in docs if doc.get("doc_id")]
+        if known_doc_ids:
+            db[RAG_DOCS_COLLECTION].delete_many({"doc_id": {"$nin": known_doc_ids}})
+            db[RAG_CHUNKS_COLLECTION].delete_many({"doc_id": {"$nin": known_doc_ids}})
+        else:
+            db[RAG_DOCS_COLLECTION].delete_many({})
+            db[RAG_CHUNKS_COLLECTION].delete_many({})
+        if known_doc_ids:
+            db[RAG_CHUNKS_COLLECTION].delete_many({"doc_id": {"$in": known_doc_ids}})
+        clean_chunks = []
+        for chunk in chunks:
+            chunk = _strip_mongo_id(chunk)
+            if chunk.get("doc_id") is not None:
+                clean_chunks.append(chunk)
+        if clean_chunks:
+            db[RAG_CHUNKS_COLLECTION].insert_many(clean_chunks, ordered=False)
+
     with open(KB_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
 def _load_sources() -> Dict:
+    db = _get_mongo_db()
+    if db is not None:
+        sources = [_strip_mongo_id(row) for row in db[RAG_SOURCES_COLLECTION].find({}).sort("added_at", ASCENDING)]
+        if sources:
+            return {"sources": sources}
+
     if SRC_FILE.exists():
         try:
             with open(SRC_FILE, 'r', encoding='utf-8') as f:
@@ -97,6 +193,25 @@ def _load_sources() -> Dict:
 
 
 def _save_sources(data: Dict):
+    db = _get_mongo_db()
+    if db is not None:
+        _ensure_mongo_indexes(db)
+        sources = list(data.get("sources") or [])
+        known_src_ids = [source.get("src_id") for source in sources if source.get("src_id")]
+        if known_src_ids:
+            db[RAG_SOURCES_COLLECTION].delete_many({"src_id": {"$nin": known_src_ids}})
+        else:
+            db[RAG_SOURCES_COLLECTION].delete_many({})
+        if sources:
+            db[RAG_SOURCES_COLLECTION].bulk_write(
+                [
+                    ReplaceOne({"src_id": source["src_id"]}, _strip_mongo_id(source), upsert=True)
+                    for source in sources
+                    if source.get("src_id")
+                ],
+                ordered=False,
+            )
+
     with open(SRC_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -230,7 +345,11 @@ def search_chunks(
         doc = docs.get(chunk.get("doc_id"), {})
         if doc_ids and chunk.get("doc_id") not in doc_ids:
             continue
-        if skill_id and doc.get("skill_id") and doc["skill_id"] != skill_id:
+        chunk_skill = chunk.get("skill_id") or chunk.get("clo_id")
+        doc_skills = doc.get("skill_ids") or doc.get("clo_ids") or [doc.get("skill_id")]
+        if skill_id and chunk_skill and chunk_skill != skill_id:
+            continue
+        if skill_id and not chunk_skill and skill_id not in doc_skills:
             continue
         if subject and doc.get("subject") and subject.lower() != str(doc["subject"]).lower():
             continue

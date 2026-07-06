@@ -32,6 +32,11 @@ ALLOWED_DOMAINS = {
     "developer.mozilla.org", "w3schools.com", "w3.org",
     "docs.python.org", "docs.microsoft.com", "learn.microsoft.com",
     "docs.aws.amazon.com", "cloud.google.com",
+    "postgresql.org", "dev.mysql.com", "mysql.com", "oracle.com",
+    "ibm.com", "atlassian.com", "projectmanagement.com",
+    "projectmanager.com", "pmi.org", "usability.gov",
+    "nngroup.com", "interaction-design.org", "nasa.gov",
+    "dau.edu",
     # Trường đại học
     "tvu.edu.vn", "edu.vn",
     # Standards

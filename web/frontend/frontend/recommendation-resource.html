@@ -40,15 +40,37 @@
         kind: 'Slide bài giảng · Bloom: Understand',
         title: 'RESTful API Design',
         html: `<div class="callout"><strong>Mục tiêu:</strong> nhận diện tài nguyên, chọn HTTP method, status code và thiết kế endpoint nhất quán.</div>
+          <h2>Tài liệu PDF</h2>
+          <iframe src="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" style="width:100%;height:500px;border:1px solid #dce5ea;border-radius:8px;"></iframe>
           <h2>1. Tư duy hướng tài nguyên</h2><p>URL biểu diễn <strong>danh từ</strong>, còn HTTP method biểu diễn hành động. Dùng <code>/orders/42</code> thay cho <code>/getOrder?id=42</code>.</p>
-          <div class="grid"><div class="tile"><strong>GET</strong><br>Đọc tài nguyên, không làm thay đổi trạng thái.</div><div class="tile"><strong>POST</strong><br>Tạo tài nguyên mới hoặc gửi một lệnh xử lý.</div><div class="tile"><strong>PUT / PATCH</strong><br>Thay thế toàn bộ / cập nhật một phần.</div><div class="tile"><strong>DELETE</strong><br>Xóa tài nguyên đã xác định.</div></div>
-          <h2>2. Status code thường dùng</h2><table><tr><th>Mã</th><th>Khi dùng</th></tr><tr><td>200 / 201</td><td>Thành công / tạo mới thành công</td></tr><tr><td>204</td><td>Thành công nhưng không trả body</td></tr><tr><td>400 / 422</td><td>Request sai định dạng / dữ liệu không hợp lệ</td></tr><tr><td>401 / 403</td><td>Chưa xác thực / không đủ quyền</td></tr><tr><td>404 / 409</td><td>Không tìm thấy / xung đột trạng thái</td></tr></table>
-          <h2>3. Checklist thiết kế</h2><ul><li>Danh từ số nhiều: <code>/projects</code>, <code>/projects/{id}/tasks</code>.</li><li>Phân trang và lọc bằng query string.</li><li>Response lỗi có mã, thông điệp và chi tiết trường lỗi.</li><li>Version API rõ ràng và tài liệu hóa bằng OpenAPI.</li></ul>`
+          <div class="grid"><div class="tile"><strong>GET</strong><br>Đọc tài nguyên, không làm thay đổi trạng thái.</div><div class="tile"><strong>POST</strong><br>Tạo tài nguyên mới hoặc gửi một lệnh xử lý.</div><div class="tile"><strong>PUT / PATCH</strong><br>Thay thế toàn bộ / cập nhật một phần.</div><div class="tile"><strong>DELETE</strong><br>Xóa tài nguyên đã xác định.</div></div>`
       },
       soa_video_lo2: {
         kind: 'Bài học trực quan · Bloom: Understand',
         title: '6 ràng buộc cốt lõi của REST',
-        html: `<div class="callout">Đọc lần lượt sáu cảnh dưới đây như kịch bản video ngắn. Sau mỗi cảnh, tự nêu một ví dụ trong hệ thống LMS.</div><div class="steps"><div class="step"><div><strong>Client–Server</strong><br>Giao diện người dùng và lưu trữ dữ liệu có trách nhiệm tách biệt.</div></div><div class="step"><div><strong>Stateless</strong><br>Mỗi request mang đủ ngữ cảnh xác thực và xử lý; server không phụ thuộc request trước.</div></div><div class="step"><div><strong>Cacheable</strong><br>Response cho biết có được cache hay không để giảm độ trễ và tải server.</div></div><div class="step"><div><strong>Uniform Interface</strong><br>Tài nguyên có URI ổn định, thao tác qua HTTP method và biểu diễn JSON.</div></div><div class="step"><div><strong>Layered System</strong><br>Client không cần biết đang kết nối trực tiếp API hay qua gateway/proxy.</div></div><div class="step"><div><strong>Code on Demand (tùy chọn)</strong><br>Server có thể gửi mã thực thi cho client, nhưng đây không phải ràng buộc bắt buộc.</div></div></div><h2>Câu tự kiểm tra</h2><ol><li>JWT trong mỗi request hỗ trợ ràng buộc nào?</li><li><code>Cache-Control: max-age=300</code> giải quyết vấn đề gì?</li><li>API Gateway thuộc ràng buộc nào?</li></ol>`
+        html: `<div class="callout">Video giảng dạy chi tiết về 6 ràng buộc cốt lõi của kiến trúc REST.</div>
+        <video controls preload="metadata" poster="assets/videos/rest-constraints-poster.png" style="width:100%; border-radius:8px; background:black; margin-bottom:16px;">
+          <source src="assets/videos/rest-constraints.mp4" type="video/mp4">
+          Trình duyệt của bạn không hỗ trợ thẻ video.
+        </video>
+        <h2>Nội dung bài học</h2>
+        <div class="grid">
+          <div class="tile"><strong>1. Client–Server</strong><br>Tách giao diện khỏi dữ liệu và nghiệp vụ để hai phía phát triển độc lập.</div>
+          <div class="tile"><strong>2. Stateless</strong><br>Mỗi request chứa đủ thông tin; JWT/access token được gửi trong từng request.</div>
+          <div class="tile"><strong>3. Cacheable</strong><br><code>Cache-Control</code> và <code>ETag</code> giảm request lặp lại nhưng phải bảo vệ dữ liệu riêng tư.</div>
+          <div class="tile"><strong>4. Uniform Interface</strong><br>URI định danh tài nguyên; method, status code và representation có ngữ nghĩa thống nhất.</div>
+          <div class="tile"><strong>5. Layered System</strong><br>API Gateway, proxy và load balancer tạo các lớp mà không đổi hợp đồng với client.</div>
+          <div class="tile"><strong>6. Code on Demand</strong><br>Server có thể gửi mã thực thi; đây là ràng buộc REST duy nhất không bắt buộc.</div>
+        </div>
+        <h2>Ví dụ xuyên suốt: API khóa học</h2>
+        <table><tr><th>Nhu cầu</th><th>Thiết kế REST</th><th>Ràng buộc nổi bật</th></tr>
+          <tr><td>Xem khóa học</td><td><code>GET /api/courses/soa</code></td><td>Uniform Interface</td></tr>
+          <tr><td>Xác thực</td><td><code>Authorization: Bearer &lt;token&gt;</code></td><td>Stateless</td></tr>
+          <tr><td>Cache danh mục</td><td><code>Cache-Control: max-age=300</code></td><td>Cacheable</td></tr>
+          <tr><td>Định tuyến dịch vụ</td><td>Client → API Gateway → Course Service</td><td>Layered System</td></tr>
+        </table>
+        <h2>Lỗi thường gặp</h2><ul><li>Dùng URL dạng động từ như <code>/getCourse</code> thay vì tài nguyên <code>/courses/{id}</code>.</li><li>Giữ trạng thái phiên trên một server khiến khó cân bằng tải.</li><li>Cache dữ liệu cá nhân mà thiếu <code>private</code> hoặc <code>no-store</code>.</li><li>Luôn trả HTTP 200 dù nghiệp vụ thất bại, làm response không còn tự mô tả.</li></ul>
+        <h2>Câu tự kiểm tra</h2><ol><li>JWT trong mỗi request hỗ trợ ràng buộc nào? Vì sao?</li><li><code>Cache-Control: max-age=300</code> giải quyết vấn đề gì và khi nào không nên dùng?</li><li>API Gateway thuộc ràng buộc nào?</li><li>Hãy sửa endpoint <code>POST /getCourse?id=42</code> theo Uniform Interface.</li><li>Code on Demand khác năm ràng buộc còn lại ở điểm nào?</li></ol>`
       },
       soa_assignment_lo2: {
         kind: 'Bài tập thực hành · Bloom: Apply',

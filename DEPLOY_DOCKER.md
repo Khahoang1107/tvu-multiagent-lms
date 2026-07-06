@@ -16,7 +16,7 @@ nano .env.docker
 Điền ít nhất một provider LLM:
 
 ```env
-WEB_PORT=80
+WEB_PORT=3000
 GEMINI_API_KEY=your_real_key
 GEMINI_MODEL=gemini-2.0-flash
 ```
@@ -26,25 +26,27 @@ Không commit `.env.docker` lên Git.
 ## 2. Build và chạy
 
 ```bash
-docker compose build
-docker compose up -d
+docker compose build --pull
+docker compose up -d --remove-orphans
 docker compose ps
 ```
 
 Lần build đầu tải PyTorch CPU và mô hình embedding nên có thể mất 10–20 phút.
 
-Mở `http://IP_MAY_CHU/app.html`.
+Mở `http://IP_MAY_CHU:3000/app.html`.
 
 ## 3. Kiểm tra
 
 ```bash
-curl http://localhost/mas/health
-curl http://localhost/lms/health
-curl http://localhost/quiz-api/quiz/health
-curl http://localhost/quiz-api/kb/stats
+curl http://localhost:3000/mas/health
+curl http://localhost:3000/lms/health
+curl http://localhost:3000/quiz-api/quiz/health
+curl http://localhost:3000/quiz-api/kb/stats
 ```
 
-Tất cả phải trả HTTP 200. Chỉ frontend/Nginx được public; MongoDB, Redis và ba API nằm trong Docker network.
+Tất cả phải trả HTTP 200. Frontend/Nginx được public. Ba API được publish
+trên `127.0.0.1:8000–8002` để debug tại máy chủ nhưng không mở trực tiếp ra
+Internet. MongoDB và Redis chỉ nằm trong Docker network.
 
 ## 4. Log và vận hành
 
@@ -65,6 +67,9 @@ Không dùng `docker compose down -v` nếu chưa backup vì tùy chọn `-v` x�
 - `mongodb_data`: dữ liệu học tập MongoDB.
 - `redis_data`: hàng đợi/cache Redis.
 - `services/lms-api/data`: tài liệu RAG, uploads và video, được bind trực tiếp từ máy chủ.
+
+Mỗi lần khởi động, service `rag-init` đồng bộ `knowledge_base.json` và
+`sources.json` vào MongoDB trước khi MAS/Quiz API nhận request.
 
 Backup nhanh:
 
@@ -87,8 +92,8 @@ docker compose cp mongodb:/tmp/mongo.archive ./mongo.archive
 
 ```bash
 git pull
-docker compose build
-docker compose up -d
+docker compose build --pull
+docker compose up -d --remove-orphans
 docker compose ps
 ```
 

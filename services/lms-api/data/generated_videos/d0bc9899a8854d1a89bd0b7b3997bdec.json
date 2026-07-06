@@ -1,0 +1,61 @@
+{
+  "job_id": "d0bc9899a8854d1a89bd0b7b3997bdec",
+  "doc_id": "80cea28c",
+  "title": "test_rag.txt",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "test_rag.txt",
+      "bullets": [
+        "Môn học: SOA",
+        "Kỹ năng: soa_LO2"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về test_rag.txt. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "test_rag.txt"
+    },
+    {
+      "type": "content",
+      "title": "Nội dung trọng tâm 1",
+      "bullets": [
+        "SOA la kien truc huong dich vu.",
+        "REST dung HTTP methods: GET POST PUT DELETE.",
+        "SOAP dung XML va WSDL.",
+        "Microservices chia ung dung thanh nhieu service nho."
+      ],
+      "narration": "SOA la kien truc huong dich vu. REST dung HTTP methods: GET POST PUT DELETE. SOAP dung XML va WSDL. Microservices chia ung dung thanh nhieu service nho.",
+      "source": "test_rag.txt (chunk 1/1)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về test_rag.txt. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "test_rag.txt"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "test_rag.txt",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Nội dung trọng tâm 1",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "windows_sapi",
+  "llm_used": false,
+  "created_at": "2026-07-05T11:57:25.093365+00:00",
+  "video_url": "/videos/d0bc9899a8854d1a89bd0b7b3997bdec/file"
+}

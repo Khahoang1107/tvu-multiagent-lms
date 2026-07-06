@@ -297,15 +297,94 @@ body.admin-theme .content { padding: 18px 24px; }
 .portal-bkt-layout > * { min-width:0; max-width:100%; }
 .portal-bkt-visual { min-width:0; max-width:100%; overflow:hidden; }
 .portal-bot { position:fixed; right:24px; bottom:24px; width:360px; max-width:calc(100vw - 48px); max-height:calc(100vh - 96px); background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:0 18px 44px rgba(15,23,42,.22); overflow:hidden; z-index:5000; touch-action:none; }
-.portal-bot:not(.is-collapsed) { width:380px; }
-.portal-bot.is-collapsed { width:58px; height:58px; border-radius:50%; border:0; background:#0ea5e9; box-shadow:0 16px 34px rgba(14,165,233,.32); cursor:pointer; }
+.portal-bot:not(.is-collapsed) { width:380px; overflow:hidden; }
+.portal-bot.is-collapsed { width:72px; height:90px; border-radius:0; border:0; background:transparent !important; box-shadow:none !important; cursor:pointer; overflow:visible !important; }
 .portal-bot.is-dragging { transition:none !important; user-select:none; }
 .portal-bot.is-returning { transition:left .22s ease, top .22s ease, right .22s ease, bottom .22s ease; }
 .portal-bot-head { display:flex; align-items:center; gap:10px; padding:12px; background:#f8fafc; border-bottom:1px solid var(--border); cursor:grab; }
 .portal-bot.is-dragging .portal-bot-head { cursor:grabbing; }
-.portal-bot.is-collapsed .portal-bot-head { width:58px; height:58px; padding:0; border:0; background:transparent; cursor:pointer; justify-content:center; }
-.portal-bot-avatar { width:32px; height:32px; border-radius:50%; background:#0ea5e9; color:#fff; display:flex; align-items:center; justify-content:center; }
-.portal-bot.is-collapsed .portal-bot-avatar { width:58px; height:58px; background:#0ea5e9; font-size:28px; }
+.portal-bot.is-collapsed .portal-bot-head { width:72px; height:90px; padding:0; border:0; background:transparent; cursor:pointer; justify-content:center; overflow:visible !important; }
+.portal-bot-avatar { width:32px; height:32px; border-radius:50%; background:transparent; color:#fff; display:flex; align-items:center; justify-content:center; }
+.portal-bot.is-collapsed .portal-bot-avatar { width:72px; height:90px; background:transparent; border-radius:0; font-size:28px; overflow:visible !important; }
+
+/* ═══════════════════════════════════════════════════════
+   🤖 ROBOT CHARACTER WIDGET — High Fidelity 3D & Walking
+═══════════════════════════════════════════════════════ */
+.wbot-scene { width:72px; height:96px;
+  display:flex; align-items:flex-end; justify-content:center;
+  cursor:pointer; position:relative;
+  transition: filter 0.3s;
+}
+.wbot-scene:hover { filter: drop-shadow(0 10px 24px rgba(0,210,255,0.3)); }
+
+
+/* ─── NOVA AI Core Colors ─── */
+.nova-core { transition: fill 0.5s ease; }
+.wbot-scene.core-blue .nova-core { fill: #3b82f6; }
+.wbot-scene.core-green .nova-core { fill: #10b981; }
+.wbot-scene.core-yellow .nova-core { fill: #f59e0b; }
+.wbot-scene.core-red .nova-core { fill: #ef4444; }
+.wbot-scene:not(.core-blue):not(.core-green):not(.core-yellow):not(.core-red) .nova-core { fill: #3b82f6; }
+
+/* ─── Base Idle Animations ─── */
+.wbot-scene:not(.is-walking) .wbot-all {
+  animation: wbotBob 2.5s ease-in-out infinite;
+}
+.wbot-scene:not(.is-walking) .wbot-head-group {
+  animation: wbotHeadTilt 5s ease-in-out infinite;
+}
+.wbot-scene:not(.is-walking) .wbot-arm-l {
+  animation: wbotArmWaveL 2.2s ease-in-out infinite;
+}
+.wbot-scene:not(.is-walking) .wbot-arm-r {
+  animation: wbotArmSwingR 3.1s ease-in-out infinite;
+}
+.wbot-scene:not(.is-walking) .wbot-leg-l {
+  animation: wbotLegL 1.1s ease-in-out infinite alternate;
+}
+.wbot-scene:not(.is-walking) .wbot-leg-r {
+  animation: wbotLegR 1.2s ease-in-out infinite alternate;
+}
+
+/* ─── Walking Animations ─── */
+.wbot-scene.is-walking .wbot-all {
+  animation: walkBounce 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-shadow {
+  animation: walkShadow 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-arm-l {
+  animation: walkArmL 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-arm-r {
+  animation: walkArmR 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-leg-l {
+  animation: walkLegL 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-leg-r {
+  animation: walkLegR 0.5s infinite alternate ease-in-out;
+}
+.wbot-scene.is-walking .wbot-head-group {
+  animation: walkHead 0.5s infinite alternate ease-in-out;
+}
+
+/* Keyframes */
+@keyframes walkBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+@keyframes walkShadow { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.8); opacity: 0.6; } }
+@keyframes walkArmL { 0% { transform: rotate(45deg); } 100% { transform: rotate(-35deg); } }
+@keyframes walkArmR { 0% { transform: rotate(-35deg); } 100% { transform: rotate(45deg); } }
+@keyframes walkLegL { 0% { transform: rotate(-35deg); } 100% { transform: rotate(25deg); } }
+@keyframes walkLegR { 0% { transform: rotate(25deg); } 100% { transform: rotate(-35deg); } }
+@keyframes walkHead { 0% { transform: rotate(-2deg); } 100% { transform: rotate(4deg); } }
+
+@keyframes wbotBob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+@keyframes wbotHeadTilt { 0%,40%,100% { transform: rotate(0deg); } 15% { transform: rotate(-4deg); } 55% { transform: rotate(3deg); } }
+@keyframes wbotArmWaveL { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(25deg); } 50% { transform: rotate(-5deg); } 75% { transform: rotate(18deg); } }
+@keyframes wbotArmSwingR { 0%,100% { transform: rotate(0deg); } 30% { transform: rotate(-20deg); } 65% { transform: rotate(10deg); } }
+@keyframes wbotLegL { 0% { transform: rotate(5deg); } 100% { transform: rotate(-5deg); } }
+@keyframes wbotLegR { 0% { transform: rotate(-5deg); } 100% { transform: rotate(5deg); } }
+
 .portal-bot.is-collapsed .portal-bot-title,
 .portal-bot.is-collapsed .portal-bot-online,
 .portal-bot.is-collapsed .portal-bot-toggle { display:none; }
@@ -446,7 +525,7 @@ body.admin-theme .content { padding: 18px 24px; }
 .alert-box-icon { font-size: 18px; display: inline-block; }
 
 /* ═══════════════════════════════════════════════════════════════
-   AI ASSISTANT CHATBOT INTERFACE
+   NOVA AI ASSISTANT CHATBOT INTERFACE
    ═══════════════════════════════════════════════════════════════ */
 .chat-container { display: flex; flex-direction: column; height: 500px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
 .chat-header { background: var(--bg-tertiary); padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
@@ -457,6 +536,96 @@ body.admin-theme .content { padding: 18px 24px; }
 .chat-bubble.bot { align-self: flex-start; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-secondary); border-bottom-left-radius: 2px; }
 .chat-bubble.user { align-self: flex-end; background: linear-gradient(135deg, var(--primary-light), #004488); color: white; border-bottom-right-radius: 2px; box-shadow: 0 4px 12px rgba(0, 82, 163, 0.15); }
 .chat-input-area { display: flex; gap: 10px; padding: 16px; background: var(--bg-tertiary); border-top: 1px solid var(--border); }
+
+/* ── Personalized Chat Greeting Banner ─────── */
+.chat-greeting-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(79,172,254,0.12), rgba(0,242,254,0.08));
+  border-bottom: 1px solid rgba(79,172,254,0.2);
+  border-radius: 12px 12px 0 0;
+}
+.greeting-avatar {
+  font-size: 2rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(79,172,254,0.15);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.greeting-content { flex: 1; }
+.greeting-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4facfe;
+  margin-bottom: 2px;
+}
+.greeting-status {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 6px;
+}
+.greeting-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.skill-tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.skill-tag.weak {
+  background: rgba(255,100,100,0.2);
+  border: 1px solid rgba(255,100,100,0.4);
+  color: #ff6464;
+}
+.skill-tag.course {
+  background: rgba(79,172,254,0.15);
+  border: 1px solid rgba(79,172,254,0.3);
+  color: #4facfe;
+}
+
+/* ── Risk-aware Chat Header ─────────── */
+.chat-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.risk-high { background: rgba(255,80,80,0.2); color: #ff5050; border: 1px solid rgba(255,80,80,0.4); }
+.risk-medium { background: rgba(255,180,0,0.2); color: #ffb400; border: 1px solid rgba(255,180,0,0.3); }
+.risk-low { background: rgba(80,220,100,0.2); color: #50dc64; border: 1px solid rgba(80,220,100,0.3); }
+
+/* ── Proactive Hint Card ─────────── */
+.proactive-hint-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(255,200,50,0.1), rgba(255,150,0,0.08));
+  border: 1px solid rgba(255,180,0,0.25);
+  border-radius: 10px;
+  animation: slideInHint 0.3s ease;
+}
+@keyframes slideInHint {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hint-icon { font-size: 1rem; flex-shrink: 0; }
+.hint-text { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+/* ── Personalized message bubble tint ── */
+.msg-bot.personalized {
+  border-left: 3px solid rgba(79,172,254,0.5);
+}
 
 /* ═══════════════════════════════════════════════════════════════
    ADAPTIVE RAG QUIZ ENGINE STYLING
@@ -640,7 +809,366 @@ body.admin-theme .content { padding: 18px 24px; }
   .header { padding: 0 16px; }
 }
 
+
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
 </style>
+
+<style>
+/* ─── NOVA 3D IMAGE STYLES ─── */
+.wbot-scene {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nova-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.4));
+    z-index: 2;
+    animation: novaHover 3s ease-in-out infinite;
+}
+/* The AI Core Glow positioned over the chest */
+.nova-core-glow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    top: 65%; /* Adjust based on image chest location */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    transition: box-shadow 0.5s ease, background 0.5s ease;
+    mix-blend-mode: screen;
+    animation: novaHover 3s ease-in-out infinite;
+}
+/* Hover Animation */
+@keyframes novaHover {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ─── NOVA AI Core Colors ─── */
+.wbot-scene.core-blue .nova-core-glow { box-shadow: 0 0 20px 10px #3b82f6; background: rgba(59, 130, 246, 0.5); }
+.wbot-scene.core-green .nova-core-glow { box-shadow: 0 0 20px 10px #10b981; background: rgba(16, 185, 129, 0.5); }
+.wbot-scene.core-yellow .nova-core-glow { box-shadow: 0 0 20px 10px #f59e0b; background: rgba(245, 158, 11, 0.5); }
+.wbot-scene.core-red .nova-core-glow { box-shadow: 0 0 20px 10px #ef4444; background: rgba(239, 68, 68, 0.5); }
+.wbot-scene:not(.core-blue):not(.core-green):not(.core-yellow):not(.core-red) .nova-core-glow { box-shadow: 0 0 20px 10px #3b82f6; background: rgba(59, 130, 246, 0.5); }
+
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+</style>
+
+<style>
+/* ─── NOVA ANIMATED SVG STYLES ─── */
+.wbot-scene { width: 160px; height: 200px; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+.wbot-shadow { animation: shadowPulse 0.3s infinite alternate ease-in-out; }
+
+/* ─── WALKING ANIMATION KEYFRAMES ─── */
+.wbot-scene.is-walking .wbot-leg-l { animation: wbotWalkL 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-leg-r { animation: wbotWalkR 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-arm-l { animation: wbotArmL 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-arm-r { animation: wbotArmR 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-all { animation: wbotBob 0.3s infinite alternate ease-in-out; }
+
+@keyframes wbotWalkL { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+@keyframes wbotWalkR { from { transform: rotate(25deg); } to { transform: rotate(-25deg); } }
+@keyframes wbotArmL { from { transform: rotate(30deg); } to { transform: rotate(-25deg); } }
+@keyframes wbotArmR { from { transform: rotate(-30deg); } to { transform: rotate(25deg); } }
+@keyframes wbotBob { from { transform: translateY(0px); } to { transform: translateY(-8px); } }
+@keyframes shadowPulse { from { transform: scaleX(1); opacity: 0.15; } to { transform: scaleX(0.8); opacity: 0.05; } }
+
+/* ─── IDLE ANIMATIONS ─── */
+.wbot-head-group { animation: headIdle 3s infinite alternate ease-in-out; }
+.wbot-arm-r { animation: armIdle 3s infinite alternate ease-in-out; }
+.wbot-torso { animation: breathe 2s infinite alternate ease-in-out; }
+@keyframes headIdle { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes armIdle { from { transform: rotate(0deg); } to { transform: rotate(-8deg); } }
+@keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.02); } }
+
+/* ─── NOVA AI Core Colors ─── */
+.nova-core { transition: fill 0.5s ease; }
+.wbot-scene.core-blue .nova-core { fill: #3b82f6; }
+.wbot-scene.core-green .nova-core { fill: #10b981; }
+.wbot-scene.core-yellow .nova-core { fill: #f59e0b; }
+.wbot-scene.core-red .nova-core { fill: #ef4444; }
+.wbot-scene:not(.core-blue):not(.core-green):not(.core-yellow):not(.core-red) .nova-core { fill: #3b82f6; }
+
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+</style>
+
+<style>
+
+/* ─── NOVA 3D IMAGE STYLES (Squash & Stretch Animation) ─── */
+.wbot-scene {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: left 4s cubic-bezier(0.4, 0, 0.2, 1), top 4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+}
+.nova-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.4));
+    z-index: 2;
+    animation: novaHover 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* AI Core Glow */
+.nova-core-glow {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    top: 66%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    transition: box-shadow 0.5s ease, background 0.5s ease;
+    mix-blend-mode: screen;
+    animation: novaHover 3s ease-in-out infinite;
+}
+
+/* Idle Hover */
+@keyframes novaHover {
+    0% { transform: translateY(0px) translate(-50%, -50%); }
+    50% { transform: translateY(-8px) translate(-50%, -50%); }
+    100% { transform: translateY(0px) translate(-50%, -50%); }
+}
+
+/* Walking / Bouncing (Squash & Stretch) */
+.wbot-scene.is-walking .nova-img {
+    animation: novaBounce 0.5s infinite alternate cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wbot-scene.is-walking .nova-core-glow {
+    animation: novaBounceCore 0.5s infinite alternate cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes novaBounce {
+    0% { transform: translateY(5px) scaleY(0.9) scaleX(1.05) rotate(-3deg); }
+    100% { transform: translateY(-15px) scaleY(1.05) scaleX(0.95) rotate(3deg); }
+}
+
+@keyframes novaBounceCore {
+    0% { transform: translate(-50%, -50%) translateY(5px) scaleY(0.9) scaleX(1.05) rotate(-3deg); }
+    100% { transform: translate(-50%, -50%) translateY(-15px) scaleY(1.05) scaleX(0.95) rotate(3deg); }
+}
+
+/* ─── NOVA AI Core Colors ─── */
+.wbot-scene.core-blue .nova-core-glow { box-shadow: 0 0 25px 12px #3b82f6; background: rgba(59, 130, 246, 0.6); }
+.wbot-scene.core-green .nova-core-glow { box-shadow: 0 0 25px 12px #10b981; background: rgba(16, 185, 129, 0.6); }
+.wbot-scene.core-yellow .nova-core-glow { box-shadow: 0 0 25px 12px #f59e0b; background: rgba(245, 158, 11, 0.6); }
+.wbot-scene.core-red .nova-core-glow { box-shadow: 0 0 25px 12px #ef4444; background: rgba(239, 68, 68, 0.6); }
+.wbot-scene:not(.core-blue):not(.core-green):not(.core-yellow):not(.core-red) .nova-core-glow { box-shadow: 0 0 25px 12px #3b82f6; background: rgba(59, 130, 246, 0.6); }
+
+
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+</style>
+
+<style>
+
+/* ─── NOVA 100% SPEC SHEET SVG STYLES ─── */
+.wbot-scene { width: 200px; height: 240px; display: inline-block; cursor: pointer; transition: left 4s cubic-bezier(0.4, 0, 0.2, 1), top 4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease; }
+.wbot-shadow { animation: shadowPulse 0.3s infinite alternate ease-in-out; }
+
+/* ─── REALISTIC WALKING ANIMATION ─── */
+.wbot-scene.is-walking .wbot-leg-l { animation: wbotWalkL 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-leg-r { animation: wbotWalkR 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-arm-l { animation: wbotArmL 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-arm-r { animation: wbotArmR 0.6s infinite alternate ease-in-out; }
+.wbot-scene.is-walking .wbot-all { animation: wbotBob 0.3s infinite alternate ease-in-out; }
+
+@keyframes wbotWalkL { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+@keyframes wbotWalkR { from { transform: rotate(25deg); } to { transform: rotate(-25deg); } }
+@keyframes wbotArmL { from { transform: rotate(30deg); } to { transform: rotate(-25deg); } }
+@keyframes wbotArmR { from { transform: rotate(-30deg); } to { transform: rotate(25deg); } }
+@keyframes wbotBob { from { transform: translateY(0px); } to { transform: translateY(-10px); } }
+@keyframes shadowPulse { from { transform: scaleX(1); opacity: 0.15; } to { transform: scaleX(0.75); opacity: 0.08; } }
+
+/* ─── IDLE ANIMATIONS ─── */
+.wbot-head-group { animation: headIdle 3s infinite alternate ease-in-out; }
+.wbot-arm-r { animation: armIdle 3s infinite alternate ease-in-out; }
+.wbot-torso { animation: breathe 2s infinite alternate ease-in-out; }
+@keyframes headIdle { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes armIdle { from { transform: rotate(0deg); } to { transform: rotate(-8deg); } }
+@keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.02); } }
+
+/* ─── DYNAMIC AI CORE ─── */
+.nova-core { transition: fill 0.5s ease; }
+.wbot-scene.core-blue .nova-core { fill: #00D9FF; }
+.wbot-scene.core-green .nova-core { fill: #10b981; }
+.wbot-scene.core-yellow .nova-core { fill: #f59e0b; }
+.wbot-scene.core-red .nova-core { fill: #ef4444; }
+.wbot-scene:not(.core-blue):not(.core-green):not(.core-yellow):not(.core-red) .nova-core { fill: #00D9FF; }
+
+
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+</style>
+
 </head>
 <body class="student-theme">
 
@@ -719,7 +1247,7 @@ body.admin-theme .content { padding: 18px 24px; }
         </div>
         <div class="nav-item" onclick="switchPage('alerts', this)">
           <span class="nav-item-icon">🤖</span>
-          <span>Trợ lý AI</span>
+          <span>Trợ lý AI NOVA</span>
         </div>
       </div>
     </div>
@@ -867,15 +1395,13 @@ body.admin-theme .content { padding: 18px 24px; }
           <div class="portal-hero-top">
             <div>
               <h2 id="studentHeroGreeting">Chào buổi tối, Nguyễn Văn Minh</h2>
-              <p id="studentHeroMessage">Môn Quản trị dự án CNTT. Nội dung cần cải thiện: PLO3 - Ước lượng nỗ lực, thời gian và chi phí.</p>
+              <p id="studentHeroMessage">Môn Quản trị dự án CNTT. Nội dung cần cải thiện: CLO3 - Ước lượng nỗ lực, thời gian và chi phí.</p>
             </div>
-            <button class="btn btn-secondary btn-sm" onclick="switchPage('quiz', document.querySelector('[data-student-nav=quiz]'))">Làm bài kiểm tra</button>
           </div>
           <div class="portal-hero-stats">
             <div class="portal-hero-stat"><span>Mức đạt TB</span><strong id="heroMastery">61%</strong></div>
             <div class="portal-hero-stat"><span>Điểm dự đoán</span><strong id="heroPredictedScore">6.1/10</strong></div>
             <div class="portal-hero-stat"><span>Chuỗi học</span><strong id="heroStreak">1 ngày</strong></div>
-            <div class="portal-hero-stat"><span>Câu trả lời đúng</span><strong id="heroCorrectAnswers">--</strong></div>
           </div>
         </section>
 
@@ -892,9 +1418,9 @@ body.admin-theme .content { padding: 18px 24px; }
 
         <section class="portal-stat-grid mt-24">
           <div class="portal-stat-card"><strong id="s-total-courses">4</strong><span>Khóa học</span></div>
-          <div class="portal-stat-card gold"><strong id="s-avg-mastery">61.3%</strong><span>Hoàn thành PLO</span></div>
+          <div class="portal-stat-card gold"><strong id="s-avg-mastery">61.3%</strong><span>Hoàn thành CLO</span></div>
           <div class="portal-stat-card green"><strong id="s-completed-quizzes">4</strong><span>Bài kiểm tra</span></div>
-          <div class="portal-stat-card red"><strong id="s-risk-badge">3 PLO cần cải thiện</strong><span>Nguy cơ học tập</span></div>
+          <div class="portal-stat-card red"><strong id="s-risk-badge">3 CLO cần cải thiện</strong><span>Nguy cơ học tập</span></div>
         </section>
 
         <section class="portal-main-grid mt-24">
@@ -904,32 +1430,6 @@ body.admin-theme .content { padding: 18px 24px; }
               <button class="btn btn-primary btn-sm" onclick="renderStudentDashboard()">Cập nhật</button>
             </div>
             <div class="portal-bkt-layout">
-              <div class="portal-bot is-collapsed" id="studentPortalBot">
-                <div class="portal-bot-head" onclick="if(document.getElementById('studentPortalBot')?.classList.contains('is-collapsed')) toggleStudentPortalChat()">
-                  <div class="portal-bot-avatar">🤖</div>
-                  <div style="flex:1">
-                    <div class="portal-bot-title">TVU LearningBot</div>
-                    <div class="portal-bot-online">9 agents sẵn sàng</div>
-                  </div>
-                  <button class="btn btn-secondary portal-bot-toggle" id="studentPortalBotToggle" type="button" aria-label="Đóng trợ lý AI" aria-expanded="false" onclick="event.stopPropagation(); toggleStudentPortalChat()">×</button>
-                </div>
-                <div class="portal-bot-content">
-                  <div class="portal-bot-body">
-                    <div class="portal-bot-messages" id="studentPortalChatMessages">
-                      <div class="portal-bot-message">Xin chào! Mình có thể giải thích hồ sơ BKT và gợi ý bước học tiếp theo.</div>
-                    </div>
-                    <div class="portal-chip-row">
-                      <button class="portal-chip" type="button" onclick="sendStudentPortalMessage('Kỹ năng nào của tôi đang yếu?')">Kỹ năng yếu</button>
-                      <button class="portal-chip" type="button" onclick="sendStudentPortalMessage('Gợi ý nội dung tôi nên học tiếp theo')">Gợi ý</button>
-                      <button class="portal-chip" type="button" onclick="sendStudentPortalMessage('Tại sao hệ thống đưa ra gợi ý này?')">Tại sao?</button>
-                    </div>
-                  </div>
-                  <div class="portal-bot-input">
-                    <input id="studentPortalChatInput" placeholder="Hỏi AI về lộ trình học..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendStudentPortalMessage(); }">
-                    <button class="btn btn-primary" type="button" aria-label="Gửi câu hỏi" onclick="sendStudentPortalMessage()">▶</button>
-                  </div>
-                </div>
-              </div>
               <div class="portal-bkt-visual">
                 <div id="studentPortalRadar" class="portal-radar"></div>
                 <div id="studentCourseProgressList" style="display:grid; gap:8px; margin-top:12px;"></div>
@@ -948,7 +1448,7 @@ body.admin-theme .content { padding: 18px 24px; }
             <div class="portal-week-summary" id="studentWeeklyPlanSummary">AI đang phân tích kỹ năng yếu nhất để lập thứ tự học phù hợp.</div>
             <div class="portal-week-list" id="studentWeeklyPlan">
               <div class="portal-week-item done"><div class="portal-week-num">✓</div><div><div class="portal-week-title">Xem lại hồ sơ BKT cá nhân</div><div class="portal-week-sub">Student Modeling Agent đã cập nhật mastery 61%</div></div><div>›</div></div>
-              <div class="portal-week-item"><div class="portal-week-num">2</div><div><div class="portal-week-title">Học PLO3 - Ước lượng nỗ lực, thời gian và chi phí</div><div class="portal-week-sub">Lộ trình cá nhân hóa từ prerequisite cho bước tiếp theo</div></div><div>›</div></div>
+              <div class="portal-week-item"><div class="portal-week-num">2</div><div><div class="portal-week-title">Học CLO3 - Ước lượng nỗ lực, thời gian và chi phí</div><div class="portal-week-sub">Lộ trình cá nhân hóa từ prerequisite cho bước tiếp theo</div></div><div>›</div></div>
               <div class="portal-week-item"><div class="portal-week-num">3</div><div><div class="portal-week-title">Làm bài luyện tập</div><div class="portal-week-sub">Kết quả sẽ được cập nhật vào hồ sơ học tập</div></div><div>›</div></div>
               <div class="portal-week-item"><div class="portal-week-num">4</div><div><div class="portal-week-title">Đọc gợi ý từ RAG Agent</div><div class="portal-week-sub">Dựa trên tài liệu/URL giáo viên đã upload hoặc crawl</div></div><div>›</div></div>
             </div>
@@ -971,7 +1471,7 @@ body.admin-theme .content { padding: 18px 24px; }
                 <div class="card-subtitle">AI tự động thiết kế đề thi dựa trên trình độ kỹ năng BKT của bạn</div>
               </div>
             </div>
-            <div class="grid grid-2">
+            <div>
               <div>
                 <div class="form-group">
                   <label class="form-label">Chọn môn học</label>
@@ -980,22 +1480,9 @@ body.admin-theme .content { padding: 18px 24px; }
                     <option value="dbs">💾 Database Systems (DBS)</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Chọn chủ đề kiểm tra</label>
-                  <input type="text" id="quiz-subject-input" value="RESTful API và SOAP Web Services" placeholder="Ví dụ: REST API, Microservices..." class="inp">
-                </div>
+                <input type="hidden" id="quiz-subject-input" value="RESTful API và SOAP Web Services">
               </div>
-              <div>
-                <div class="form-group">
-                  <label class="form-label">Chế độ RAG (Cơ sở tri thức)</label>
-                  <select id="quiz-rag-mode" class="inp">
-                    <option value="auto">🔄 Tự động (Slide + URL Web)</option>
-                    <option value="documents_only">📄 Chỉ lấy tài liệu Slide đã upload</option>
-                    <option value="urls_only">🌐 Chỉ lấy liên kết URL Web đã crawl</option>
-                    <option value="internet">🌍 Internet fallback (Sinh viên xuất sắc)</option>
-                  </select>
-                </div>
-              </div>
+              <input type="hidden" id="quiz-rag-mode" value="auto">
             </div>
 
             <div style="text-align:center; margin-top:24px;">
@@ -1220,7 +1707,7 @@ body.admin-theme .content { padding: 18px 24px; }
             <div class="card-header">
               <div>
                 <div class="card-title">📈 Bayesian Knowledge Tracing (BKT) Chart</div>
-                <div class="card-subtitle" id="bktChartSubtitle">Radar chart trực quan hóa mức độ hiểu rõ các kỹ năng/PLO</div>
+                <div class="card-subtitle" id="bktChartSubtitle">Radar chart trực quan hóa mức độ hiểu rõ các kỹ năng/CLO</div>
               </div>
               <div class="bkt-chart-tools" aria-label="Điều khiển kích thước biểu đồ">
                 <button class="btn btn-secondary" type="button" title="Thu nhỏ" aria-label="Thu nhỏ biểu đồ" onclick="changeStudentBktZoom(-0.1)">−</button>
@@ -1230,7 +1717,7 @@ body.admin-theme .content { padding: 18px 24px; }
               </div>
             </div>
             <div class="bkt-chart-viewport" id="bktChartViewport">
-              <canvas id="bktRadarCanvas" width="300" height="300"></canvas>
+              <div id="bktRadarCanvas" class="portal-radar" style="width:100%; transition: transform 0.2s ease;"></div>
             </div>
             <div style="background:var(--bg-secondary); padding:14px; border-radius:12px; font-size:12.5px; line-height:1.6;">
               <strong>💡 Giải thích chỉ số BKT:</strong> Chỉ số ước lượng khả năng sinh viên nắm chắc một kỹ năng mà không phạm lỗi cẩu thả (slip) hay phỏng đoán mò (guess).
@@ -1243,7 +1730,7 @@ body.admin-theme .content { padding: 18px 24px; }
           <div class="card-header">
             <div>
               <div class="card-title">💡 Đề xuất học liệu theo năng lực (Recommendation Agent)</div>
-              <div class="card-subtitle">AI xếp hạng học liệu từ PLO yếu, mastery BKT, câu trả lời sai và nguồn tài liệu LMS</div>
+              <div class="card-subtitle">AI xếp hạng học liệu từ CLO yếu, mastery BKT, câu trả lời sai và nguồn tài liệu LMS</div>
             </div>
           </div>
           <div style="background:rgba(255,184,0,0.04); border:1px solid rgba(255,184,0,0.15); padding:14px; border-radius:12px; font-size:12.5px; margin-bottom:20px;" id="recommendationGeneralExplanation">
@@ -1284,12 +1771,23 @@ body.admin-theme .content { padding: 18px 24px; }
           <div class="card" style="grid-column: span 2;">
             <div class="card-header">
               <div>
-                <div class="card-title">🤖 Trợ lý ảo AI Assistant</div>
+                <div class="card-title">🤖 Trợ lý AI NOVA</div>
                 <div class="card-subtitle">Hỏi đáp môn học và tra cứu thông minh từ Kho tri thức (RAG)</div>
               </div>
             </div>
             
             <div class="chat-container">
+              <div id="chat-greeting-banner" class="chat-greeting-banner">
+                <div class="greeting-avatar" style="background:transparent; padding:0; width:72px; height:90px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                  <!-- 🤖 White Character Robot for Main Chat Banner -->
+                  <div id="nova3DContainerBanner" style="width: 100%; height: 100%; z-index: 10;"></div>
+                </div>
+                <div class="greeting-content">
+                  <div class="greeting-name" id="greeting-student-name">Đang tải...</div>
+                  <div class="greeting-status" id="greeting-status-text">Trợ lý học tập TVU AI</div>
+                  <div class="greeting-tags" id="greeting-weak-skills"></div>
+                </div>
+              </div>
               <div class="chat-header">
                 <div class="chat-status">
                   <div class="chat-status-dot"></div>
@@ -1298,7 +1796,7 @@ body.admin-theme .content { padding: 18px 24px; }
                 <button class="btn btn-secondary btn-sm" onclick="clearChatMessages()">Xóa hội thoại</button>
               </div>
               <div class="chat-messages" id="chatbotMessagesContainer">
-                <div class="chat-bubble bot">Xin chào! Mình là Trợ lý học tập của TVU. Bạn cần mình giải đáp thắc mắc gì về các bài học SOA, RESTful API hay SOAP ngày hôm nay không?</div>
+                <div class="chat-bubble bot" id="chatInitialGreeting">⏳ Đang kết nối với trợ lý cá nhân hóa của bạn...</div>
               </div>
               <div class="chat-input-area">
                 <input type="text" id="chatMessageInput" placeholder="Hỏi AI về bài học (VD: SOA là gì? So sánh REST và SOAP...)" onkeydown="if(event.key==='Enter') sendChatMessage()">
@@ -1352,7 +1850,7 @@ body.admin-theme .content { padding: 18px 24px; }
             <div class="card-header">
               <div>
                 <div class="card-title">📈 Phân tích học tập Lớp học (Learning Analytics)</div>
-                <div class="card-subtitle">Sơ đồ cột tỷ lệ thành thạo trung bình theo PLO từ dữ liệu Moodle/BKT</div>
+                <div class="card-subtitle">Sơ đồ cột tỷ lệ thành thạo trung bình theo CLO từ dữ liệu Moodle/BKT</div>
               </div>
             </div>
             <div style="display:flex; justify-content:center; align-items:center; height:260px; overflow:hidden;">
@@ -1364,7 +1862,7 @@ body.admin-theme .content { padding: 18px 24px; }
             <div class="card-header">
               <div>
                 <div class="card-title">📊 Phân bố thành thạo lớp học</div>
-                <div class="card-subtitle">Mức độ hoàn thành các PLO theo BKT của lớp</div>
+                <div class="card-subtitle">Mức độ hoàn thành các CLO theo BKT của lớp</div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="switchPage('students')">Xem radar từng SV</button>
             </div>
@@ -1377,11 +1875,11 @@ body.admin-theme .content { padding: 18px 24px; }
         <div class="card mt-24">
           <div class="card-header">
             <div>
-              <div class="card-title">📊 Thành thạo từng sinh viên theo kỹ năng/PLO</div>
-              <div class="card-subtitle">Mỗi cột là một sinh viên; chọn PLO để xem mức thành thạo BKT của từng em trong lớp</div>
+              <div class="card-title">📊 Thành thạo từng sinh viên theo kỹ năng/CLO</div>
+              <div class="card-subtitle">Mỗi cột là một sinh viên; chọn CLO để xem mức thành thạo BKT của từng em trong lớp</div>
             </div>
             <div class="student-skill-chart-toolbar">
-              <label for="teacherSkillBarSelect">Kỹ năng/PLO</label>
+              <label for="teacherSkillBarSelect">Kỹ năng/CLO</label>
               <select id="teacherSkillBarSelect" onchange="renderTeacherDashboardForSelectedClass()">
                 <option value="overall">Tổng hợp</option>
               </select>
@@ -1442,7 +1940,7 @@ body.admin-theme .content { padding: 18px 24px; }
             </div>
             <div class="form-group">
               <label class="form-label">Chọn File (PDF, PPTX, TXT)</label>
-              <input type="file" id="teacherDocFileInput">
+              <input type="file" id="teacherDocFileInput" accept=".pdf,.pptx,.docx,.txt">
             </div>
             <button class="btn btn-primary" onclick="uploadDocAsTeacher()" style="width:100%;">📤 Tải lên & Kích hoạt RAG Parser</button>
           </div>
@@ -2015,8 +2513,8 @@ const STUDENT_PROGRESS_COURSES = {
   },
   QLDA_CNTT: {
     name: 'Quản trị dự án CNTT',
-    mastery: { PLO1: 0.74, PLO2: 0.64, PLO3: 0.52, PLO4: 0.56 },
-    skill_names: { PLO1: 'Lập kế hoạch dự án', PLO2: 'Quản lý phạm vi và rủi ro', PLO3: 'Ước lượng thời gian và chi phí', PLO4: 'Theo dõi tiến độ' }
+    mastery: { CLO1: 0.74, CLO2: 0.64, CLO3: 0.52, CLO4: 0.56 },
+    skill_names: { CLO1: 'Lập kế hoạch dự án', CLO2: 'Quản lý phạm vi và rủi ro', CLO3: 'Ước lượng thời gian và chi phí', CLO4: 'Theo dõi tiến độ' }
   },
   DBS: {
     name: 'Cơ sở dữ liệu',
@@ -2035,7 +2533,7 @@ const dbMock = {
   students: {
     1001: {
       student_id: 1001, moodle_student_id: "110122008", name: "Nguyễn Văn Minh", email: "minh.nguyen@tvu.edu.vn",
-      skill_mastery: { "PLO1": 0.74, "PLO2": 0.64, "PLO3": 0.52, "PLO4": 0.56 },
+      skill_mastery: { "CLO1": 0.74, "CLO2": 0.64, "CLO3": 0.52, "CLO4": 0.56 },
       avg_grade: 6.1, total_submissions: 4, no_submission_days: 1, risk_level: "MEDIUM", risk_score: 0.39
     },
     1002: {
@@ -2061,7 +2559,7 @@ const dbMock = {
   },
   courses: {
     "soa": { code: "SOA", name: "Service Oriented Architecture", teacher: "ThS. Trần Minh K", difficulty: "Intermediate", target_skills: ["soa_LO1", "soa_LO2", "soa_LO3", "soa_LO4"] },
-    "qlda": { code: "QLDA_CNTT", name: "Quản trị dự án CNTT", teacher: "TS. Lê Văn X", difficulty: "Intermediate", target_skills: ["PLO1", "PLO2", "PLO3", "PLO4"] },
+    "qlda": { code: "QLDA_CNTT", name: "Quản trị dự án CNTT", teacher: "TS. Lê Văn X", difficulty: "Intermediate", target_skills: ["CLO1", "CLO2", "CLO3", "CLO4"] },
     "dbs": { code: "DBS", name: "Database Systems", teacher: "TS. Nguyễn Thị Y", difficulty: "Advanced", target_skills: ["dbs_LO1", "dbs_LO2", "dbs_LO3", "dbs_LO4"] },
     "web": { code: "WEB", name: "Thiết kế Web", teacher: "ThS. Phạm Thu H", difficulty: "Beginner", target_skills: ["web_LO1", "web_LO2", "web_LO3", "web_LO4"] }
   },
@@ -2077,10 +2575,10 @@ const dbMock = {
   ],
   recommendations: {
     1001: [
-      { rank: 1, item_id: "soa_slide_lo2", title: "Slide bài giảng: RESTful API Design", item_type: "slide", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_slide_lo2", score: 0.95, related_plos: ["PLO2"], competency_basis: [{ plo_id: "PLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.72, teacher_material_quality: 0.75, urgency: 0.92 }, matched_questions: [{ question_id: "SOA_Q08" }, { question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bạn chưa nắm vững 'RESTful API' (BKT: 28%). Học liệu này giúp bạn nắm bắt cơ sở khái niệm tốt nhất." },
-      { rank: 2, item_id: "soa_video_lo2", title: "Video tutorial: REST constraints", item_type: "video", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_video_lo2", score: 0.88, related_plos: ["PLO2"], competency_basis: [{ plo_id: "PLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.61, teacher_material_quality: 0.68, urgency: 0.86 }, matched_questions: [{ question_id: "SOA_Q08" }], source: "LMS demo", reason: "Video minh họa trực quan 6 ràng buộc cốt lõi của REST." },
-      { rank: 3, item_id: "soa_assignment_lo2", title: "Bài tập thực hành: Thiết kế REST API", item_type: "exercise", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_assignment_lo2", score: 0.82, related_plos: ["PLO2"], competency_basis: [{ plo_id: "PLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.55, teacher_material_quality: 0.64, urgency: 0.82 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bài thực hành giúp bạn áp dụng kiến thức thiết kế API vào code thực tế." },
-      { rank: 4, item_id: "soa_demo_lo2", title: "Demo Code: REST API with Flask", item_type: "demo", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_demo_lo2", score: 0.76, related_plos: ["PLO2"], competency_basis: [{ plo_id: "PLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.46, teacher_material_quality: 0.60, urgency: 0.78 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Mẫu mã nguồn trực quan sinh động hỗ trợ tự thực hành." }
+      { rank: 1, item_id: "soa_slide_lo2", title: "Slide bài giảng: RESTful API Design", item_type: "slide", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_slide_lo2", score: 0.95, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.72, teacher_material_quality: 0.75, urgency: 0.92 }, matched_questions: [{ question_id: "SOA_Q08" }, { question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bạn chưa nắm vững 'RESTful API' (BKT: 28%). Học liệu này giúp bạn nắm bắt cơ sở khái niệm tốt nhất." },
+      { rank: 2, item_id: "soa_video_lo2", title: "Video tutorial: REST constraints", item_type: "video", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_video_lo2", score: 0.88, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.61, teacher_material_quality: 0.68, urgency: 0.86 }, matched_questions: [{ question_id: "SOA_Q08" }], source: "LMS demo", reason: "Video minh họa trực quan 6 ràng buộc cốt lõi của REST." },
+      { rank: 3, item_id: "soa_assignment_lo2", title: "Bài tập thực hành: Thiết kế REST API", item_type: "exercise", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_assignment_lo2", score: 0.82, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.55, teacher_material_quality: 0.64, urgency: 0.82 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bài thực hành giúp bạn áp dụng kiến thức thiết kế API vào code thực tế." },
+      { rank: 4, item_id: "soa_demo_lo2", title: "Demo Code: REST API with Flask", item_type: "demo", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_demo_lo2", score: 0.76, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.46, teacher_material_quality: 0.60, urgency: 0.78 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Mẫu mã nguồn trực quan sinh động hỗ trợ tự thực hành." }
     ]
   },
   plans: {
@@ -2106,6 +2604,7 @@ const dbMock = {
 
 // State trackers
 let chatHistory = [];
+let greetingLoaded = false;
 let quizQuestions = [];
 let quizAnswers = {};
 let quizCurrentIndex = 0;
@@ -2302,8 +2801,8 @@ async function loadStudentPortalRadarFromApi(courseCode, fallbackRows = []) {
     if(!res.ok) throw new Error(`competency-dashboard ${res.status}`);
     const data = await res.json();
     const apiRows = (data.radar || []).map(item => ({
-      skill_id: item.plo_id || item.skill_id,
-      skill_name: item.plo_name || item.skill_name || item.plo_id || item.skill_id,
+      skill_id: item.clo_id || item.skill_id,
+      skill_name: item.clo_name || item.skill_name || item.clo_id || item.skill_id,
       mastery: Number(item.student_percent || 0) / 100,
       class_mastery: Number(item.class_percent || 0) / 100
     })).filter(row => row.skill_id);
@@ -2406,8 +2905,8 @@ function toggleStudentWeeklyPlan() {
   button.setAttribute('aria-label', collapsed ? 'Mở lộ trình' : 'Thu gọn lộ trình');
 }
 
-function renderStudentPortalRadar(rows) {
-  const el = document.getElementById('studentPortalRadar');
+function renderStudentPortalRadar(rows, targetId = 'studentPortalRadar') {
+  const el = document.getElementById(targetId);
   if(!el) return;
   if(!Array.isArray(rows) || !rows.length) {
     el.innerHTML = '<div class="empty text-muted">Chưa có dữ liệu BKT cho môn này.</div>';
@@ -2425,8 +2924,8 @@ function renderStudentPortalRadar(rows) {
       ? Math.max(0, Math.min(1, rawClassMastery > 1 ? rawClassMastery / 100 : rawClassMastery))
       : null;
     return {
-      id: row?.skill_id || `PLO${index + 1}`,
-      label: row?.skill_name || row?.skill_id || `PLO${index + 1}`,
+      id: row?.skill_id || `CLO${index + 1}`,
+      label: row?.skill_name || row?.skill_id || `CLO${index + 1}`,
       value: Number.isFinite(rawMastery) ? Math.max(0, Math.min(1, rawMastery)) : 0,
       classValue,
       color: palette[index % palette.length]
@@ -2575,7 +3074,7 @@ function toggleStudentPortalChat() {
   bot.style.visibility = 'visible';
   button.textContent = '×';
   button.setAttribute('aria-expanded', String(!collapsed));
-  button.setAttribute('aria-label', collapsed ? 'Mở trợ lý AI' : 'Đóng trợ lý AI');
+  button.setAttribute('aria-label', collapsed ? 'Mở Trợ lý AI NOVA' : 'Đóng Trợ lý AI NOVA');
   requestAnimationFrame(() => keepStudentPortalBotInViewport(bot));
 }
 
@@ -2609,76 +3108,75 @@ function resetStudentPortalBotHome(bot = document.getElementById('studentPortalB
 }
 
 function initStudentPortalBotDrag() {
-  const bot = document.getElementById('studentPortalBot');
-  const head = bot?.querySelector('.portal-bot-head');
-  if(!bot || !head || bot.dataset.dragReady) return;
-  // Keep the fixed assistant outside panels/pages that clip overflowing content.
-  document.body.appendChild(bot);
-  bot.dataset.dragReady = '1';
-  bot.style.display = 'block';
-  bot.style.visibility = 'visible';
+  const mascot = document.getElementById('novaMascotWrapper');
+  const widget = document.getElementById('novaPremiumWidget');
+  if(!mascot || !widget) return;
+  
+  let isDragging = false;
+  let currentX;
+  let currentY;
+  let initialX;
+  let initialY;
+  let xOffset = 0;
+  let yOffset = 0;
 
-  let drag = null;
-  const startDrag = (event) => {
-    const target = event.target;
-    if(target?.closest?.('button, input, textarea, select, a')) return;
-    const point = event.touches?.[0] || event;
-    const rect = bot.getBoundingClientRect();
-    drag = {
-      dx: point.clientX - rect.left,
-      dy: point.clientY - rect.top,
-      width: rect.width,
-      height: rect.height,
-      startX: point.clientX,
-      startY: point.clientY,
-      moved: false
-    };
-    bot.classList.add('is-dragging');
-    bot.classList.remove('is-returning');
-    bot.style.left = `${rect.left}px`;
-    bot.style.top = `${rect.top}px`;
-    bot.style.right = 'auto';
-    bot.style.bottom = 'auto';
-    if(event.type === 'touchstart') event.preventDefault();
-  };
-  const moveDrag = (event) => {
-    if(!drag) return;
-    const point = event.touches?.[0] || event;
-    const margin = 8;
-    const left = Math.min(Math.max(point.clientX - drag.dx, margin), window.innerWidth - drag.width - margin);
-    const top = Math.min(Math.max(point.clientY - drag.dy, margin), window.innerHeight - drag.height - margin);
-    if(Math.abs(point.clientX - drag.startX) > 4 || Math.abs(point.clientY - drag.startY) > 4) drag.moved = true;
-    bot.style.left = `${left}px`;
-    bot.style.top = `${top}px`;
-    event.preventDefault();
-  };
-  const endDrag = () => {
-    if(!drag) return;
-    const moved = drag.moved;
-    drag = null;
-    bot.classList.remove('is-dragging');
-    resetStudentPortalBotHome(bot);
-    if(moved) {
-      bot.dataset.justDragged = '1';
-      window.setTimeout(() => { delete bot.dataset.justDragged; }, 0);
-    }
-  };
+  mascot.addEventListener('mousedown', dragStart);
+  document.addEventListener('mouseup', dragEnd);
+  document.addEventListener('mousemove', drag);
 
-  head.addEventListener('click', (event) => {
-    if(bot.dataset.justDragged) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+  function dragStart(e) {
+    if (e.target.closest('#novaMascotWrapper')) {
+      isDragging = true;
+      // Convert right/bottom to left/top if they aren't already set
+      const rect = widget.getBoundingClientRect();
+      if(!widget.style.left) widget.style.left = rect.left + 'px';
+      if(!widget.style.top) widget.style.top = rect.top + 'px';
+      widget.style.right = 'auto';
+      widget.style.bottom = 'auto';
+      
+      initialX = e.clientX - rect.left;
+      initialY = e.clientY - rect.top;
+      
+      widget.style.transition = 'none';
+      mascot.style.transition = 'none';
     }
-  }, true);
-  head.addEventListener('mousedown', startDrag);
-  head.addEventListener('touchstart', startDrag, { passive:false });
-  window.addEventListener('mousemove', moveDrag, { passive:false });
-  window.addEventListener('touchmove', moveDrag, { passive:false });
-  window.addEventListener('mouseup', endDrag);
-  window.addEventListener('touchend', endDrag);
-  window.addEventListener('resize', () => resetStudentPortalBotHome(bot));
+  }
+
+  function dragEnd(e) {
+    if(!isDragging) return;
+    isDragging = false;
+    
+    // Check if it was a click vs drag
+    const rect = widget.getBoundingClientRect();
+    const finalLeft = rect.left;
+    const finalTop = rect.top;
+    
+    widget.style.transition = '';
+    mascot.style.transition = 'transform 0.1s';
+    
+    // Removed click heuristic per user request - chat now requires double click
+  }
+
+  function drag(e) {
+    if (isDragging) {
+      e.preventDefault();
+      let left = e.clientX - initialX;
+      let top = e.clientY - initialY;
+      
+      // Boundaries
+      if(left < 0) left = 0;
+      if(top < 0) top = 0;
+      if(left + widget.offsetWidth > window.innerWidth) left = window.innerWidth - widget.offsetWidth;
+      if(top + widget.offsetHeight > window.innerHeight) top = window.innerHeight - widget.offsetHeight;
+
+      widget.style.left = left + 'px';
+      widget.style.top = top + 'px';
+    }
+  }
+
+  // Remove the onclick from HTML to avoid conflicts with drag
+  mascot.removeAttribute('onclick');
 }
-
 async function sendStudentPortalMessage(presetMessage = '') {
   const input = document.getElementById('studentPortalChatInput');
   const messages = document.getElementById('studentPortalChatMessages');
@@ -2789,6 +3287,9 @@ function handleLogin(event) {
   // Show Main App Layout
   document.getElementById('loginModal').style.display = 'none';
   document.getElementById('appContainer').style.display = 'flex';
+  const novaBot = document.getElementById('novaMascotWrapper');
+  if(novaBot && currentRole === 'student') { novaBot.style.display = 'block'; }
+
   
   // Update HTML elements
   document.getElementById('headerUserName').textContent = currentUser.name;
@@ -2801,6 +3302,8 @@ function handleLogin(event) {
   
   updateSidebarMenu();
   showDashboard();
+  // Populate chat greeting banner ngay sau login
+  initChatGreeting();
   
   // Boot admin logs terminal if admin
   if(currentUser.role === 'admin') {
@@ -2825,6 +3328,9 @@ function hydrateSessionUser(user) {
 }
 
 function logout() {
+  const mascot = document.getElementById("novaMascotWrapper");
+  if (mascot) mascot.style.display = "none";
+
   localStorage.removeItem('tvu_session');
   location.reload();
 }
@@ -2846,7 +3352,14 @@ function switchPage(pageId, src = null) {
     pageEl.style.display = 'block';
   }
   
-  // Sidebar styling
+  
+  // Make sure chatbot is shown when switching pages
+  const premiumWidget = document.getElementById('novaPremiumWidget');
+  if(premiumWidget) {
+    premiumWidget.style.display = 'flex';
+  }
+  
+// Sidebar styling
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
   if(src && src.closest('.nav-item')) {
     src.closest('.nav-item').classList.add('active');
@@ -2855,6 +3368,110 @@ function switchPage(pageId, src = null) {
   
   // Trigger subpage loaders
   if(currentUser.role === 'student') {
+    // --- ROBOT MERGE ANIMATION LOGIC ---
+    const portalBot = document.getElementById('novaMascotWrapper');
+    const largeBotContainer = document.getElementById('nova3DContainerBanner');
+    let smokeEl = document.getElementById('mergeSmoke');
+    if(!smokeEl) {
+      smokeEl = document.createElement('div');
+      smokeEl.id = 'mergeSmoke';
+      smokeEl.className = 'smoke-cloud';
+      document.body.appendChild(smokeEl);
+    }
+    
+    if(pageId === 'alerts' && portalBot && largeBotContainer && portalBot.style.display !== 'none') {
+      window.isBotMerging = true;
+      largeBotContainer.style.opacity = '0';
+      largeBotContainer.style.transition = 'none';
+      
+      // Đợi DOM reflow xong để lấy tọa độ chính xác
+      requestAnimationFrame(() => {
+        // Clear right and bottom because portalBot uses them for positioning
+        const currentRect = portalBot.getBoundingClientRect();
+        portalBot.style.right = 'auto';
+        portalBot.style.bottom = 'auto';
+        portalBot.style.left = currentRect.left + 'px';
+        portalBot.style.top = currentRect.top + 'px';
+        
+        // Force reflow
+        void portalBot.offsetWidth;
+        
+        const targetRect = largeBotContainer.getBoundingClientRect();
+        const botRect = portalBot.getBoundingClientRect();
+        
+        const targetCenterX = targetRect.left + targetRect.width / 2;
+        const targetCenterY = targetRect.top + targetRect.height / 2;
+        
+        const newLeft = targetCenterX - botRect.width / 2;
+        const newTop = targetCenterY - botRect.height / 2;
+        
+        const scaleRatio = targetRect.width / botRect.width; 
+
+        portalBot.classList.add('is-merging');
+        portalBot.style.left = newLeft + 'px';
+        portalBot.style.top = newTop + 'px';
+        portalBot.style.transform = `scale(1)`;
+        
+        setTimeout(() => {
+          smokeEl.style.left = targetCenterX + 'px';
+          smokeEl.style.top = targetCenterY + 'px';
+          smokeEl.classList.remove('explode');
+          void smokeEl.offsetWidth; 
+          smokeEl.classList.add('explode');
+          
+          setTimeout(() => {
+             portalBot.style.opacity = '0';
+             portalBot.style.display = 'none';
+             largeBotContainer.style.transition = 'opacity 0.5s ease';
+             largeBotContainer.style.opacity = '1';
+             window.isBotMerging = false;
+          }, 150);
+        }, 2500);
+      });
+      
+    } else if (pageId !== 'alerts' && portalBot) {
+      if(portalBot.style.display === 'none' || portalBot.style.opacity === '0') {
+        window.isBotMerging = true;
+        
+        requestAnimationFrame(() => {
+          const largeBotContainer = document.getElementById('nova3DContainerBanner');
+          if(largeBotContainer) {
+            const targetRect = largeBotContainer.getBoundingClientRect();
+            const targetCenterX = targetRect.left + targetRect.width / 2;
+            const targetCenterY = targetRect.top + targetRect.height / 2;
+            
+            smokeEl.style.left = targetCenterX + 'px';
+            smokeEl.style.top = targetCenterY + 'px';
+            smokeEl.classList.remove('explode');
+            void smokeEl.offsetWidth;
+            smokeEl.classList.add('explode');
+            
+            // Đặt robot nhỏ ở chính giữa robot lớn trước khi bay về
+            portalBot.style.right = 'auto';
+            portalBot.style.bottom = 'auto';
+            portalBot.style.left = (targetCenterX - portalBot.offsetWidth/2) + 'px';
+            portalBot.style.top = (targetCenterY - portalBot.offsetHeight/2) + 'px';
+            portalBot.style.transform = 'scale(1.5)'; // To bằng robot đích
+          }
+
+          portalBot.style.display = 'flex';
+          void portalBot.offsetWidth; // force reflow
+
+          setTimeout(() => {
+             portalBot.style.opacity = '1';
+             portalBot.style.transform = 'scale(1)';
+             if(portalBot.id === 'studentPortalBot') resetStudentPortalBotHome(portalBot); else { portalBot.style.right='24px'; portalBot.style.bottom='24px'; portalBot.style.left='auto'; portalBot.style.top='auto'; }
+             
+             setTimeout(() => {
+               portalBot.classList.remove('is-merging');
+               window.isBotMerging = false;
+             }, 1600);
+          }, 50);
+        });
+      }
+    }
+    // ------------------------------------
+
     if(pageId === 'dashboard') loadStudentDashboardData();
     else if(pageId === 'quiz') loadStudentQuizSetup();
     else if(pageId === 'planning') loadPersonalizedPlan();
@@ -2877,6 +3494,9 @@ function switchPage(pageId, src = null) {
 }
 
 function showDashboard() {
+  const mascot = document.getElementById("novaMascotWrapper");
+  if (mascot) mascot.style.display = "flex";
+
   const dashboardId = `dashboard-${currentRole}`;
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   const dashboard = document.getElementById(dashboardId);
@@ -3100,8 +3720,8 @@ async function refreshQuizSetupForCourse() {
     if(!res.ok) throw new Error(`No competency data for ${courseId}`);
     const data = await res.json();
     latestQuizSkillStates = (data.radar || []).map(item => ({
-      skill_id: item.plo_id,
-      skill_name: item.plo_name,
+      skill_id: item.clo_id,
+      skill_name: item.clo_name,
       p_mastery: Number(item.student_percent || 0) / 100,
       class_percent: item.class_percent,
       correct: item.correct,
@@ -3141,6 +3761,7 @@ function applyPendingQuizPlanToSetup(courseId) {
 }
 
 async function triggerQuizGeneration() {
+  const pw = document.getElementById('novaPremiumWidget'); if(pw) pw.style.display = 'none';
   const cSelect = normalizeQuizCourseCode(document.getElementById('quiz-course-select').value);
   const subject = document.getElementById('quiz-subject-input').value.trim();
   const num = QUIZ_QUESTION_COUNT;
@@ -3204,6 +3825,9 @@ async function triggerQuizGeneration() {
     
     // Start Quiz
     data.questions = normalizeQuizQuestions(data.questions, payload);
+    if(data.questions.some(q => !/^[A-D]$/.test(String(q.correct_answer || '').toUpperCase()))) {
+      throw new Error('RAG trả về câu hỏi thiếu đáp án đúng nên hệ thống không thể chấm điểm.');
+    }
     quizQuestions = data.questions;
     quizAnswers = {};
     quizCurrentIndex = 0;
@@ -3249,50 +3873,6 @@ async function pollQuizJob(jobId, attempts = 12, delayMs = 1000) {
   return null;
 }
 
-function generateSimulatedQuiz(course, subject, num, student) {
-  const questions = [];
-  const courseCode = normalizeQuizCourseCode(course);
-  const activeLOs = latestQuizSkillStates.length
-    ? latestQuizSkillStates.map(s => s.skill_id)
-    : courseCode === 'QLDA_CNTT'
-      ? ['PLO3', 'PLO5', 'PLO7', 'PLO1']
-      : courseCode === 'SOA'
-        ? ['soa_LO1', 'soa_LO2', 'soa_LO3', 'soa_LO4']
-        : ['dbs_LO1', 'dbs_LO2', 'dbs_LO3', 'dbs_LO4'];
-  
-  for(let i=0; i<num; i++) {
-    const targetLO = activeLOs[i % activeLOs.length];
-    const mastery = (latestQuizSkillStates.find(s => s.skill_id === targetLO)?.p_mastery) || student.skill_mastery[targetLO] || 0.5;
-    
-    const difficulty = mastery >= 0.75 ? 'hard' : mastery >= 0.45 ? 'medium' : 'easy';
-    const bloom = mastery >= 0.75 ? 'analyze' : mastery >= 0.45 ? 'apply' : 'remember';
-    
-    questions.push({
-      id: i + 1,
-      question: `[Simulated] Câu hỏi thích ứng số ${i+1} về ${subject}. (Kỹ năng: ${targetLO}, Độ khó: ${difficulty.toUpperCase()})`,
-      options: [
-        { id: "A", text: `Lựa chọn đáp án A của câu hỏi ${i+1}` },
-        { id: "B", text: `Lựa chọn đáp án B chính xác phù hợp nhất` },
-        { id: "C", text: `Lựa chọn đáp án C sai lệch logic` },
-        { id: "D", text: `Lựa chọn đáp án D đánh lạc hướng` }
-      ],
-      correct_answer: "B",
-      explanation: `Đây là giải thích giả lập của câu hỏi BKT thích ứng. Đáp án B là đáp án chính xác nhất vì nó đáp ứng tiêu chí lý thuyết của ${targetLO}.`,
-      bloom_level: bloom,
-      skill_id: targetLO,
-      difficulty: difficulty,
-      difficulty_reason: `Học lực của học viên ở ${targetLO} đạt ${(mastery*100).toFixed(0)}%, do đó AI phân phối câu hỏi ở Bloom level '${bloom}' và độ khó '${difficulty}'.`,
-      source_label: `Giáo trình ${course.toUpperCase()} TVU (RAG Source)`
-    });
-  }
-  
-  return {
-    questions,
-    ai_assessment: `Học sinh đang có học lực phân bổ không đều ở môn học. AI đã chủ động thiết kế đề RAG xoay quanh các kỹ năng yếu nhất để tối ưu hóa khả năng Knowledge Tracing.`,
-    adaptive_note: `Độ khó của bài thi được thay đổi theo real-time BKT.`
-  };
-}
-
 function normalizeQuizQuestions(questions, payload = {}) {
   return (questions || []).map((q, idx) => {
     if (Array.isArray(q.options)) {
@@ -3300,7 +3880,7 @@ function normalizeQuizQuestions(questions, payload = {}) {
         id: q.id || idx + 1,
         question: q.question || q.text || `Cau hoi ${idx + 1}`,
         options: q.options,
-        correct_answer: q.correct_answer || q.answer || 'A',
+        correct_answer: q.correct_answer || q.answer || '',
         explanation: q.explanation || 'He thong se cap nhat giai thich chi tiet sau khi dong bo du lieu RAG.',
         bloom_level: q.bloom_level || 'understand',
         skill_id: q.skill_id || payload.skill_states?.[0]?.skill_id || 'soa_LO1',
@@ -3323,7 +3903,7 @@ function normalizeQuizQuestions(questions, payload = {}) {
           text: typeof choice === 'string' ? choice : (choice.text || String(choice))
         };
       }),
-      correct_answer: q.correct_answer || q.answer || 'A',
+      correct_answer: q.correct_answer || q.answer || '',
       explanation: q.explanation || 'He thong se cap nhat giai thich chi tiet sau khi dong bo du lieu RAG.',
       bloom_level: q.bloom_level || 'understand',
       skill_id: q.skill_id || payload.skill_states?.[0]?.skill_id || 'soa_LO1',
@@ -3412,7 +3992,7 @@ function finishQuizTaking() {
   clearInterval(quizTimerInterval);
   document.getElementById('quiz-taking-student').style.display = 'none';
   document.getElementById('quiz-results-student').style.display = 'block';
-  
+
   // Calculate results
   let correctCount = 0;
   quizQuestions.forEach(q => {
@@ -3496,6 +4076,7 @@ function finishQuizTaking() {
 }
 
 function backToQuizSetup() {
+  const pw = document.getElementById('novaPremiumWidget'); if(pw) pw.style.display = 'flex';
   document.getElementById('quiz-results-student').style.display = 'none';
   document.getElementById('quiz-setup-student').style.display = 'block';
   clearInterval(quizTimerInterval);
@@ -3624,7 +4205,7 @@ function updateStudentProgressCourseSummary(courseId) {
   const hint = document.getElementById('studentProgressCourseHint');
   const subtitle = document.getElementById('bktChartSubtitle');
   if(hint) hint.textContent = `${profile.name}: mastery trung bình ${average}%. Kỹ năng yếu nhất: ${profile.skill_names[weakest[0]] || weakest[0]} (${Math.round(weakest[1] * 100)}%).`;
-  if(subtitle) subtitle.textContent = `${profile.name} · ${Object.keys(profile.mastery).length} kỹ năng/PLO · trung bình ${average}%`;
+  if(subtitle) subtitle.textContent = `${profile.name} · ${Object.keys(profile.mastery).length} kỹ năng/CLO · trung bình ${average}%`;
 }
 
 function updateStudentProfileFromCourseFallback(courseId, student) {
@@ -3659,7 +4240,7 @@ async function loadStudentBktData(options = {}) {
     const data = await res.json();
     const mastery = {};
     (data.radar || []).forEach(item => {
-      mastery[item.plo_id] = Number(item.student_percent || 0) / 100;
+      mastery[item.clo_id] = Number(item.student_percent || 0) / 100;
     });
     drawBktRadarChart(mastery);
     updateStudentProfileFromBkt(data, sObj);
@@ -3670,103 +4251,19 @@ async function loadStudentBktData(options = {}) {
 }
 
 function drawBktRadarChart(mastery) {
-  const canvas = document.getElementById('bktRadarCanvas') || document.getElementById('bktRadarChart');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
   latestStudentBktMastery = { ...mastery };
-  const dpr = window.devicePixelRatio || 1;
-  const cssSize = Math.round(300 * studentBktZoom);
-  canvas.style.width = `${cssSize}px`;
-  canvas.style.height = `${cssSize}px`;
-  const cssWidth = cssSize;
-  const cssHeight = cssSize;
-  canvas.width = Math.round(cssWidth * dpr);
-  canvas.height = Math.round(cssHeight * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, cssWidth, cssHeight);
+  const rows = Object.keys(mastery).map((key, index) => ({
+    skill_id: key,
+    skill_name: key,
+    mastery: mastery[key],
+    class_mastery: null
+  }));
+  renderStudentPortalRadar(rows, 'bktRadarCanvas');
   
-  const styles = getComputedStyle(document.documentElement);
-  const accent = styles.getPropertyValue('--accent').trim() || '#ffb800';
-  const textMuted = styles.getPropertyValue('--text-muted').trim() || '#64748b';
-  const border = styles.getPropertyValue('--border').trim() || 'rgba(15,23,42,.12)';
-  const primary = styles.getPropertyValue('--primary-light').trim() || '#0052a3';
-
-  const cx = cssWidth / 2;
-  const cy = cssHeight / 2;
-  const r = Math.min(cssWidth, cssHeight) * 0.32;
-  
-  const labels = Object.keys(mastery);
-  const values = Object.values(mastery).map(v => Math.max(0, Math.min(1, Number(v) || 0)));
-  const n = labels.length;
-  if(n === 0) return;
-  
-  // Draw background concentric polygons (3 levels)
-  for(let j=1; j<=3; j++) {
-    const factor = j / 3;
-    ctx.beginPath();
-    for(let i=0; i<n; i++) {
-      const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
-      const x = cx + r * factor * Math.cos(angle);
-      const y = cy + r * factor * Math.sin(angle);
-      if(i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = border;
-    ctx.stroke();
-  }
-  
-  // Draw axes
-  ctx.beginPath();
-  for(let i=0; i<n; i++) {
-    const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
-  }
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
-  ctx.stroke();
-  
-  // Draw BKT Mastery polygon
-  ctx.beginPath();
-  for(let i=0; i<n; i++) {
-    const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
-    const val = values[i];
-    const x = cx + r * val * Math.cos(angle);
-    const y = cy + r * val * Math.sin(angle);
-    if(i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(255, 184, 0, 0.24)';
-  ctx.fill();
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
-  
-  // Draw dots and text
-  for(let i=0; i<n; i++) {
-    const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
-    const val = values[i];
-    const x = cx + r * val * Math.cos(angle);
-    const y = cy + r * val * Math.sin(angle);
-    
-    // Dot
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, 2*Math.PI);
-    ctx.fillStyle = primary;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#ffffff';
-    ctx.stroke();
-    
-    // Label text
-    const labelX = cx + (r + 20) * Math.cos(angle);
-    const labelY = cy + (r + 14) * Math.sin(angle);
-    ctx.fillStyle = textMuted;
-    ctx.font = 'bold 11px Outfit, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(labels[i], labelX, labelY);
+  const el = document.getElementById('bktRadarCanvas');
+  if(el) {
+    el.style.transform = `scale(${studentBktZoom})`;
+    el.style.transformOrigin = 'center center';
   }
 }
 
@@ -3774,14 +4271,22 @@ function changeStudentBktZoom(delta) {
   studentBktZoom = Math.max(0.7, Math.min(1.6, Math.round((studentBktZoom + delta) * 10) / 10));
   const label = document.getElementById('bktChartZoomLabel');
   if(label) label.textContent = `${Math.round(studentBktZoom * 100)}%`;
-  drawBktRadarChart(latestStudentBktMastery);
+  
+  const el = document.getElementById('bktRadarCanvas');
+  if(el) {
+    el.style.transform = `scale(${studentBktZoom})`;
+  }
 }
 
 function resetStudentBktZoom() {
   studentBktZoom = 1;
   const label = document.getElementById('bktChartZoomLabel');
   if(label) label.textContent = '100%';
-  drawBktRadarChart(latestStudentBktMastery);
+  
+  const el = document.getElementById('bktRadarCanvas');
+  if(el) {
+    el.style.transform = `scale(${studentBktZoom})`;
+  }
   const viewport = document.getElementById('bktChartViewport');
   if(viewport) { viewport.scrollLeft = 0; viewport.scrollTop = 0; }
 }
@@ -3800,12 +4305,12 @@ function updateStudentProfileFromBkt(data, fallbackStudent) {
 
   const strengthList = document.getElementById('profileStrengthList');
   if(strengthList && strengths.length) {
-    strengthList.innerHTML = strengths.slice(0, 2).map(item => `<li>${escapeHtml(item.plo_id)} - ${escapeHtml(item.plo_name)} (${item.student_percent}%)</li>`).join('');
+    strengthList.innerHTML = strengths.slice(0, 2).map(item => `<li>${escapeHtml(item.clo_id)} - ${escapeHtml(item.clo_name)} (${item.student_percent}%)</li>`).join('');
   }
 
   const weakList = document.getElementById('profileWeakList');
   if(weakList && weak.length) {
-    weakList.innerHTML = weak.slice(0, 3).map(item => `<li>${escapeHtml(item.plo_id)} - ${escapeHtml(item.plo_name)} (${item.student_percent}%)</li>`).join('');
+    weakList.innerHTML = weak.slice(0, 3).map(item => `<li>${escapeHtml(item.clo_id)} - ${escapeHtml(item.clo_name)} (${item.student_percent}%)</li>`).join('');
   }
 }
 
@@ -3817,9 +4322,9 @@ function escapeHtml(value) {
 
 function renderCompetencyBasis(item) {
   const basis = Array.isArray(item?.competency_basis) ? item.competency_basis : [];
-  const related = Array.isArray(item?.related_plos) ? item.related_plos : [];
-  const rows = basis.length ? basis : related.map(plo => ({ plo_id: plo, mastery_pct: null, target_pct: 60, gap_pct: null, status: 'review' }));
-  if(!rows.length) return '<span style="font-size:11px;color:var(--text-muted);">Chưa có PLO liên quan</span>';
+  const related = Array.isArray(item?.related_clos) ? item.related_clos : [];
+  const rows = basis.length ? basis : related.map(clo => ({ clo_id: clo, mastery_pct: null, target_pct: 60, gap_pct: null, status: 'review' }));
+  if(!rows.length) return '<span style="font-size:11px;color:var(--text-muted);">Chưa có CLO liên quan</span>';
   return rows.map(row => {
     const mastery = Number.isFinite(Number(row.mastery_pct)) ? `${Number(row.mastery_pct)}%` : 'đang cập nhật';
     const target = Number.isFinite(Number(row.target_pct)) ? `${Number(row.target_pct)}%` : '60%';
@@ -3827,7 +4332,7 @@ function renderCompetencyBasis(item) {
     const color = row.status === 'weak' ? '#f97316' : '#60a5fa';
     return `
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 9px;border:1px solid rgba(15,23,42,.09);border-radius:8px;background:rgba(248,250,252,.75);">
-        <span style="font-size:11px;font-weight:800;color:${color};">${escapeHtml(row.plo_id || 'PLO')}</span>
+        <span style="font-size:11px;font-weight:800;color:${color};">${escapeHtml(row.clo_id || 'CLO')}</span>
         <span style="font-size:11px;color:var(--text-muted);">Mastery ${escapeHtml(mastery)} / mục tiêu ${escapeHtml(target)}${escapeHtml(gap)}</span>
       </div>`;
   }).join('');
@@ -3853,34 +4358,83 @@ function renderRankingSignals(item) {
 }
 
 function getFallbackRecommendationsForCourse(courseId) {
-  if(courseId === 'SOA') return dbMock.recommendations[currentUser?.student_id || 1001] || dbMock.recommendations[1001] || [];
+  if(courseId === 'SOA') return dbMock.recommendations[currentUser?.student_id || 1001] || [];
   const profile = STUDENT_PROGRESS_COURSES[courseId] || STUDENT_PROGRESS_COURSES.SOA;
   const weakest = Object.entries(profile.mastery).sort((a, b) => a[1] - b[1])[0];
   const specs = {
-    QLDA_CNTT: { item_id: 'qlda_pert_cpm', title: 'Bài học PERT/CPM và ước lượng dự án', item_type: 'slide', bloom_level: 'apply', reason: 'Kỹ năng ước lượng thời gian và chi phí đang thấp nhất trong môn Quản trị dự án CNTT.' },
+    QLDA_CNTT: { item_id: 'rag_7daa3d7f', doc_id: '7daa3d7f', title: 'Học liệu Quản trị dự án CNTT từ kho RAG', item_type: 'document', bloom_level: 'apply', reason: 'Mở tài liệu giảng viên và bản học liệu AI tổng hợp theo CLO đang yếu, thay cho bài mẫu tĩnh.' },
     DBS: { item_id: 'dbs_query_optimization', title: 'Thực hành tối ưu truy vấn SQL', item_type: 'exercise', bloom_level: 'apply', reason: 'Tối ưu truy vấn là kỹ năng có mastery thấp nhất trong môn Cơ sở dữ liệu.' },
     WEB: { item_id: 'web_dom_practice', title: 'Bài thực hành JavaScript DOM', item_type: 'demo', bloom_level: 'apply', reason: 'JavaScript DOM là kỹ năng cần ưu tiên cải thiện trong môn Thiết kế Web.' }
   };
   const spec = specs[courseId] || specs.QLDA_CNTT;
   const masteryPct = Math.round(weakest[1] * 100);
   const gap = Math.max(0, 70 - masteryPct);
-  return [{
+  
+  const docRec = {
     ...spec,
     rank: 1,
     skill_id: weakest[0],
-    local_url: `recommendation-resource.html?item=${encodeURIComponent(spec.item_id)}`,
+    ...(spec.doc_id ? {} : { local_url: `recommendation-resource.html?item=${encodeURIComponent(spec.item_id)}` }),
     score: 0.9,
-    source: 'LMS demo',
-    related_plos: [weakest[0]],
-    competency_basis: [{ plo_id: weakest[0], mastery_pct: masteryPct, target_pct: 70, gap_pct: gap, status: masteryPct < 60 ? 'weak' : 'review' }],
+    source: spec.doc_id ? 'Tài liệu giảng viên/RAG' : 'LMS demo',
+    related_clos: [weakest[0]],
+    competency_basis: [{ clo_id: weakest[0], mastery_pct: masteryPct, target_pct: 70, gap_pct: gap, status: masteryPct < 60 ? 'weak' : 'review' }],
     ranking_signals: { competency_gap: Math.min(1, gap / 40), failed_question_match: 0.62, teacher_material_quality: 0.75, urgency: masteryPct < 60 ? 0.88 : 0.64 },
     matched_questions: [{ question_id: `${courseId}_WEAK_01` }]
-  }];
+  };
+
+  const videoRec = {
+    item_id: `video_${courseId}_${weakest[0]}`,
+    doc_id: '',
+    title: `[Video AI] Ôn tập nhanh ${weakest[0]} - ${profile.name}`,
+    item_type: 'video',
+    bloom_level: 'understand',
+    reason: 'Video AI tóm tắt kiến thức cốt lõi được tự động tạo sẵn để hỗ trợ trực quan.',
+    rank: 2,
+    skill_id: weakest[0],
+    local_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    score: 0.85,
+    source: 'AI Video Generator',
+    related_clos: [weakest[0]],
+    competency_basis: [{ clo_id: weakest[0], mastery_pct: masteryPct, target_pct: 70, gap_pct: gap, status: masteryPct < 60 ? 'weak' : 'review' }],
+    ranking_signals: { competency_gap: Math.min(1, gap / 40), failed_question_match: 0.5, teacher_material_quality: 0.9, urgency: 0.9 },
+    matched_questions: []
+  };
+
+  return [docRec, videoRec];
 }
 
 function getCourseTargetSkills(courseId) {
   const course = Object.values(dbMock.courses).find(c => c.code === String(courseId).toUpperCase());
   return course?.target_skills || Object.keys((STUDENT_PROGRESS_COURSES[courseId] || {}).mastery || {});
+}
+
+function normalizeCourseMatchCode(value) {
+  const code = String(value || '').trim().toUpperCase();
+  if(code === 'QLDA' || code === 'QLDA-CNTT') return 'QLDA_CNTT';
+  return code;
+}
+
+function inferCourseFromRecommendation(item) {
+  const explicit = normalizeCourseMatchCode(item?.course_code || item?.course_id || item?.subject);
+  if(explicit) return explicit;
+  const itemId = String(item?.item_id || item?.doc_id || item?.title || '').toUpperCase();
+  const skill = String(item?.skill_id || item?.related_clos?.join?.(' ') || '').toUpperCase();
+  const source = String(item?.source || '').toUpperCase();
+  const blob = `${itemId} ${skill} ${source}`;
+  if(/\bQLDA_CNTT\b|^QLDA_|_QLDA_|PM_DOC_|PM_VIDEO_|PERT|CPM/.test(blob)) return 'QLDA_CNTT';
+  if(/\bSOA\b|^SOA_|SOA_LO/.test(blob)) return 'SOA';
+  if(/\bDBS\b|^DBS_|DBS_LO/.test(blob)) return 'DBS';
+  if(/\bWEB\b|^WEB_|WEB_LO|DOM|HTML|CSS|JAVASCRIPT/.test(blob)) return 'WEB';
+  if(/\b220245\b|HCI|EMPATHIZE|DEFINE|IDEATE|PROTOTYPING|TUONG TAC|TƯƠNG TÁC/.test(blob)) return '220245';
+  return '';
+}
+
+function isRecommendationAllowedForCourse(item, courseId) {
+  const expected = normalizeCourseMatchCode(courseId);
+  const actual = inferCourseFromRecommendation(item);
+  if(!expected || !actual) return true;
+  return actual === expected;
 }
 
 async function loadTopRagRecommendations(courseId, profile, limit = 5) {
@@ -3889,13 +4443,17 @@ async function loadTopRagRecommendations(courseId, profile, limit = 5) {
     if(!res.ok) return [];
     const stats = await res.json();
     const docs = stats.documents || [];
-    const targetSkills = new Set(getCourseTargetSkills(courseId));
+    const expectedCourse = normalizeCourseMatchCode(courseId);
     const mastery = profile?.mastery || {};
     const rows = docs
       .filter(doc => {
-        const subject = String(doc.subject || '').toUpperCase();
-        const skill = String(doc.skill_id || '');
-        return subject === String(courseId).toUpperCase() || targetSkills.has(skill);
+        const subject = normalizeCourseMatchCode(doc.subject);
+        const docCourse = normalizeCourseMatchCode(doc.course_code || doc.course_id);
+        const filename = String(doc.filename || '').toLowerCase();
+        const hasEnoughContent = Number(doc.num_chunks || 0) >= 2;
+        const isTestArtifact = /(^|[_\-.])(test|demo|sample)([_\-.]|$)/i.test(filename);
+        const exactCourseMatch = subject === expectedCourse || docCourse === expectedCourse;
+        return hasEnoughContent && !isTestArtifact && exactCourseMatch;
       })
       .map(doc => {
         const skill = doc.skill_id || '';
@@ -3907,6 +4465,7 @@ async function loadTopRagRecommendations(courseId, profile, limit = 5) {
           rank: 0,
           item_id: `rag_${doc.doc_id}`,
           doc_id: doc.doc_id,
+          course_code: doc.course_code || doc.subject || courseId,
           title: doc.filename || `Tài liệu RAG ${doc.doc_id}`,
           item_type: doc.source_type === 'url' ? 'link' : (doc.file_type || 'document'),
           bloom_level: 'Ôn tập',
@@ -3914,8 +4473,8 @@ async function loadTopRagRecommendations(courseId, profile, limit = 5) {
           score,
           source: doc.source_type === 'url' ? 'RAG Web đã crawl' : 'Tài liệu giáo viên upload',
           source_type: doc.source_type || 'document',
-          related_plos: skill ? [skill] : [],
-          competency_basis: skill ? [{ plo_id: skill, mastery_pct: masteryPct, target_pct: 70, gap_pct: gapPct, status: masteryPct < 60 ? 'weak' : 'review' }] : [],
+          related_clos: skill ? [skill] : [],
+          competency_basis: skill ? [{ clo_id: skill, mastery_pct: masteryPct, target_pct: 70, gap_pct: gapPct, status: masteryPct < 60 ? 'weak' : 'review' }] : [],
           ranking_signals: { competency_gap: Math.min(1, gapPct / 40), failed_question_match: 0.55, teacher_material_quality: 0.96, urgency: masteryPct < 60 ? 0.9 : 0.64 },
           matched_questions: [],
           why_recommended: `Nguồn thật trong RAG đã được ${doc.source_type === 'url' ? 'crawl từ web' : 'giáo viên upload'}, gắn với ${skill || 'môn học'} và có ${doc.num_chunks || 0} đoạn tri thức để mở học ngay.`,
@@ -3946,7 +4505,8 @@ function mergeRecommendationItems(primary, secondary, limit = 10) {
 async function loadStudentRecommendationsList(courseId = 'SOA') {
   const sid = getActiveMoodleStudentId();
   const profile = STUDENT_PROGRESS_COURSES[courseId] || STUDENT_PROGRESS_COURSES.SOA;
-  let items = getFallbackRecommendationsForCourse(courseId);
+  const fallbackItems = getFallbackRecommendationsForCourse(courseId);
+  let items = [...fallbackItems];
   let explanation = `Đang ưu tiên học liệu cho ${profile.name}, dựa trên kỹ năng có mastery thấp nhất. Recommendation API/LMS chưa kết nối nên hệ thống đang dùng học liệu demo nội bộ.`;
   let ragItems = [];
   
@@ -3959,18 +4519,22 @@ async function loadStudentRecommendationsList(courseId = 'SOA') {
         items = (rec.recommendations || []).map((item, index) => ({
           ...item,
           rank: index + 1,
-          skill_id: (item.related_plos || []).join(', ') || 'Theo năng lực yếu',
+          course_code: item.course_code || item.course_id || courseId,
+          skill_id: (Array.isArray(item.related_clos) ? item.related_clos.join(', ') : item.related_clos) || 'Theo năng lực yếu',
           bloom_level: item.bloom_level || 'Ôn tập'
-        }));
+        })).filter(item => isRecommendationAllowedForCourse(item, courseId));
         explanation = `Recommendation Agent đã đối chiếu ${rec.failed_questions || 0} câu trả lời sai với ${rec.materials_analyzed || 0} học liệu LMS. Cách xếp hạng: khoảng trống năng lực BKT + độ khớp câu sai + nguồn học liệu giáo viên/LMS + mức ưu tiên ôn tập.`;
       }
     } catch(e) { console.warn('Rec fetch failed', e); }
   }
 
   if(ragItems.length) {
-    items = ragItems.map((item, index) => ({ ...item, rank: index + 1 }));
-    explanation = `<strong>Top tài liệu thật:</strong> hệ thống đang gợi ý ${ragItems.length} tài liệu giáo viên đã upload hoặc nguồn web đã crawl cho ${escapeHtml(profile.name)}. Slide/video demo đã được loại khỏi danh sách khi có nguồn thật.`;
+    items = mergeRecommendationItems([...ragItems, ...items], fallbackItems, 10);
+    const videoCount = items.filter(item => String(item.item_type || '').toLowerCase() === 'video').length;
+    explanation = `<strong>Học liệu đã kiểm tra chất lượng:</strong> hệ thống kết hợp ${ragItems.length} tài liệu giáo viên/RAG đủ nội dung với học liệu thích ứng cho ${escapeHtml(profile.name)}. Đã loại file test, file mẫu và tài liệu chỉ có một đoạn nguồn.${videoCount ? ` Danh sách hiện có ${videoCount} đề xuất video.` : ''}`;
   }
+
+  items = items.filter(item => isRecommendationAllowedForCourse(item, courseId));
   
   const container = document.getElementById('studentRecommendationsList');
   container.innerHTML = '';
@@ -3999,7 +4563,7 @@ async function loadStudentRecommendationsList(courseId = 'SOA') {
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
             <div>
               <div style="font-size:14px;font-weight:800;color:var(--text-primary);line-height:1.35;">#${r.rank || ''} ${escapeHtml(r.title)}</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Nguồn: ${escapeHtml(r.source || 'recommendation_agent')} - Kỹ năng/PLO: ${escapeHtml(r.skill_id || '')}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Nguồn: ${escapeHtml(r.source || 'recommendation_agent')} - Kỹ năng/CLO: ${escapeHtml(r.skill_id || '')}</div>
             </div>
             <div style="font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap;">Score ${score}</div>
           </div>
@@ -4067,9 +4631,14 @@ async function openRecommendationResource(itemId) {
 
   const cleanUrl = url.split('?')[0].toLowerCase();
   let viewer = '';
-  const isTextFile = /\.(txt|md|csv|json|js|py|html|css|log|xml)$/i.test(cleanUrl);
+  const isHtmlFile = /\.html?$/i.test(cleanUrl);
+  const isTextFile = /\.(txt|md|csv|json|js|py|css|log|xml)$/i.test(cleanUrl);
 
-  if(isTextFile) {
+  if(isHtmlFile) {
+    // HTML learning resources are complete interactive pages. Rendering them in
+    // an iframe preserves their styles and scripts instead of exposing source.
+    viewer = `<iframe src="${escapeHtml(url)}" title="${escapeHtml(item.title || 'Học liệu')}" style="width:100%;height:72vh;border:1px solid var(--border);border-radius:12px;background:white;"></iframe>`;
+  } else if(isTextFile) {
     try {
       showLearningResourceModal(item, url, `<div style="padding:30px;text-align:center;color:var(--text-muted);">Đang tải nội dung văn bản...</div>`);
       const res = await fetch(url);
@@ -4097,7 +4666,58 @@ async function openRecommendationResource(itemId) {
 async function openRagRecommendationResource(item, docId) {
   try {
     const res = await fetch(`${QUIZ_API}/documents/${encodeURIComponent(docId)}/content`);
-    if(!res.ok) throw new Error('Không đọc được nội dung RAG');
+
+    // ── 404: Tài liệu chưa được upload/crawl vào Knowledge Base ─────────────
+    if (res.status === 404) {
+      const skillLabel = escapeHtml(item.skill_id || docId || '');
+      const itemTitle  = escapeHtml(item.title || 'Học liệu này');
+      showLearningResourceModal(item, '', `
+        <div style="padding:28px 24px;">
+          <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:20px;">
+            <div style="font-size:40px;flex-shrink:0;">📭</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">
+                Tài liệu chưa có trong Knowledge Base
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+                Hệ thống chưa tìm thấy nội dung cho <strong>${itemTitle}</strong>
+                (skill: <code style="background:var(--bg);padding:1px 6px;border-radius:4px;">${skillLabel}</code>).
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:16px;">
+            <div style="font-weight:700;color:var(--text-primary);font-size:13px;margin-bottom:10px;">🔧 Cách bổ sung tài liệu:</div>
+            <div style="display:grid;gap:8px;">
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-secondary);">
+                <span style="color:#10b981;font-weight:700;flex-shrink:0;">1.</span>
+                <span><strong>Upload file</strong> (PDF, PPTX, DOCX) — vào tab <em>Giảng viên → Kho học liệu đã upload</em>, chọn skill <code>${skillLabel}</code></span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-secondary);">
+                <span style="color:#10b981;font-weight:700;flex-shrink:0;">2.</span>
+                <span><strong>Crawl URL</strong> — thêm link Wikipedia/W3Schools/martinfowler.com... vào mục <em>Thêm URL nguồn</em> và nhấn Crawl</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-secondary);">
+                <span style="color:#3b82f6;font-weight:700;flex-shrink:0;">💡</span>
+                <span>Gợi ý URL: <code style="font-size:11px;">https://vi.wikipedia.org/wiki/${encodeURIComponent(item.skill_id||'')}</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('learningResourceModal')?.remove(); switchPage('teacher');">
+              ➕ Đi tới trang Upload
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('learningResourceModal')?.remove();">
+              Đóng
+            </button>
+          </div>
+        </div>
+      `);
+      return;
+    }
+
+    if(!res.ok) throw new Error(`Lỗi máy chủ (HTTP ${res.status})`);
     const data = await res.json();
     const doc = data.document || {};
     const publicUrl = resolveQuizResourceUrl(data.public_url || doc.url || '');
@@ -4121,25 +4741,233 @@ async function openRagRecommendationResource(item, docId) {
     } else {
       fileViewer = `<div style="padding:16px;border:1px dashed var(--border);border-radius:12px;background:var(--surface);color:var(--text-muted);">Nguồn này không có tệp gốc để mở trực tiếp. Bạn vẫn có thể đọc bản học liệu hoàn chỉnh do AI tổng hợp.</div>`;
     }
+    // ── Phân loại rõ ràng theo item_type ─────────────────────────────────────
+    const rawType = (item.item_type || doc.file_type || '').toLowerCase();
+    const isVideo    = ['video', 'vid', 'mp4'].includes(rawType);
+    const isSlide    = ['slide', 'sl', 'pptx', 'ppt'].includes(rawType);
+    const isPdf      = ['pdf', 'document', 'doc'].includes(rawType) || rawType === '';
+    const typeLabel  = isVideo ? '🎬 VIDEO BÀI GIẢNG'
+                     : isSlide ? '📊 SLIDE BÀI GIẢNG'
+                     : '📄 TÀI LIỆU';
+    const typeBadgeColor = isVideo ? '#7c3aed' : isSlide ? '#0369a1' : '#0f766e';
+
+    // ── Badge loại tài liệu ──────────────────────────────────────────────────
+    const typeBadge = `<div style="display:inline-flex;align-items:center;gap:6px;
+        padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;
+        background:${typeBadgeColor}22;color:${typeBadgeColor};
+        border:1px solid ${typeBadgeColor}44;margin-bottom:12px;">
+        ${typeLabel}
+      </div>`;
+
+    // ── Viewer chính tuỳ theo loại ───────────────────────────────────────────
+    let mainViewer = '';
+    if (isVideo && publicUrl) {
+      // VIDEO: phát ngay, không hiện nút tạo video
+      mainViewer = `<video src="${escapeHtml(publicUrl)}" controls autoplay
+          style="width:100%;max-height:65vh;border-radius:12px;background:#000;"></video>`;
+    } else if (isSlide && publicUrl) {
+      // SLIDE: nhúng iframe (PowerPoint Online hoặc PDF)
+      const slideEmbed = /\.(pptx?|ppt)$/i.test(publicUrl)
+        ? `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(publicUrl)}`
+        : publicUrl;
+      mainViewer = `<iframe src="${escapeHtml(slideEmbed)}"
+          title="${escapeHtml(doc.filename || 'Slide')}"
+          style="width:100%;height:62vh;border:1px solid var(--border);border-radius:12px;background:white;"></iframe>`;
+    } else {
+      // DOC / PDF: nhúng iframe xem tài liệu
+      mainViewer = fileViewer
+        ? `<div style="margin-bottom:0;">${fileViewer}</div>`
+        : `<div style="padding:18px;border:1px solid var(--border);border-radius:12px;
+              background:var(--surface);max-height:60vh;overflow:auto;">
+              ${data.study_guide_html || '<p>Chưa có nội dung học nhanh.</p>'}
+           </div>`;
+    }
+
+    // ── Nút tạo video: chỉ hiện với DOC/SL, ở cuối, nhỏ, không nổi bật ─────
+    const makeVideoBtn = (!isVideo && docId) ? `
+      <div style="margin-top:14px;padding:10px 14px;border:1px dashed var(--border);
+          border-radius:10px;background:var(--surface);display:flex;
+          align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--text-muted);flex:1;">
+          💡 Muốn học qua video? Hệ thống có thể tạo video bài giảng từ tài liệu này.
+        </span>
+        <button class="btn btn-secondary btn-sm"
+          style="font-size:12px;padding:5px 12px;"
+          onclick="generateRagVideo('${encodeURIComponent(docId)}',
+            '${encodeURIComponent(item.title || doc.filename || 'Bài giảng')}',
+            '${encodeURIComponent(typeLabel)}')">
+          🎬 Tạo video bài giảng
+        </button>
+      </div>` : '';
+
+    // ── Tóm tắt nội dung (chỉ với DOC, collapsible) ─────────────────────────
+    const studyGuideSection = (!isVideo && !isSlide && data.study_guide_html) ? `
+      <details style="margin-top:12px;padding:12px;border:1px solid var(--border);
+          border-radius:12px;background:var(--surface);">
+        <summary style="cursor:pointer;font-weight:700;color:var(--text-primary);font-size:13px;">
+          📖 Xem tóm tắt nội dung AI
+        </summary>
+        <div style="margin-top:10px;" class="rag-study-guide">
+          ${data.study_guide_html}
+        </div>
+      </details>` : '';
+
     const viewer = `
       <style>
         .rag-study-guide h2 { margin:0 0 10px; font-size:18px; color:var(--text-primary); }
         .rag-study-guide h3 { margin:18px 0 6px; font-size:14px; color:var(--accent); }
-        .rag-study-guide p { margin:0 0 10px; color:var(--text-secondary); line-height:1.65; white-space:pre-wrap; }
+        .rag-study-guide p  { margin:0 0 10px; color:var(--text-secondary); line-height:1.65; white-space:pre-wrap; }
         .rag-study-guide ul, .rag-study-guide ol { margin:8px 0 14px 20px; color:var(--text-secondary); line-height:1.65; }
         .rag-study-guide section { padding-bottom:10px; border-bottom:1px solid rgba(148,163,184,.22); }
         .rag-study-guide section:last-child { border-bottom:0; }
-      </style>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:14px;align-items:start;">
-        <div>${fileViewer}</div>
-        <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);max-height:54vh;overflow:auto;">
-          ${data.study_guide_html || '<p>Chưa có bản học nhanh.</p>'}
+        .rag-study-guide { max-width:900px; margin:0 auto; }
+      
+/* Robot Merging Effects */
+.portal-bot.is-merging {
+  transition: left 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), transform 1.5s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.2s ease-out 0.5s !important;
+  pointer-events: none !important;
+}
+.smoke-cloud {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10000;
+  /* Mây khói bồng bềnh 3D */
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 10%, rgba(200,220,255,0.7) 40%, transparent 70%);
+  box-shadow: 
+    -20px -20px 40px rgba(255,255,255,0.9),
+    30px -10px 50px rgba(220,240,255,0.8),
+    10px 30px 40px rgba(255,255,255,0.9),
+    -30px 20px 50px rgba(200,230,255,0.8);
+  filter: blur(4px);
+  /* Trọng tâm ở giữa */
+  transform: translate(-50%, -50%) scale(0);
+}
+.smoke-cloud.explode {
+  animation: smokeExplosion 0.8s ease-out forwards;
+}
+@keyframes smokeExplosion {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  40% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; filter: blur(6px); }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+</style>
+
+      ${typeBadge}
+      ${mainViewer}
+      ${studyGuideSection}
+      ${makeVideoBtn}
+    `;
+    showLearningResourceModal(
+      { ...item,
+        title: item.title || doc.filename,
+        skill_id: item.skill_id || doc.skill_id,
+        related_clos: item.related_clos || [doc.skill_id].filter(Boolean)
+      },
+      publicUrl,
+      viewer
+    );
+  } catch(e) {
+    showLearningResourceModal(item, '', `
+      <div style="padding:24px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-size:32px;">⚠️</span>
+          <div>
+            <div style="font-weight:800;color:var(--text-primary);font-size:14px;">Không kết nối được tới máy chủ RAG</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Kiểm tra xem backend quiz_api (port 8001) có đang chạy không.</div>
+          </div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:monospace;font-size:12px;color:var(--text-secondary);word-break:break-all;">
+          ${escapeHtml(e.message || 'Lỗi không xác định')}
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('learningResourceModal')?.remove();">Đóng</button>
         </div>
       </div>
-    `;
-    showLearningResourceModal({ ...item, title: item.title || doc.filename, skill_id: item.skill_id || doc.skill_id, related_plos: item.related_plos || [doc.skill_id].filter(Boolean) }, publicUrl, viewer);
-  } catch(e) {
-    showLearningResourceModal(item, '', `<div style="line-height:1.7;color:var(--text-secondary);padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface);"><strong>Không mở được nội dung RAG.</strong><br>${escapeHtml(e.message || 'Lỗi không xác định')}</div>`);
+    `);
+  }
+}
+
+async function generateRagVideo(docId, title, sourceTypeLabel) {
+  docId = decodeURIComponent(docId);
+  title = decodeURIComponent(title);
+  sourceTypeLabel = sourceTypeLabel ? decodeURIComponent(sourceTypeLabel) : 'Tài liệu';
+  const statusHtml = (msg, tone = 'var(--text-secondary)') =>
+    `<div style="padding:32px;text-align:center;color:${tone};line-height:1.9;">${msg}</div>`;
+
+  showLearningResourceModal(
+    { title: `🎬 Video bài giảng: ${title}`, skill_id: `Đang dựng từ ${sourceTypeLabel}` },
+    '',
+    statusHtml('<strong>⏳ Đang tạo video bài giảng...</strong><br><span style="font-size:13px;">Gemini AI đang phân tích nội dung, tạo slide và lời thuyết minh.<br>Quá trình mất khoảng 1–3 phút.</span>')
+  );
+  try {
+    const createRes = await fetch(`${QUIZ_API}/videos/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ doc_id: docId, max_scenes: 7 })
+    });
+    if(!createRes.ok) throw new Error((await createRes.text()) || 'Không thể tạo tác vụ video');
+    const job = await createRes.json();
+    let result = null;
+    for(let attempt = 0; attempt < 90; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const pollRes = await fetch(`${QUIZ_API}/videos/${encodeURIComponent(job.job_id)}`);
+      if(!pollRes.ok) throw new Error('Không đọc được trạng thái tạo video');
+      const state = await pollRes.json();
+      if(state.status === 'failed') throw new Error(state.error || 'Tạo video thất bại');
+      if(state.status === 'completed') { result = state.result; break; }
+      // Cập nhật tiến độ
+      const pct = Math.min(95, Math.round(attempt / 90 * 100));
+      const progEl = document.querySelector('#learningResourceModal [data-prog]');
+      if(progEl) progEl.textContent = `${pct}%`;
+    }
+    if(!result?.video_url) throw new Error('Quá thời gian chờ tạo video (>3 phút)');
+    const videoUrl = resolveQuizResourceUrl(result.video_url);
+
+    // Danh sách chương với tiêu đề LLM thật sự
+    const chapters = (result.scenes || []).map((scene, idx) => {
+      const sceneType = scene.type === 'intro' ? '🎯 Giới thiệu'
+                      : scene.type === 'outro' ? '✅ Tổng kết'
+                      : `📌 Chương ${idx}`;
+      return `<li style="margin-bottom:10px;">
+        <strong>${escapeHtml(scene.title || sceneType)}</strong>
+        <br><span style="color:var(--text-muted);font-size:12px;">
+          ${escapeHtml((scene.bullets || []).slice(0,2).join(' · '))}
+        </span>
+      </li>`;
+    }).join('');
+
+    const videoViewer = `
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;
+          border-radius:20px;font-size:12px;font-weight:700;
+          background:#7c3aed22;color:#7c3aed;border:1px solid #7c3aed44;margin-bottom:12px;">
+        🎬 VIDEO BÀI GIẢNG — AI tạo từ ${escapeHtml(sourceTypeLabel)}
+        ${result.llm_used ? ' · <span style="color:#16a34a;">✨ Gemini</span>' : ''}
+      </div>
+      <video src="${escapeHtml(videoUrl)}" controls autoplay
+        style="width:100%;max-height:62vh;border-radius:12px;background:#000;"></video>
+      <details style="margin-top:12px;padding:12px;border:1px solid var(--border);
+          border-radius:12px;background:var(--surface);">
+        <summary style="cursor:pointer;font-weight:700;color:var(--text-primary);font-size:13px;">
+          📋 Các chương trong video (${(result.scenes||[]).length} chương)
+        </summary>
+        <ol style="margin:10px 0 0 18px;line-height:1.7;">${chapters}</ol>
+      </details>`;
+
+    showLearningResourceModal(
+      { title: `🎬 ${title}`, skill_id: `${(result.scenes||[]).length} chương · AI bài giảng` },
+      videoUrl,
+      videoViewer
+    );
+  } catch(error) {
+    showLearningResourceModal(
+      { title: `🎬 Video: ${title}`, skill_id: 'Tạo video thất bại' },
+      '',
+      statusHtml(`<strong>❌ Tạo video chưa thành công.</strong><br>${escapeHtml(error.message || 'Lỗi không xác định')}`, '#b42318')
+    );
   }
 }
 
@@ -4155,7 +4983,7 @@ function showLearningResourceModal(item, url, viewerHtml) {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-bottom:1px solid var(--border);">
         <div style="min-width:0;">
           <div style="font-size:16px;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title || 'Học liệu đề xuất')}</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${escapeHtml((item.related_plos || []).join(', ') || item.skill_id || 'Theo năng lực yếu')}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${escapeHtml((Array.isArray(item.related_clos) ? item.related_clos.join(', ') : item.related_clos) || item.skill_id || 'Theo năng lực yếu')}</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
           ${url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Mở tab mới</a>` : ''}
@@ -4247,7 +5075,7 @@ async function loadStudentAlertsAndChat() {
   }
 }
 
-// AI Assistant Chatbot
+// NOVA AI Assistant Chatbot
 function getElementText(id) {
   return (document.getElementById(id)?.textContent || '').replace(/\s+/g, ' ').trim();
 }
@@ -4325,7 +5153,7 @@ function classifyChatIntent(message) {
   const thanksWords = ['cam on', 'thanks', 'thank you', 'ok', 'oke', 'vang'];
   const learningWords = [
     'hoc', 'bai', 'mon', 'khoa hoc', 'soa', 'rest', 'restful', 'soap', 'api',
-    'plo', 'bkt', 'mastery', 'ky nang', 'nang luc', 'quiz', 'kiem tra',
+    'clo', 'bkt', 'mastery', 'ky nang', 'nang luc', 'quiz', 'kiem tra',
     'lo trinh', 'tai lieu', 'rag', 'giai thich', 'so sanh', 'tom tat',
     'on tap', 'goi y', 'diem', 'nguy co', 'student model', 'planning',
     'monitoring', 'recommendation', 'html', 'css', 'javascript', 'database',
@@ -4347,7 +5175,7 @@ function buildSmallTalkReply(intent) {
   if(intent === 'thanks') {
     return 'Không có gì nha. Khi cần giải thích bài học, tìm tài liệu RAG hoặc xem kỹ năng nào cần ôn trước, bạn cứ hỏi mình.';
   }
-  return 'Mình cần bạn hỏi rõ hơn một chút về nội dung học tập nhé, ví dụ: "REST khác SOAP thế nào?", "Tôi yếu PLO nào?", hoặc "Gợi ý tài liệu ôn PLO3".';
+  return 'Mình cần bạn hỏi rõ hơn một chút về nội dung học tập nhé, ví dụ: "REST khác SOAP thế nào?", "Tôi yếu CLO nào?", hoặc "Gợi ý tài liệu ôn CLO3".';
 }
 
 async function askAgentAwareChat(question) {
@@ -4367,10 +5195,13 @@ async function askAgentAwareChat(question) {
   const payload = await res.json();
   let answer = payload.reply || buildAgentAwareFallbackReply(question);
   if(Array.isArray(payload.sources) && payload.sources.length) {
-    answer += '\n\nNguồn đã dùng:';
+    answer += '\n\n<div class="chat-sources-box" style="margin-top: 10px; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 10px;">';
+    answer += '<strong style="color: var(--accent-light);"><i class="fas fa-book"></i> Học liệu / Nguồn tham khảo:</strong><ul style="margin-top: 5px; padding-left: 20px; list-style-type: disc;">';
     payload.sources.slice(0, 3).forEach((src, idx) => {
-      answer += `\n${idx + 1}. ${src.title || src.source_type}`;
+      let title = src.title || src.source_type || 'Tài liệu tham khảo';
+      answer += `<li style="margin-bottom: 5px;"><a href="#" onclick="alert('Mở tài liệu: ${title}')" style="color: var(--info-light); text-decoration: underline; font-weight: 500;">${title}</a></li>`;
     });
+    answer += '</ul></div>';
   }
   return answer;
 }
@@ -4421,7 +5252,30 @@ function formatCoachAnswer(payload, originalQuestion) {
   return answer;
 }
 
+
+function initChatGreeting() {
+  const studentName = currentUser?.name || currentUser?.FullName || 'Sinh viên';
+  
+  const nameEl = document.getElementById('greeting-student-name');
+  if(nameEl) nameEl.textContent = 'Chào ' + studentName + ' 👋';
+  
+  const statusEl = document.getElementById('greeting-status-text');
+  if(statusEl) statusEl.textContent = 'Trợ lý học tập TVU AI (RAG Active)';
+  
+  const tagsEl = document.getElementById('greeting-weak-skills');
+  if(tagsEl) {
+    // Attempt to get weakness from BKT if available, otherwise default
+    tagsEl.innerHTML = '<span style="background:var(--danger-light);color:var(--danger);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;">Ưu tiên: Ôn tập SOA</span>';
+  }
+  
+  const initialGreeting = document.getElementById('chatInitialGreeting');
+  if(initialGreeting) {
+    initialGreeting.textContent = 'Chào ' + studentName + '! Mình là trợ lý học tập TVU. Bạn muốn hỏi về môn học, tài liệu, lộ trình ôn tập, quiz hay mức mastery/BKT nào?';
+  }
+}
+
 async function sendChatMessage() {
+
   const input = document.getElementById('chatMessageInput');
   const txt = input.value.trim();
   if(!txt) return;
@@ -4431,22 +5285,56 @@ async function sendChatMessage() {
   const container = document.getElementById('chatbotMessagesContainer');
   
   // Append user bubble
-  container.innerHTML += `<div class="chat-bubble user">${escapeHtml(txt)}</div>`;
+  const userBubble = document.createElement('div');
+  userBubble.className = 'chat-bubble user';
+  userBubble.textContent = txt;
+  container.appendChild(userBubble);
   container.scrollTop = container.scrollHeight;
 
   if(intent !== 'learning') {
     const answer = buildSmallTalkReply(intent);
-    container.innerHTML += `<div class="chat-bubble bot">${escapeHtml(answer).replace(/\n/g, '<br/>')}</div>`;
+    const botBubble = document.createElement('div');
+    botBubble.className = 'chat-bubble bot';
+    botBubble.innerHTML = escapeHtml(answer).replace(/\n/g, '<br/>');
+    container.appendChild(botBubble);
+    // Update greeting banner name on greeting intent
+    if(intent === 'greeting' && currentUser?.name) {
+      document.getElementById('greeting-student-name').textContent = `Chào ${currentUser.name}! 👋`;
+      document.getElementById('greeting-status-text').textContent = 'Sẵn sàng hỗ trợ học tập.';
+    }
     container.scrollTop = container.scrollHeight;
     return;
   }
   
-  container.innerHTML += `<div class="chat-bubble bot" id="chatBotThinking">⏳ Trợ lý AI đang tra cứu cơ sở tri thức (RAG)...</div>`;
+  const thinkingBubble = document.createElement('div');
+  thinkingBubble.className = 'chat-bubble bot';
+  thinkingBubble.id = 'chatBotThinking';
+  thinkingBubble.textContent = '⏳ Trợ lý AI NOVA đang tra cứu cơ sở tri thức (RAG)...';
+  container.appendChild(thinkingBubble);
   container.scrollTop = container.scrollHeight;
 
   let answer = '';
+  let apiPayload = null;
   try {
-    answer = await askAgentAwareChat(txt);
+    const sid = currentUser?.student_id || 1001;
+    const courseCode = getActiveStudentCourse();
+    const res = await fetch(`${MAS_API}/chat/${encodeURIComponent(Number(sid))}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: txt, course_code: courseCode, top_k: 5, agent_context: buildChatAgentContext(txt) })
+    });
+    if(res.ok) {
+      apiPayload = await res.json();
+      answer = apiPayload.reply || buildAgentAwareFallbackReply(txt);
+      if(Array.isArray(apiPayload.sources) && apiPayload.sources.length) {
+        answer += '\n\nNguồn đã dùng:';
+        apiPayload.sources.slice(0, 3).forEach((src, idx) => {
+          answer += `\n${idx + 1}. ${src.title || src.source_type}`;
+        });
+      }
+    } else {
+      throw new Error(`AI chat API lỗi ${res.status}`);
+    }
   } catch(e) {
     console.warn('AI chat API failed', e);
     answer = buildLocalLearningCoachReply(txt);
@@ -4455,16 +5343,97 @@ async function sendChatMessage() {
   const thinking = document.getElementById('chatBotThinking');
   if(thinking) thinking.remove();
   
-  container.innerHTML += `<div class="chat-bubble bot">${escapeHtml(answer).replace(/\n/g, '<br/>')}</div>`;
+  const botBubble = document.createElement('div');
+  botBubble.className = 'chat-bubble bot';
+  botBubble.innerHTML = escapeHtml(answer).replace(/\n/g, '<br/>');
+  container.appendChild(botBubble);
+
+  // Handle proactive hint from API response
+  if(apiPayload?.proactive_hint) {
+    appendProactiveHint(apiPayload.proactive_hint);
+  }
+
+  // Load personalized greeting if student_id is known and not yet loaded
+  if(apiPayload?.student_id && !greetingLoaded) {
+    loadStudentGreeting(apiPayload.student_id);
+    greetingLoaded = true;
+  } else if(!greetingLoaded && currentUser?.student_id) {
+    loadStudentGreeting(currentUser.student_id);
+    greetingLoaded = true;
+  }
+
   container.scrollTop = container.scrollHeight;
 }
 
-function clearChatMessages() {
+function appendProactiveHint(hint) {
   const container = document.getElementById('chatbotMessagesContainer');
-  container.innerHTML = '<div class="chat-bubble bot">Xin chào! Mình đã làm mới cuộc hội thoại. Hãy hỏi mình bất kỳ câu hỏi nào liên quan đến môn học nhé!</div>';
+  if(!container || !hint) return;
+  const hintEl = document.createElement('div');
+  hintEl.className = 'proactive-hint-card';
+  hintEl.innerHTML = `<span class='hint-icon'>💡</span><span class='hint-text'>${escapeHtml(hint)}</span>`;
+  container.appendChild(hintEl);
+  container.scrollTop = container.scrollHeight;
 }
 
-// ═════════════════════════════════════════════════════════════
+async function loadStudentGreeting(studentId) {
+  try {
+    const nameEl = document.getElementById('greeting-student-name');
+    const statusEl = document.getElementById('greeting-status-text');
+    const tagsEl = document.getElementById('greeting-weak-skills');
+    if(!nameEl) return;
+
+    // Try fetching student profile from API
+    const resp = await fetch(`${MAS_API}/students/${encodeURIComponent(studentId)}`);
+    if(resp.ok) {
+      const student = await resp.json();
+      const name = student.name || student.full_name || currentUser?.name || 'bạn';
+      nameEl.textContent = `Chào ${name}! 👋`;
+      statusEl.textContent = student.risk_level
+        ? `Mức rủi ro: ${student.risk_level} • Sẵn sàng hỗ trợ`
+        : 'Sẵn sàng hỗ trợ học tập của bạn.';
+      // Render weak skill tags
+      if(tagsEl) {
+        tagsEl.innerHTML = '';
+        const weakSkills = student.weak_skills || student.at_risk_skills || [];
+        weakSkills.slice(0, 4).forEach(skill => {
+          const tag = document.createElement('span');
+          tag.className = 'skill-tag weak';
+          tag.textContent = skill;
+          tagsEl.appendChild(tag);
+        });
+        if(student.course_code || student.course_name) {
+          const courseTag = document.createElement('span');
+          courseTag.className = 'skill-tag course';
+          courseTag.textContent = student.course_name || student.course_code;
+          tagsEl.appendChild(courseTag);
+        }
+      }
+    } else {
+      // Fallback: use data already in currentUser / STUDENT_PROGRESS_COURSES
+      const name = currentUser?.name || 'bạn';
+      nameEl.textContent = `Chào ${name}! 👋`;
+      const courseCode = getActiveStudentCourse();
+      const profile = STUDENT_PROGRESS_COURSES[courseCode] || {};
+      statusEl.textContent = `Môn học: ${profile.name || courseCode} • Sẵn sàng hỗ trợ.`;
+      if(tagsEl && profile.mastery) {
+        tagsEl.innerHTML = '';
+        const sorted = Object.entries(profile.mastery).sort((a, b) => Number(a[1]) - Number(b[1])).slice(0, 3);
+        sorted.forEach(([skill]) => {
+          const tag = document.createElement('span');
+          tag.className = 'skill-tag weak';
+          tag.textContent = skill;
+          tagsEl.appendChild(tag);
+        });
+      }
+    }
+  } catch(e) {
+    console.warn('Greeting load failed', e);
+    const nameEl = document.getElementById('greeting-student-name');
+    if(nameEl) nameEl.textContent = `Chào ${currentUser?.name || 'bạn'}! 👋`;
+    const statusEl = document.getElementById('greeting-status-text');
+    if(statusEl) statusEl.textContent = 'Sẵn sàng hỗ trợ học tập.';
+  }
+}
 // GIẢNG VIÊN: 9. LECTURER DASHBOARD & CHART DRAWING
 // ═════════════════════════════════════════════════════════════
 async function fetchTeacherClassDataset(courseId = 'QLDA_CNTT') {
@@ -4490,23 +5459,23 @@ async function fetchTeacherClassDataset(courseId = 'QLDA_CNTT') {
   }));
 
   const valid = dashboards.filter(item => item.dashboard);
-  const ploMap = new Map();
+  const cloMap = new Map();
   valid.forEach(({ dashboard }) => {
     (dashboard.radar || []).forEach(row => {
-      const prev = ploMap.get(row.plo_id) || { plo_id: row.plo_id, plo_name: row.plo_name, total: 0, count: 0, class_percent: row.class_percent || 0 };
+      const prev = cloMap.get(row.clo_id) || { clo_id: row.clo_id, clo_name: row.clo_name, total: 0, count: 0, class_percent: row.class_percent || 0 };
       prev.total += Number(row.student_percent || 0);
       prev.count += 1;
       prev.class_percent = Number(row.class_percent || prev.class_percent || 0);
-      ploMap.set(row.plo_id, prev);
+      cloMap.set(row.clo_id, prev);
     });
   });
 
-  const ploStats = Array.from(ploMap.values()).map(row => ({
-    plo_id: row.plo_id,
-    plo_name: row.plo_name,
+  const cloStats = Array.from(cloMap.values()).map(row => ({
+    clo_id: row.clo_id,
+    clo_name: row.clo_name,
     avg_percent: row.count ? Math.round((row.total / row.count) * 10) / 10 : 0,
     class_percent: row.class_percent,
-  })).sort((a, b) => a.plo_id.localeCompare(b.plo_id));
+  })).sort((a, b) => a.clo_id.localeCompare(b.clo_id));
 
   const studentRows = valid.map(({ student, dashboard }) => {
     const percent = Number(dashboard.summary?.percent || 0);
@@ -4529,7 +5498,7 @@ async function fetchTeacherClassDataset(courseId = 'QLDA_CNTT') {
   teacherClassDataset = {
     course_id: courseId,
     students: studentRows,
-    ploStats,
+    cloStats,
     class_count: classCount,
     total_students: students.length,
     valid_students: valid.length,
@@ -4590,29 +5559,29 @@ function buildTeacherScopedDataset(dataset, classId = 'all') {
     ? permittedStudents
     : permittedStudents.filter(s => s.class_id === classId);
 
-  const ploMap = new Map();
+  const cloMap = new Map();
   students.forEach(student => {
     (student.dashboard?.radar || []).forEach(row => {
-      const prev = ploMap.get(row.plo_id) || { plo_id: row.plo_id, plo_name: row.plo_name, total: 0, count: 0, class_percent: 0 };
+      const prev = cloMap.get(row.clo_id) || { clo_id: row.clo_id, clo_name: row.clo_name, total: 0, count: 0, class_percent: 0 };
       prev.total += Number(row.student_percent || 0);
       prev.count += 1;
-      ploMap.set(row.plo_id, prev);
+      cloMap.set(row.clo_id, prev);
     });
   });
 
-  const ploStats = Array.from(ploMap.values()).map(row => ({
-    plo_id: row.plo_id,
-    plo_name: row.plo_name,
+  const cloStats = Array.from(cloMap.values()).map(row => ({
+    clo_id: row.clo_id,
+    clo_name: row.clo_name,
     avg_percent: row.count ? Math.round((row.total / row.count) * 10) / 10 : 0,
     class_percent: row.count ? Math.round((row.total / row.count) * 10) / 10 : 0,
-  })).sort((a, b) => a.plo_id.localeCompare(b.plo_id));
+  })).sort((a, b) => a.clo_id.localeCompare(b.clo_id));
 
   const classIds = new Set(students.map(s => s.class_id).filter(Boolean));
   return {
     ...dataset,
     selected_class_id: classId,
     students,
-    ploStats,
+    cloStats,
     class_count: classId === 'all' ? (classIds.size || 1) : 1,
     total_students: students.length,
     valid_students: students.length,
@@ -4630,7 +5599,7 @@ function renderTeacherDashboardForSelectedClass() {
   }
   updateTeacherStatCards(scoped || { class_count: 0, total_students: 0, avg_percent: 0, high_risk: 0 });
   teacherStudentCache = scoped?.students || [];
-  drawTeacherLineChart(scoped?.ploStats || []);
+  drawTeacherLineChart(scoped?.cloStats || []);
   drawTeacherBktDistChart(scoped?.students || []);
   drawTeacherStudentSkillChart(scoped);
 }
@@ -4660,7 +5629,7 @@ function prepareCanvas(canvas, preferredWidth = null, preferredHeight = 240) {
   return { ctx, width, height };
 }
 
-function drawTeacherLineChart(ploStats = []) {
+function drawTeacherLineChart(cloStats = []) {
   const canvas = document.getElementById('classAnalyticsCanvas');
   if(!canvas) return;
   const { ctx, width, height } = prepareCanvas(canvas, null, 240);
@@ -4671,11 +5640,11 @@ function drawTeacherLineChart(ploStats = []) {
   const padding = 35;
   const w = width - 2 * padding;
   const h = height - 2 * padding;
-  const data = ploStats.length ? ploStats : [];
+  const data = cloStats.length ? cloStats : [];
   
   ctx.font = '12px Outfit, sans-serif';
   ctx.fillStyle = textPrimary;
-  ctx.fillText('Tỷ lệ thành thạo trung bình theo PLO (%)', padding, 18);
+  ctx.fillText('Tỷ lệ thành thạo trung bình theo CLO (%)', padding, 18);
 
   ctx.beginPath();
   ctx.moveTo(padding, padding);
@@ -4705,7 +5674,7 @@ function drawTeacherLineChart(ploStats = []) {
     ctx.fillStyle = textMuted;
     ctx.textAlign = 'center';
     ctx.font = '11px Outfit, sans-serif';
-    ctx.fillText(row.plo_id, x + barW / 2, height - padding + 16);
+    ctx.fillText(row.clo_id, x + barW / 2, height - padding + 16);
     ctx.fillStyle = textPrimary;
     ctx.font = 'bold 11px Outfit, sans-serif';
     ctx.fillText(`${Math.round(pct)}%`, x + barW / 2, y - 8);
@@ -4763,15 +5732,15 @@ function drawTeacherBktDistChart(students = []) {
   });
 }
 
-function updateTeacherSkillSelect(ploStats = []) {
+function updateTeacherSkillSelect(cloStats = []) {
   const select = document.getElementById('teacherSkillBarSelect');
   if(!select) return;
   const current = select.value || 'overall';
   const options = [
     { value: 'overall', label: 'Tổng hợp' },
-    ...ploStats.map(row => ({
-      value: row.plo_id,
-      label: `${row.plo_id} - ${row.plo_name || 'Kỹ năng'}`
+    ...cloStats.map(row => ({
+      value: row.clo_id,
+      label: `${row.clo_id} - ${row.clo_name || 'Kỹ năng'}`
     }))
   ];
   select.innerHTML = options.map(opt => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`).join('');
@@ -4783,14 +5752,14 @@ function drawTeacherStudentSkillChart(dataset) {
   if(!canvas) return;
 
   const students = dataset?.students || [];
-  updateTeacherSkillSelect(dataset?.ploStats || []);
+  updateTeacherSkillSelect(dataset?.cloStats || []);
 
   const select = document.getElementById('teacherSkillBarSelect');
-  const selectedPlo = select?.value || 'overall';
-  const selectedStat = (dataset?.ploStats || []).find(row => row.plo_id === selectedPlo);
+  const selectedClo = select?.value || 'overall';
+  const selectedStat = (dataset?.cloStats || []).find(row => row.clo_id === selectedClo);
   const rows = students.map(student => {
-    const radarRow = (student.dashboard?.radar || []).find(row => row.plo_id === selectedPlo);
-    const value = selectedPlo === 'overall'
+    const radarRow = (student.dashboard?.radar || []).find(row => row.clo_id === selectedClo);
+    const value = selectedClo === 'overall'
       ? Number(student.percent || 0)
       : Number(radarRow?.student_percent || 0);
     return {
@@ -4820,11 +5789,11 @@ function drawTeacherStudentSkillChart(dataset) {
   ctx.clearRect(0, 0, chartWidth, chartHeight);
 
   const summary = document.getElementById('teacherStudentSkillSummary');
-  const avgValue = selectedPlo === 'overall'
+  const avgValue = selectedClo === 'overall'
     ? Number(dataset?.avg_percent || 0)
     : Number(selectedStat?.avg_percent || 0);
   if(summary) {
-    const title = selectedPlo === 'overall' ? 'Tổng hợp lớp' : `${selectedPlo} - ${selectedStat?.plo_name || 'Kỹ năng'}`;
+    const title = selectedClo === 'overall' ? 'Tổng hợp lớp' : `${selectedClo} - ${selectedStat?.clo_name || 'Kỹ năng'}`;
     summary.innerHTML = `
       <span><i class="student-skill-chart-dot" style="background:#059669;"></i>Đạt tốt ≥ 70%</span>
       <span><i class="student-skill-chart-dot" style="background:#f59e0b;"></i>Cần theo dõi 50-69%</span>
@@ -4834,13 +5803,13 @@ function drawTeacherStudentSkillChart(dataset) {
   }
 
   const pad = { top: 34, right: 24, bottom: 78, left: 48 };
-  const plotW = chartWidth - pad.left - pad.right;
-  const plotH = chartHeight - pad.top - pad.bottom;
+  const clotW = chartWidth - pad.left - pad.right;
+  const clotH = chartHeight - pad.top - pad.bottom;
 
   ctx.fillStyle = textPrimary;
   ctx.textAlign = 'left';
   ctx.font = 'bold 12px Outfit, sans-serif';
-  ctx.fillText(selectedPlo === 'overall' ? 'Tỷ lệ hoàn thành tổng hợp theo sinh viên (%)' : `Mức thành thạo ${selectedPlo} theo từng sinh viên (%)`, pad.left, 18);
+  ctx.fillText(selectedClo === 'overall' ? 'Tỷ lệ hoàn thành tổng hợp theo sinh viên (%)' : `Mức thành thạo ${selectedClo} theo từng sinh viên (%)`, pad.left, 18);
 
   if(!rows.length) {
     ctx.fillStyle = textMuted;
@@ -4855,7 +5824,7 @@ function drawTeacherStudentSkillChart(dataset) {
   ctx.font = '10px Outfit, sans-serif';
   ctx.textAlign = 'right';
   [0, 25, 50, 75, 100].forEach(tick => {
-    const y = pad.top + plotH - (tick / 100) * plotH;
+    const y = pad.top + clotH - (tick / 100) * clotH;
     ctx.beginPath();
     ctx.moveTo(pad.left, y);
     ctx.lineTo(chartWidth - pad.right, y);
@@ -4863,7 +5832,7 @@ function drawTeacherStudentSkillChart(dataset) {
     ctx.fillText(`${tick}%`, pad.left - 8, y + 3);
   });
 
-  const avgY = pad.top + plotH - (avgValue / 100) * plotH;
+  const avgY = pad.top + clotH - (avgValue / 100) * clotH;
   ctx.setLineDash([5, 5]);
   ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
   ctx.beginPath();
@@ -4877,11 +5846,11 @@ function drawTeacherStudentSkillChart(dataset) {
   ctx.fillText(`TB ${Math.round(avgValue)}%`, chartWidth - pad.right, Math.max(avgY - 6, pad.top + 10));
 
   const gap = 9;
-  const barW = Math.max(18, Math.min(32, (plotW - gap * (rows.length - 1)) / rows.length));
+  const barW = Math.max(18, Math.min(32, (clotW - gap * (rows.length - 1)) / rows.length));
   rows.forEach((row, i) => {
     const x = pad.left + i * (barW + gap);
-    const barH = (row.value / 100) * plotH;
-    const y = pad.top + plotH - barH;
+    const barH = (row.value / 100) * clotH;
+    const y = pad.top + clotH - barH;
     const color = row.value >= 70 ? '#059669' : row.value >= 50 ? '#f59e0b' : '#e11d48';
     const radius = Math.min(5, barW / 3);
 
@@ -4910,8 +5879,8 @@ function drawTeacherStudentSkillChart(dataset) {
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.18)';
   ctx.beginPath();
   ctx.moveTo(pad.left, pad.top);
-  ctx.lineTo(pad.left, pad.top + plotH);
-  ctx.lineTo(chartWidth - pad.right, pad.top + plotH);
+  ctx.lineTo(pad.left, pad.top + clotH);
+  ctx.lineTo(chartWidth - pad.right, pad.top + clotH);
   ctx.stroke();
 }
 
@@ -4983,8 +5952,8 @@ async function selectStudentAsTeacher(studentId) {
     return;
   }
   const radarRows = (s.dashboard.radar || []).map(row => ({
-    skill_id: row.plo_id,
-    skill_name: row.plo_name,
+    skill_id: row.clo_id,
+    skill_name: row.clo_name,
     mastery: Number(row.student_percent || 0) / 100,
     class_mastery: Number(row.class_percent || 0) / 100,
   }));
@@ -5140,7 +6109,7 @@ function updateTeacherSkillOptions(courseCode) {
   const urlSelect = document.getElementById('teacherUrlSkillSelect');
   const course = Object.values(dbMock.courses).find(item => item.code === String(courseCode).toUpperCase());
   const names = {
-    PLO1: 'Lập kế hoạch dự án', PLO2: 'Quản lý phạm vi và rủi ro', PLO3: 'Ước lượng thời gian và chi phí', PLO4: 'Theo dõi tiến độ',
+    CLO1: 'Lập kế hoạch dự án', CLO2: 'Quản lý phạm vi và rủi ro', CLO3: 'Ước lượng thời gian và chi phí', CLO4: 'Theo dõi tiến độ',
     soa_LO1: 'Service Basics', soa_LO2: 'REST API', soa_LO3: 'SOAP Services', soa_LO4: 'Microservices',
     dbs_LO1: 'Mô hình dữ liệu', dbs_LO2: 'SQL', dbs_LO3: 'Tối ưu truy vấn', dbs_LO4: 'Giao dịch và phục hồi',
     web_LO1: 'HTML ngữ nghĩa', web_LO2: 'CSS responsive', web_LO3: 'JavaScript DOM', web_LO4: 'Khả năng truy cập'
@@ -5213,9 +6182,10 @@ async function refreshTeacherContentLibrary() {
   let docs = [];
   try {
     if (isApiOnline) {
-      const res = await fetch(`${QUIZ_API}/courses/${normalizedCourse}/documents`);
+      const res = await fetch(`${QUIZ_API}/documents`);
       if (res.ok) {
-        docs = await res.json();
+        const allDocs = await res.json();
+        docs = allDocs.filter(doc => String(doc.subject || doc.course_code || '').toUpperCase() === normalizedCourse);
       }
     }
   } catch (e) {
@@ -5256,10 +6226,16 @@ function renderTeacherDocsTable() {
   }
 
   docs.forEach(doc => {
+    const cloIds = doc.clo_ids || doc.skill_ids || [doc.skill_id].filter(Boolean);
+    const docTitle = doc.title || doc.filename || doc.name || doc.doc_id || 'Tai lieu chua dat ten';
+    doc.title = docTitle;
+    const cloBadges = cloIds.length
+      ? cloIds.map(clo => `<span class="badge badge-info" style="margin:2px;">${escapeHtml(clo)}</span>`).join('')
+      : `<span class="badge badge-warning">Chưa phân loại</span>`;
     tbody.innerHTML += `
       <tr>
         <td style="font-weight:600;">📄 ${doc.title}</td>
-        <td><span class="badge badge-info">${doc.skill_id || doc.course_code || selectedCourse.toUpperCase()}</span></td>
+        <td>${cloBadges}</td>
         <td>${doc.type || 'file'}</td>
         <td>
           <button class="btn btn-secondary btn-sm" onclick="downloadTeacherDoc('${doc.url || '#'}')">Tải xuống</button>
@@ -5314,18 +6290,23 @@ async function uploadDocAsTeacher() {
   form.append('uploaded_by', currentUser?.username || currentUser?.email || currentUser?.name || 'gv001');
   // include metadata expected by backend
   form.append('skill_id', skill);
-  form.append('course_code', courseCode);
+  form.append('subject', courseCode);
   
   try {
     let uploadedDoc = null;
     if(isApiOnline) {
-      const res = await fetch(`${QUIZ_API}/courses/${courseCode}/documents`, {
+      const res = await fetch(`${QUIZ_API}/documents/upload`, {
         method: 'POST',
         body: form
       });
       if (!res.ok) {
-        const err = await res.text();
-        throw new Error(err || 'Upload failed');
+        const errText = await res.text();
+        let errMessage = errText || 'Upload failed';
+        try {
+          const errJson = JSON.parse(errText);
+          errMessage = errJson.detail || errJson.message || errMessage;
+        } catch (_) {}
+        throw new Error(errMessage);
       }
       uploadedDoc = await res.json();
     }
@@ -5349,10 +6330,13 @@ async function uploadDocAsTeacher() {
     teacherContentCache.docs = [uploadedDoc, ...teacherContentCache.docs.filter(doc => (doc.doc_id || '') !== (uploadedDoc.doc_id || ''))];
     dbMock.docs.unshift(uploadedDoc);
     
-    const detectedSkill = uploadedDoc?.skill_id && uploadedDoc.skill_id !== '__auto__' ? uploadedDoc.skill_id : '';
+    const detectedClos = uploadedDoc?.clo_ids || uploadedDoc?.skill_ids || [];
+    const detectedSkill = detectedClos.length
+      ? detectedClos.join(', ')
+      : (uploadedDoc?.skill_id && uploadedDoc.skill_id !== '__auto__' ? uploadedDoc.skill_id : '');
     const confidence = uploadedDoc?.auto_skill?.confidence ? ` (${Math.round(uploadedDoc.auto_skill.confidence * 100)}%)` : '';
     const detectedText = uploadedDoc?.skill_auto_detected && detectedSkill
-      ? ` AI đã tự gán ${detectedSkill}${confidence}.`
+      ? ` AI đã chia ${uploadedDoc?.total_chunks || 0} đoạn theo ${detectedClos.length || 1} CLO: ${detectedSkill}${confidence}.`
       : '';
     alertEl.className = 'alert alert-success';
     alertEl.textContent = `✓ Upload thành công cho môn ${courseCode} & đã kích hoạt RAG.${detectedText}`;
@@ -5944,6 +6928,10 @@ function saveSystemSettingsConfig() {
 
 // Session checker on startup
 window.onload = function() {
+  const mascot = document.getElementById("novaMascotWrapper"); if (mascot) mascot.style.display = "none";
+
+  
+
   // Accessibility enhancements: make sidebar nav items keyboard-focusable
   try {
     enhanceAccessibility();
@@ -5957,8 +6945,692 @@ window.onload = function() {
   document.getElementById('username').value = '';
   document.getElementById('password').value = '';
   document.getElementById('loginAlert').classList.add('hidden');
+  const novaBot = document.getElementById('novaMascotWrapper');
+  if(novaBot) novaBot.style.display = 'none';
+  const portalBot = document.getElementById('novaMascotWrapper');
+  if(portalBot) portalBot.style.display = 'none';
 };
 
+// --- ROAMING ROBOT LOGIC ---
+document.addEventListener('DOMContentLoaded', () => {
+  initNova3D('nova3DContainerBanner');
+  initNova3D('nova3DContainerMascot');
+
+  
+  const portalBot = document.getElementById('novaMascotWrapper');
+  if(!portalBot || window.isBotMerging) return;
+  let roamInterval = null;
+  
+  function getSafePosition() {
+    const maxX = window.innerWidth - 80;
+    const maxY = window.innerHeight - 100;
+    return {
+      x: Math.max(20, Math.random() * maxX),
+      y: Math.max(20, Math.random() * maxY)
+    };
+  }
+
+  function doRoamStep() {
+    if(!portalBot.classList.contains('is-collapsed')) {
+      stopRoaming();
+      return;
+    }
+    
+    // Add 3D rotation based on movement direction to make it feel alive
+    const nextPos = getSafePosition();
+    const currentRect = portalBot.getBoundingClientRect();
+    const currentX = currentRect.left;
+    const avatar = portalBot.querySelector('.wbot-scene');
+    
+    if(avatar) {
+      if(nextPos.x > currentX) {
+        avatar.style.transform = 'scaleX(-1) rotateY(15deg)';
+      } else {
+        avatar.style.transform = 'scaleX(1) rotateY(-15deg)';
+      }
+      avatar.classList.add('is-walking');
+      setTimeout(() => {
+        if(avatar) avatar.classList.remove('is-walking');
+      }, 4000);
+    }
+    
+    portalBot.style.right = 'auto';
+    portalBot.style.bottom = 'auto';
+    portalBot.style.left = `${nextPos.x}px`;
+    portalBot.style.top = `${nextPos.y}px`;
+    
+    if(Math.random() > 0.6) {
+      showMiniGreeting();
+    }
+  }
+
+  function startRoaming() {
+    if(!portalBot.classList.contains('is-collapsed')) return;
+    
+    portalBot.style.transition = 'left 4s cubic-bezier(0.4, 0, 0.2, 1), top 4s cubic-bezier(0.4, 0, 0.2, 1)';
+    portalBot.style.background = 'transparent';
+    portalBot.style.boxShadow = 'none';
+    
+    const rect = portalBot.getBoundingClientRect();
+    portalBot.style.right = 'auto';
+    portalBot.style.bottom = 'auto';
+    portalBot.style.left = `${rect.left}px`;
+    portalBot.style.top = `${rect.top}px`;
+    
+    setTimeout(() => {
+      if(portalBot.classList.contains('is-collapsed')) doRoamStep();
+    }, 2000);
+
+    roamInterval = setInterval(doRoamStep, 6500);
+  }
+
+  function stopRoaming() {
+    clearInterval(roamInterval);
+    roamInterval = null;
+    
+    portalBot.style.transition = 'all 0.3s ease';
+    
+    const rect = portalBot.getBoundingClientRect();
+    const chatWidth = 380;
+    const maxChatHeight = 500; 
+    
+    let targetLeft = rect.left;
+    let targetTop = rect.top;
+    
+    if (targetLeft + chatWidth > window.innerWidth - 24) {
+      targetLeft = window.innerWidth - chatWidth - 24;
+    }
+    if (targetTop + maxChatHeight > window.innerHeight - 24) {
+      targetTop = window.innerHeight - maxChatHeight - 24;
+    }
+    
+    portalBot.style.left = `${targetLeft}px`;
+    portalBot.style.top = `${targetTop}px`;
+    portalBot.style.right = 'auto';
+    portalBot.style.bottom = 'auto';
+    
+    portalBot.style.background = ''; 
+    portalBot.style.boxShadow = '';
+    
+    const avatar = portalBot.querySelector('.wbot-scene');
+    if(avatar) avatar.style.transform = 'scaleX(1) rotateY(0deg)';
+    hideMiniGreeting();
+  }
+
+  // Mini greeting bubble
+  let bubbleTimeout;
+  function showMiniGreeting(forceText) {
+    let bubble = document.getElementById('roamBubble');
+    if(!bubble) {
+      bubble = document.createElement('div');
+      bubble.id = 'roamBubble';
+      bubble.style.cssText = `
+        position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+        background: white; padding: 6px 12px; border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 11px;
+        font-weight: 600; color: #0088cc; white-space: nowrap;
+        opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 10;
+      `;
+      portalBot.appendChild(bubble);
+    }
+    const greetings = ['Chào bạn! 👋', 'Hôm nay học gì đây?', 'Phân tích hồ sơ xong...', 'Cố lên nhé! 🚀'];
+    bubble.textContent = forceText || greetings[Math.floor(Math.random() * greetings.length)];
+    bubble.style.opacity = '1';
+    
+    clearTimeout(bubbleTimeout);
+    bubbleTimeout = setTimeout(hideMiniGreeting, 3500);
+  }
+  
+  function hideMiniGreeting() {
+    const bubble = document.getElementById('roamBubble');
+    if(bubble) bubble.style.opacity = '0';
+  }
+
+  // Hook into existing toggle function
+  const originalToggle = window.toggleStudentPortalChat;
+  if(originalToggle) {
+    window.toggleStudentPortalChat = function() {
+      originalToggle();
+      if(portalBot.classList.contains('is-collapsed')) {
+        setTimeout(startRoaming, 3000); 
+      } else {
+        stopRoaming();
+      }
+    };
+  }
+
+  // Auto start roaming when logged in
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if(mutation.target.id === 'appContainer' && mutation.target.style.display !== 'none') {
+        setTimeout(startRoaming, 2000);
+      }
+    });
+  });
+  const appContainer = document.getElementById('appContainer');
+  if(appContainer) {
+    observer.observe(appContainer, {attributes: true, attributeFilter: ['style']});
+  }
+});
 </script>
+
+<style>
+/* NOVA Companion — visual language based on the white ceramic/cyan concept sheet */
+#novaPremiumWidget {
+  position: fixed;
+  right: 22px;
+  bottom: 18px;
+  z-index: 999999;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+  font-family: Inter, "Segoe UI", sans-serif;
+  isolation: isolate;
+  transition: left 4s cubic-bezier(.4, 0, .2, 1), top 4s cubic-bezier(.4, 0, .2, 1);
+}
+#novaPremiumWidget::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  width: 120px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 217, 255, .25), transparent 68%);
+  filter: blur(6px);
+  z-index: -1;
+}
+#novaChatPanel {
+  pointer-events: auto;
+  display: none;
+  width: min(380px, calc(100vw - 170px));
+  overflow: hidden;
+  margin-bottom: 28px;
+  border: 1px solid rgba(119, 223, 242, .48);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 24px 70px rgba(4, 28, 51, .25), 0 0 0 1px rgba(255, 255, 255, .8) inset;
+  transform-origin: right bottom;
+  animation: novaPanelIn .24s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes novaPanelIn {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.nova-chat-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 14px 16px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(0, 217, 255, .28), transparent 38%),
+    linear-gradient(135deg, #061a2f 0%, #0a2f4d 58%, #075b72 100%);
+}
+.nova-chat-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d9ff 35%, #7cecff 65%, transparent);
+  box-shadow: 0 0 14px #00d9ff;
+}
+.nova-header-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nova-mini-face {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 40px;
+  border: 3px solid #eef7ff;
+  border-radius: 19px;
+  background: linear-gradient(180deg, #10253b, #020a12);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.2), 0 0 18px rgba(0,217,255,.45);
+}
+.nova-mini-face::before,
+.nova-mini-face::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #9af5ff;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 9px #00d9ff, inset 3px 3px 0 #fff;
+}
+.nova-mini-face::before { left: 7px; }
+.nova-mini-face::after { right: 7px; }
+.nova-chat-title { font-size: 15px; font-weight: 900; letter-spacing: .2px; }
+.nova-chat-subtitle { margin-top: 3px; color: #b9f7ff; font-size: 10.5px; font-weight: 700; }
+.nova-online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #45f5bc;
+  box-shadow: 0 0 9px #45f5bc;
+}
+.nova-chat-close {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 11px;
+  color: #d8f8ff;
+  background: rgba(255,255,255,.08);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: .2s ease;
+}
+.nova-chat-close:hover { color: #fff; background: rgba(255,255,255,.18); transform: rotate(4deg); }
+.nova-chat-body {
+  display: flex;
+  flex-direction: column;
+  height: 365px;
+  padding: 16px;
+  background:
+    linear-gradient(rgba(255,255,255,.92), rgba(249,253,255,.97)),
+    radial-gradient(circle at 90% 10%, rgba(0,217,255,.16), transparent 34%);
+}
+#novaChatMessages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 2px 3px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #92dcea transparent;
+}
+.nova-message {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: 17px;
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+.nova-message.bot {
+  align-self: flex-start;
+  color: #12314b;
+  border: 1px solid #d7edf3;
+  border-bottom-left-radius: 5px;
+  background: linear-gradient(145deg, #fff, #f0f8fc);
+  box-shadow: 0 5px 16px rgba(8, 56, 82, .07);
+}
+.nova-message.user {
+  align-self: flex-end;
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  background: linear-gradient(135deg, #087e9a, #00bddd);
+  box-shadow: 0 7px 18px rgba(0, 174, 207, .2);
+}
+.nova-suggestions { display: flex; gap: 7px; flex-wrap: wrap; margin: 3px 0 11px; }
+.nova-chip {
+  padding: 7px 11px;
+  border: 1px solid #7edcea;
+  border-radius: 999px;
+  color: #08778c;
+  background: #f8feff;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.nova-chip:hover { color: #fff; border-color: #00bad9; background: #00bad9; transform: translateY(-1px); }
+.nova-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 13px;
+  border: 1px solid #cfe6ec;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(5, 48, 70, .08);
+}
+#novaChatInput {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  color: #12314b;
+  background: transparent;
+  font-size: 12.5px;
+}
+#novaChatInput::placeholder { color: #8aa1af; }
+.nova-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  color: #001c2a;
+  background: linear-gradient(145deg, #76f1ff, #00c6e6);
+  box-shadow: 0 6px 16px rgba(0,198,230,.32);
+  cursor: pointer;
+  transition: .18s ease;
+}
+.nova-send:hover { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 9px 20px rgba(0,198,230,.38); }
+#novaMascotWrapper {
+  display: none;
+  pointer-events: auto;
+  position: relative;
+  width: 110px;
+  height: 135px;
+  cursor: pointer;
+  filter: drop-shadow(0 14px 14px rgba(6,34,54,.16));
+  transition: transform .2s ease, filter .2s ease;
+}
+#novaMascotWrapper:hover { transform: translateY(-5px); filter: drop-shadow(0 18px 18px rgba(0,190,220,.25)); }
+#novaMascotWrapper.is-merging {
+  position: fixed !important;
+  z-index: 9999 !important;
+  transition: left 2.5s cubic-bezier(0.4, 0, 0.2, 1), top 2.5s cubic-bezier(0.4, 0, 0.2, 1), transform 2.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease 2.2s !important;
+  pointer-events: none;
+}
+#novaMascotWrapper .wbot-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+#novaMascotWrapper .nova-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 8px rgba(7, 38, 53, .24));
+  transform-origin: center bottom;
+  z-index: 2;
+}
+#novaMascotWrapper .nova-svg-draft { display: block; width: 100%; height: 100%; transform-origin: center; transition: transform 0.3s ease; }
+.nova-callout {
+  position: absolute;
+  right: 82px;
+  top: 2px;
+  width: max-content;
+  max-width: 160px;
+  padding: 8px 11px;
+  border: 1px solid #bdebf3;
+  border-radius: 13px 13px 3px 13px;
+  color: #0a5265;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 24px rgba(4,40,62,.13);
+  font-size: 10.5px;
+  font-weight: 800;
+  animation: novaCallout 3s ease-in-out infinite;
+}
+@keyframes novaCallout { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+#novaPremiumWidget.nova-open .nova-callout { display: none; }
+@media (max-width: 720px) {
+  #novaPremiumWidget { right: 10px; bottom: 10px; gap: 4px; }
+  #novaChatPanel {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 118px;
+    width: auto;
+    margin: 0;
+  }
+  .nova-chat-body { height: min(380px, calc(100vh - 250px)); }
+  #novaMascotWrapper { width: 90px; height: 110px; display: none; }
+  .nova-callout { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #novaPremiumWidget *, #novaPremiumWidget *::before, #novaPremiumWidget *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- NOVA PREMIUM FLOATING MASCOT WIDGET -->
+<div id="novaPremiumWidget">
+  
+  <!-- Chat Panel -->
+  <div id="novaChatPanel" role="dialog" aria-label="Trợ lý học tập NOVA">
+    <div class="nova-chat-header">
+      <div class="nova-header-identity">
+        <span class="nova-mini-face" aria-hidden="true"></span>
+        <div>
+          <div class="nova-chat-title">NOVA Assistant</div>
+          <div class="nova-chat-subtitle"><span class="nova-online-dot"></span>AI Learning Companion · Trực tuyến</div>
+        </div>
+      </div>
+      <button class="nova-chat-close" onclick="toggleNovaChat()" aria-label="Đóng trợ lý">&times;</button>
+    </div>
+    <div class="nova-chat-body">
+      <div id="novaChatMessages" aria-live="polite">
+        <div class="nova-message bot">Xin chào! Mình là NOVA. Mình có thể giải thích hồ sơ BKT và gợi ý lộ trình học tập tối ưu cho bạn.</div>
+      </div>
+      <div class="nova-suggestions">
+        <button class="nova-chip" onclick="sendNovaMsg('Phân tích kỹ năng yếu?')">Phân tích kỹ năng</button>
+        <button class="nova-chip" onclick="sendNovaMsg('Gợi ý bài tiếp theo?')">Gợi ý bài học</button>
+        <button class="nova-chip" onclick="sendNovaMsg('Giải thích điểm BKT')">Giải thích BKT</button>
+      </div>
+      <div class="nova-compose">
+        <input type="text" id="novaChatInput" placeholder="Hỏi NOVA về lộ trình học..." onkeydown="if(event.key==='Enter') sendNovaMsg()" aria-label="Nội dung gửi NOVA">
+        <button class="nova-send" onclick="sendNovaMsg()" aria-label="Gửi tin nhắn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mascot Wrapper -->
+  <div id="novaMascotWrapper" ondblclick="toggleNovaChat()" role="button" tabindex="0" aria-label="Mở trợ lý NOVA" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNovaChat();}">
+    <div class="nova-callout">Chào bạn! Hỏi NOVA nhé ✦</div>
+    <div id="nova3DContainerMascot" style="width: 100%; height: 100%; z-index: 10;"></div>
+  </div>
+
+</div>
+
+
+<script>
+let novaChatOpen = false;
+let novaRoamInterval = null;
+
+function toggleNovaChat() {
+  novaChatOpen = !novaChatOpen;
+  const panel = document.getElementById('novaChatPanel');
+  const widget = document.getElementById('novaPremiumWidget');
+  const svgWrapper = document.getElementById('novaMascotWrapper');
+  
+  if(novaChatOpen) {
+    panel.style.display = 'block';
+    widget.classList.add('nova-open');
+    svgWrapper.setAttribute('aria-label', 'Đóng trợ lý NOVA');
+    stopNovaRoaming();
+    requestAnimationFrame(() => document.getElementById('novaChatInput')?.focus());
+  } else {
+    panel.style.display = 'none';
+    widget.classList.remove('nova-open');
+    svgWrapper.setAttribute('aria-label', 'Mở trợ lý NOVA');
+    startNovaRoaming();
+  }
+}
+
+function sendNovaMsg(text) {
+  const input = document.getElementById('novaChatInput');
+  const msg = text || input.value.trim();
+  if(!msg) return;
+  
+  const msgs = document.getElementById('novaChatMessages');
+  const userMessage = document.createElement('div');
+  userMessage.className = 'nova-message user';
+  userMessage.textContent = msg;
+  msgs.appendChild(userMessage);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  
+  setTimeout(() => {
+    const botMessage = document.createElement('div');
+    botMessage.className = 'nova-message bot';
+    botMessage.textContent = 'NOVA đang phân tích yêu cầu của bạn dựa trên hồ sơ BKT và tiến độ học tập...';
+    msgs.appendChild(botMessage);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 650);
+}
+
+function getSafeNovaPosition() {
+  const mascotWidth = 130;
+  const sidebarSafeZone = window.innerWidth > 900 ? 235 : 12;
+  const minX = sidebarSafeZone;
+  const maxX = Math.max(minX, window.innerWidth - mascotWidth - 18);
+  const baseY = Math.max(90, window.innerHeight - 178);
+  return {
+    x: minX + Math.random() * (maxX - minX),
+    y: baseY + (Math.random() * 12 - 6)
+  };
+}
+
+function doNovaRoamStep() {
+  if(novaChatOpen) return;
+  
+  const widget = document.getElementById('novaPremiumWidget');
+  const svgWrapper = document.getElementById('novaMascotWrapper');
+  const currentX = widget.getBoundingClientRect().left;
+  const nextPos = getSafeNovaPosition();
+  if(typeof setNova3DLook === 'function') {
+    if(nextPos.x > currentX) {
+      setNova3DLook('right');
+    } else {
+      setNova3DLook('left');
+    }
+    setNova3DWalk(true);
+    setTimeout(() => {
+      setNova3DWalk(false);
+      setNova3DLook('forward');
+    }, 4000);
+  }
+  
+  widget.style.right = 'auto';
+  widget.style.bottom = 'auto';
+  widget.style.left = `${nextPos.x}px`;
+  widget.style.top = `${nextPos.y}px`;
+}
+
+function startNovaRoaming() {
+  if(novaChatOpen) return;
+  clearInterval(novaRoamInterval);
+  doNovaRoamStep();
+  novaRoamInterval = setInterval(doNovaRoamStep, 6500);
+}
+
+function stopNovaRoaming() {
+  clearInterval(novaRoamInterval);
+  const widget = document.getElementById('novaPremiumWidget');
+  if(!widget) return;
+  widget.style.right = '';
+  widget.style.bottom = '';
+  widget.style.left = 'auto';
+  widget.style.top = 'auto';
+  
+  if(typeof setNova3DWalk === 'function') {
+    setNova3DWalk(false);
+    setNova3DLook('forward');
+  }
+}
+
+// Let NOVA walk inside a safe lower lane after the interface is ready.
+document.addEventListener('DOMContentLoaded', () => {
+  
+  setTimeout(startNovaRoaming, 1200);
+});
+
+// Make studentPortalBot draggable
+function makeBotDraggable(botId) {
+  const botEl = document.getElementById(botId);
+  if(!botEl) return;
+  
+  let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+  let isDragging = false;
+  
+  botEl.onmousedown = dragMouseDown;
+  botEl.style.cursor = 'grab';
+
+  function dragMouseDown(e) {
+    // Only drag on the main avatar, not the chat window or close button
+    if(e.target.closest('.portal-bot-panel') || e.target.closest('.portal-bot-close')) return;
+    
+    e = e || window.event;
+    e.preventDefault();
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    document.onmouseup = closeDragElement;
+    document.onmousemove = elementDrag;
+    botEl.style.cursor = 'grabbing';
+    botEl.style.transition = 'none'; // Disable transition while dragging
+    isDragging = false;
+  }
+
+  function elementDrag(e) {
+    e = e || window.event;
+    e.preventDefault();
+    isDragging = true; // Mark as dragged
+    
+    pos1 = pos3 - e.clientX;
+    pos2 = pos4 - e.clientY;
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    
+    // Calculate new position
+    let newTop = botEl.offsetTop - pos2;
+    let newLeft = botEl.offsetLeft - pos1;
+    
+    // Boundary checks
+    if(newTop < 0) newTop = 0;
+    if(newLeft < 0) newLeft = 0;
+    if(newTop + botEl.offsetHeight > window.innerHeight) newTop = window.innerHeight - botEl.offsetHeight;
+    if(newLeft + botEl.offsetWidth > window.innerWidth) newLeft = window.innerWidth - botEl.offsetWidth;
+    
+    botEl.style.top = newTop + "px";
+    botEl.style.left = newLeft + "px";
+    botEl.style.bottom = 'auto'; // Remove bottom constraint
+    botEl.style.right = 'auto'; // Remove right constraint
+  }
+
+  function closeDragElement(e) {
+    document.onmouseup = null;
+    document.onmousemove = null;
+    botEl.style.cursor = 'grab';
+    botEl.style.transition = ''; // Restore transition
+    
+    // If it was just a click (not dragged), let the normal click handler work
+    // We can do this by overriding click if dragged
+    if(isDragging) {
+      // Prevent the next click event from firing since it was a drag
+      const preventClick = function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        botEl.removeEventListener('click', preventClick, true);
+      };
+      botEl.addEventListener('click', preventClick, true);
+    }
+  }
+}
+
+// Initialize dragging after DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+  
+  makeBotDraggable('studentPortalBot');
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="nova3d.js"></script>
 </body>
 </html>

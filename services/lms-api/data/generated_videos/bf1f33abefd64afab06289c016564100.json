@@ -1,0 +1,128 @@
+{
+  "job_id": "bf1f33abefd64afab06289c016564100",
+  "doc_id": "21da20fd",
+  "title": "Bài giảng",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "Bài giảng",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: CLO1"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về Bài giảng. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "cntt.pptx"
+    },
+    {
+      "type": "content",
+      "title": "Khái niệm và quy trình quản lý dự án",
+      "bullets": [
+        "Quản lý dự án là việc áp dụng có hệ thống các công cụ, kiến thức và kỹ thuật.",
+        "Mục tiêu là định nghĩa, lập kế hoạch, tổ chức, triển khai, kiểm soát và kết thúc dự án hiệu quả.",
+        "Đây là phương pháp quản lý chính yếu, thay thế cách quản lý hành chính truyền thống."
+      ],
+      "narration": "Chào các bạn. Sau khi tìm hiểu tổng quan, hôm nay chúng ta sẽ đi sâu vào định nghĩa Quản lý dự án là gì. Thực chất, đó là quá trình chúng ta vận dụng một cách có hệ thống các công cụ, kiến thức và cả những kỹ năng mềm để điều hành một dự án. Mục đích cuối cùng là để đảm bảo mọi giai đoạn từ định nghĩa ban đầu, lập kế hoạch, đến triển khai, kiểm soát và kết thúc đều diễn ra suôn sẻ, đúng mục tiêu đề ra. Hiện nay, quản lý dự án đã trở thành phương pháp rất phổ biến, dần thay thế lối quản lý hành chính, mệnh lệnh vốn không còn phù hợp với bối cảnh năng động.",
+      "source": "cntt.pptx (chunk 1/9)"
+    },
+    {
+      "type": "content",
+      "title": "Tổng quan về Dự án và Quản lý",
+      "bullets": [
+        "Dự án là nỗ lực tạm thời tạo ra sản phẩm, dịch vụ hoặc kết quả độc đáo, duy nhất.",
+        "Mỗi dự án có mục tiêu cụ thể, điểm bắt đầu và kết thúc rõ ràng, cùng các ràng buộc về thời gian, chi phí, nguồn lực.",
+        "Dự án luôn tiềm ẩn rủi ro, sự thay đổi và đòi hỏi sự phối hợp từ nhiều bên liên quan.",
+        "Quản lý dự án là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật để đạt được các mục tiêu của dự án."
+      ],
+      "narration": "Chào mừng các em đến với buổi học hôm nay. Đầu tiên, chúng ta hãy cùng tìm hiểu xem dự án là gì. Một dự án, về cơ bản, là một nỗ lực có giới hạn về thời gian, với điểm khởi đầu và kết thúc rõ ràng, nhằm tạo ra một kết quả độc đáo, có thể là sản phẩm, dịch vụ hay một giải pháp mới. Trong quá trình thực hiện, mỗi dự án đều phải đối mặt với những ràng buộc nhất định về thời gian, chi phí và nguồn lực, đồng thời tiềm ẩn nhiều rủi ro cũng như khả năng thay đổi. Để đảm bảo dự án thành công, chúng ta cần phải áp dụng các kiến thức, kỹ năng và công cụ phù hợp, đó chính là vai trò của Quản lý dự án (Project Management).",
+      "source": "cntt.pptx (chunk 2/9)"
+    },
+    {
+      "type": "content",
+      "title": "Bản chất và Mục tiêu của Quản lý dự án",
+      "bullets": [
+        "Quản lý dự án là ứng dụng kiến thức, kỹ năng, công cụ để đáp ứng yêu cầu dự án.",
+        "Mục tiêu chính là hoàn thành dự án đúng yêu cầu kỹ thuật, trong ngân sách và tiến độ.",
+        "QLDA gồm hai cấu phần: quản lý kỹ thuật (công việc, ngân sách) và quản lý con người.",
+        "Yếu tố con người quyết định thành bại dự án; cần phát triển kỹ năng mềm bên cạnh kỹ thuật."
+      ],
+      "narration": "Chào các em. Hôm nay chúng ta sẽ cùng nhau tìm hiểu về bản chất và mục tiêu của quản lý dự án nhé. Về cơ bản, quản lý dự án là việc chúng ta áp dụng một cách hệ thống các kiến thức, kỹ năng và công cụ phù hợp để đảm bảo dự án đạt được các mục tiêu đã đề ra. Các mục tiêu này thường xoay quanh việc hoàn thành dự án đúng yêu cầu về chất lượng kỹ thuật, không vượt quá ngân sách và đúng thời hạn đã định. Đặc biệt, trong quản lý dự án, yếu tố con người đóng vai trò cực kỳ quan trọng, quyết định phần lớn sự thành công hay thất bại của dự án.",
+      "source": "cntt.pptx (chunk 3/9)"
+    },
+    {
+      "type": "content",
+      "title": "Khái niệm và vai trò của Đề án",
+      "bullets": [
+        "Đề án là bản đề nghị các công việc cần sự chấp thuận, làm cơ sở khởi động dự án.",
+        "Nó giúp làm rõ nhu cầu, đánh giá công nghệ, tài chính, nhận diện rủi ro và ước lượng nguồn lực ban đầu.",
+        "Đề án được xem như \"kế hoạch cho việc lập kế hoạch\", khác biệt với dự án đã được triển khai.",
+        "Cần trả lời rõ các câu hỏi: Cái gì, Tại sao và Làm như thế nào để đưa ra quyết định phù hợp."
+      ],
+      "narration": "Các em thân mến, khi bắt đầu một dự án, việc đầu tiên chúng ta cần làm là xây dựng một \"Đề án\" – đây chính là bản đề nghị quan trọng, được đưa ra để xin chấp thuận triển khai các công việc. Đề án đóng vai trò như một bộ lọc ban đầu, giúp chúng ta làm rõ nhu cầu thực sự, khảo sát tính khả thi về công nghệ, nguồn lực tài chính, và cả những rủi ro tiềm ẩn. Nó được ví như \"kế hoạch cho việc lập kế hoạch\", cung cấp cái nhìn tổng thể để đưa ra quyết định có nên tiến hành dự án hay không. Điều này khác biệt hoàn toàn với dự án đã được phê duyệt và triển khai thực tế nhé các em.",
+      "source": "cntt.pptx (chunk 4/9)"
+    },
+    {
+      "type": "content",
+      "title": "Các Bước Lập Đề Xuất Dự Án",
+      "bullets": [
+        "Xác định thông tin cốt lõi: Làm rõ tên, mục tiêu, và liên kết chiến lược với nghiệp vụ hay chính sách chung của tổ chức.",
+        "Phân tích chi phí – lợi ích (BCA/CBA): Đánh giá các phương án nghiệp vụ, chi phí, lợi ích, cùng các yếu tố rủi ro và thành công.",
+        "Xây dựng bản đề án hoàn chỉnh: Tổng hợp ngân sách, các giả định tài chính, phân tích rủi ro để đưa ra khuyến nghị hành động rõ ràng.",
+        "Vận động và thuyết phục: Chuẩn bị nội dung trình bày, giải thích dự án để những người có thẩm quyền ra quyết định hiểu rõ và chấp thuận."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ cùng tìm hiểu về quy trình chuẩn bị một đề án dự án hiệu quả. Đây là một bước cực kỳ quan trọng, giúp chúng ta xác định liệu dự án có nên được khởi động hay chậm lại.\nĐầu tiên, các em cần phải xác định rất rõ ràng những thông tin cơ bản của dự án, từ tên, mục tiêu cho đến mức độ phù hợp với chiến lược tổng thể của tổ chức.\nSau đó, một phân tích chi phí – lợi ích (BCA - Benefit-Cost Analysis) toàn diện là không thể thiếu, giúp chúng ta đánh giá các phương án, ước lượng chi phí, lợi ích và nhận diện các rủi ro tiềm ẩn.\nCuối cùng, việc trình bày một bản đề án thuyết phục, có đầy đủ các khuyến nghị rõ ràng và chuẩn bị tốt cho hoạt động vận động (advocacy) sẽ là chìa khóa để dự án của chúng ta nhận được sự chấp thuận từ cấp trên.",
+      "source": "cntt.pptx (chunk 5/9)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về Bài giảng. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "cntt.pptx"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Bài giảng",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Khái niệm và quy trình quản lý dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Tổng quan về Dự án và Quản lý",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Bản chất và Mục tiêu của Quản lý dự án",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Khái niệm và vai trò của Đề án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Các Bước Lập Đề Xuất Dự Án",
+      "type": "content"
+    },
+    {
+      "index": 7,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-05T12:23:47.022688+00:00",
+  "video_url": "/videos/bf1f33abefd64afab06289c016564100/file"
+}

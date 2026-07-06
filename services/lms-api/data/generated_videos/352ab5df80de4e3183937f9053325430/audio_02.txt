@@ -1,0 +1,1 @@
+Chào các em, trên slide này chúng ta sẽ cùng điểm qua một số kiến trúc dịch vụ quan trọng trong phát triển phần mềm hiện đại. Mỗi kiến trúc lại có những đặc điểm riêng biệt và phù hợp với từng loại dự án khác nhau. Hiểu rõ từng loại sẽ giúp chúng ta lựa chọn giải pháp tối ưu cho ứng dụng của mình. Hãy cùng xem xét kỹ hơn nhé.

@@ -1,0 +1,61 @@
+{
+  "job_id": "f0852a4c81d14bb88e1b5eb2cd7e538c",
+  "doc_id": "80cea28c",
+  "title": "test_rag.txt",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "test_rag.txt",
+      "bullets": [
+        "Môn học: SOA",
+        "Kỹ năng: soa_LO2"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về test_rag.txt. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "test_rag.txt"
+    },
+    {
+      "type": "content",
+      "title": "Các Phong cách Kiến trúc Phổ biến",
+      "bullets": [
+        "Kiến trúc hướng dịch vụ (SOA) là triết lý thiết kế cho phép tái sử dụng các dịch vụ, tạo nên hệ thống linh hoạt, mở rộng.",
+        "RESTful API tận dụng các phương thức HTTP tiêu chuẩn (GET, POST, PUT, DELETE) để giao tiếp, truyền tải dữ liệu hiệu quả.",
+        "Giao thức SOAP dựa trên XML và dùng WSDL để mô tả dịch vụ, đảm bảo tính chặt chẽ, an toàn cao.",
+        "Microservices chia nhỏ ứng dụng thành nhiều dịch vụ độc lập, giúp phát triển, triển khai và quản lý nhanh chóng hơn."
+      ],
+      "narration": "Khi xây dựng các hệ thống phần mềm hiện đại, chúng ta có nhiều lựa chọn về kiến trúc và cách thức triển khai. Kiến trúc hướng dịch vụ, hay còn gọi là SOA (Service-Oriented Architecture), là một triết lý cho phép các chức năng được đóng gói thành các dịch vụ độc lập và tái sử dụng được. Trong đó, REST và SOAP là hai giao thức phổ biến để các dịch vụ này giao tiếp với nhau, với REST thường dùng các phương thức HTTP quen thuộc, còn SOAP thì dựa trên XML và WSDL. Gần đây, kiến trúc Microservices ngày càng được ưa chuộng, giúp chúng ta xây dựng ứng dụng bằng cách chia nhỏ thành nhiều dịch vụ rất nhỏ, độc lập với nhau, mang lại sự linh hoạt cao hơn.",
+      "source": "test_rag.txt (chunk 1/1)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về test_rag.txt. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "test_rag.txt"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "test_rag.txt",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Các Phong cách Kiến trúc Phổ biến",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-05T12:00:34.394414+00:00",
+  "video_url": "/videos/f0852a4c81d14bb88e1b5eb2cd7e538c/file"
+}

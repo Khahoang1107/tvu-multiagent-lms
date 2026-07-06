@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HF_HOME=/opt/huggingface
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential curl espeak-ng libgomp1 \
+    build-essential curl espeak-ng fonts-dejavu-core libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
