@@ -1089,7 +1089,7 @@ def get_document_video_job(job_id: str):
 def download_document_video(job_id: str):
     output = VIDEO_DIR / f"{job_id}.mp4"
     if not output.exists(): raise HTTPException(404, "Video is not ready")
-    return FileResponse(str(output), media_type="video/mp4", filename=f"rag-lesson-{job_id[:8]}.mp4")
+    return FileResponse(str(output), media_type="video/mp4", filename=f"rag-lesson-{job_id[:8]}.mp4", content_disposition_type="inline")
 
 @app.post("/rag/ask", response_model=RagAskResponse)
 @app.post("/api/rag/ask", response_model=RagAskResponse)

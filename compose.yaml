@@ -19,7 +19,7 @@ x-app-common: &app-common
   volumes:
     - lms_database:/app/services/lms-api/database
     - ./services/lms-api/data:/app/services/lms-api/data
-    - multiagent_data:/app/services/multiagent/data
+    - ./services/multiagent/data:/app/services/multiagent/data
   depends_on:
     mongodb:
       condition: service_healthy

@@ -15,3 +15,8 @@ services/lms-api/data/generated_videos
 .env.docker
 .coverage
 *.html.backup
+
+web/frontend/frontend/node_modules
+.venv-multiagent
+**/.pytest_cache
+**/.venv*

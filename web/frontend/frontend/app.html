@@ -1375,6 +1375,7 @@ body.admin-theme .content { padding: 18px 24px; }
           <div class="user-name" id="headerUserName">Người dùng</div>
           <div class="user-role" id="headerUserRole">--</div>
         </div>
+        <button class="btn btn-secondary btn-sm" onclick="showNovaBot()" id="btnShowNova" style="display:none; padding: 8px 14px; margin-right: 8px; font-size:12px;" title="Mở lại Trợ lý NOVA">🤖 Bật NOVA</button>
         <button class="btn btn-secondary btn-sm" onclick="logout()" style="padding: 8px 14px; font-size:12px;">🚪 Đăng xuất</button>
       </div>
     </div>
@@ -1447,10 +1448,10 @@ body.admin-theme .content { padding: 18px 24px; }
             </div>
             <div class="portal-week-summary" id="studentWeeklyPlanSummary">AI đang phân tích kỹ năng yếu nhất để lập thứ tự học phù hợp.</div>
             <div class="portal-week-list" id="studentWeeklyPlan">
-              <div class="portal-week-item done"><div class="portal-week-num">✓</div><div><div class="portal-week-title">Xem lại hồ sơ BKT cá nhân</div><div class="portal-week-sub">Student Modeling Agent đã cập nhật mastery 61%</div></div><div>›</div></div>
-              <div class="portal-week-item"><div class="portal-week-num">2</div><div><div class="portal-week-title">Học CLO3 - Ước lượng nỗ lực, thời gian và chi phí</div><div class="portal-week-sub">Lộ trình cá nhân hóa từ prerequisite cho bước tiếp theo</div></div><div>›</div></div>
-              <div class="portal-week-item"><div class="portal-week-num">3</div><div><div class="portal-week-title">Làm bài luyện tập</div><div class="portal-week-sub">Kết quả sẽ được cập nhật vào hồ sơ học tập</div></div><div>›</div></div>
-              <div class="portal-week-item"><div class="portal-week-num">4</div><div><div class="portal-week-title">Đọc gợi ý từ RAG Agent</div><div class="portal-week-sub">Dựa trên tài liệu/URL giáo viên đã upload hoặc crawl</div></div><div>›</div></div>
+              <div class="portal-week-item done" style="cursor:pointer" onclick="switchPage('progress')"><div class="portal-week-num">✓</div><div><div class="portal-week-title">Xem lại hồ sơ BKT cá nhân</div><div class="portal-week-sub">Student Modeling Agent đã cập nhật mastery 61%</div></div><div>›</div></div>
+              <div class="portal-week-item" style="cursor:pointer" onclick="switchPage('planning')"><div class="portal-week-num">2</div><div><div class="portal-week-title">Học CLO3 - Ước lượng nỗ lực, thời gian và chi phí</div><div class="portal-week-sub">Lộ trình cá nhân hóa từ prerequisite cho bước tiếp theo</div></div><div>›</div></div>
+              <div class="portal-week-item" style="cursor:pointer" onclick="switchPage('learning_path')"><div class="portal-week-num">3</div><div><div class="portal-week-title">Làm bài luyện tập</div><div class="portal-week-sub">Kết quả sẽ được cập nhật vào hồ sơ học tập</div></div><div>›</div></div>
+              <div class="portal-week-item" style="cursor:pointer" onclick="switchPage('learning_path')"><div class="portal-week-num">4</div><div><div class="portal-week-title">Đọc gợi ý từ RAG Agent</div><div class="portal-week-sub">Dựa trên tài liệu/URL giáo viên đã upload hoặc crawl</div></div><div>›</div></div>
             </div>
             <div style="display:none">
               <div id="studentAlertsContainer"></div>
@@ -1510,9 +1511,9 @@ body.admin-theme .content { padding: 18px 24px; }
           </div>
 
           <!-- Adaptive Reason Widget -->
-          <div style="display:flex; gap:10px; align-items:center; background:rgba(0,82,163,0.1); border:1px solid rgba(0,82,163,0.25); color:var(--text-secondary); font-size:12.5px; padding:10px 14px; border-radius:10px; margin-bottom:16px;">
+          <div style="display:none; gap:10px; align-items:center; background:rgba(0,82,163,0.1); border:1px solid rgba(0,82,163,0.25); color:var(--text-secondary); font-size:12.5px; padding:10px 14px; border-radius:10px; margin-bottom:16px;">
             <span style="font-size:16px;">✨</span>
-            <div style="font-style:italic;" id="quiz-question-reason">Lý do điều chỉnh: Độ khó và Bloom level tự động thích ứng với kỹ năng BKT.</div>
+            <div style="font-style:italic; display:none;" id="quiz-question-reason">Lý do điều chỉnh: Độ khó và Bloom level tự động thích ứng với kỹ năng BKT.</div>
           </div>
 
           <div class="card">
@@ -2529,78 +2530,7 @@ const STUDENT_PROGRESS_COURSES = {
 };
 
 // Mock Database (Fallback engine for absolute safety)
-const dbMock = {
-  students: {
-    1001: {
-      student_id: 1001, moodle_student_id: "110122008", name: "Nguyễn Văn Minh", email: "minh.nguyen@tvu.edu.vn",
-      skill_mastery: { "CLO1": 0.74, "CLO2": 0.64, "CLO3": 0.52, "CLO4": 0.56 },
-      avg_grade: 6.1, total_submissions: 4, no_submission_days: 1, risk_level: "MEDIUM", risk_score: 0.39
-    },
-    1002: {
-      student_id: 1002, name: "Trần Thị B", email: "b.tran@tvu.edu.vn",
-      skill_mastery: { "soa_LO1": 0.85, "soa_LO2": 0.92, "soa_LO3": 0.78, "soa_LO4": 0.88 },
-      avg_grade: 8.5, total_submissions: 15, no_submission_days: 0, risk_level: "LOW", risk_score: 0.12
-    },
-    1003: {
-      student_id: 1003, name: "Lê Văn C", email: "c.le@tvu.edu.vn",
-      skill_mastery: { "soa_LO1": 0.45, "soa_LO2": 0.35, "soa_LO3": 0.22, "soa_LO4": 0.18 },
-      avg_grade: 3.1, total_submissions: 4, no_submission_days: 10, risk_level: "HIGH", risk_score: 0.78
-    },
-    1004: {
-      student_id: 1004, name: "Phạm Thị D", email: "d.pham@tvu.edu.vn",
-      skill_mastery: { "soa_LO1": 0.62, "soa_LO2": 0.55, "soa_LO3": 0.48, "soa_LO4": 0.58 },
-      avg_grade: 6.8, total_submissions: 11, no_submission_days: 1, risk_level: "LOW", risk_score: 0.22
-    },
-    1005: {
-      student_id: 1005, name: "Hoàng Văn E", email: "e.hoang@tvu.edu.vn",
-      skill_mastery: { "soa_LO1": 0.31, "soa_LO2": 0.19, "soa_LO3": 0.42, "soa_LO4": 0.25 },
-      avg_grade: 4.5, total_submissions: 6, no_submission_days: 8, risk_level: "HIGH", risk_score: 0.72
-    }
-  },
-  courses: {
-    "soa": { code: "SOA", name: "Service Oriented Architecture", teacher: "ThS. Trần Minh K", difficulty: "Intermediate", target_skills: ["soa_LO1", "soa_LO2", "soa_LO3", "soa_LO4"] },
-    "qlda": { code: "QLDA_CNTT", name: "Quản trị dự án CNTT", teacher: "TS. Lê Văn X", difficulty: "Intermediate", target_skills: ["CLO1", "CLO2", "CLO3", "CLO4"] },
-    "dbs": { code: "DBS", name: "Database Systems", teacher: "TS. Nguyễn Thị Y", difficulty: "Advanced", target_skills: ["dbs_LO1", "dbs_LO2", "dbs_LO3", "dbs_LO4"] },
-    "web": { code: "WEB", name: "Thiết kế Web", teacher: "ThS. Phạm Thu H", difficulty: "Beginner", target_skills: ["web_LO1", "web_LO2", "web_LO3", "web_LO4"] }
-  },
-  docs: [
-    { doc_id: "doc_01", title: "Slide 01 - Nguyên lý Kiến trúc Hướng Dịch vụ", filename: "soa_slide_lo1.pdf", type: "slide", skill_id: "soa_LO1", added_at: "2026-05-20T10:00:00Z", url: "#" },
-    { doc_id: "doc_02", title: "Slide 02 - Thiết kế RESTful API đúng chuẩn", filename: "soa_slide_lo2.pdf", type: "slide", skill_id: "soa_LO2", added_at: "2026-05-22T08:30:00Z", url: "#" },
-    { doc_id: "doc_03", title: "Tài liệu - Web Services SOAP và WSDL mô tả", filename: "soa_doc_lo3.pdf", type: "exercise", skill_id: "soa_LO3", added_at: "2026-05-24T14:20:00Z", url: "#" },
-    { doc_id: "doc_04", title: "Slide 04 - Kiến trúc Microservices & Docker", filename: "soa_slide_lo4.pdf", type: "slide", skill_id: "soa_LO4", added_at: "2026-05-25T11:15:00Z", url: "#" }
-  ],
-  urls: [
-    { src_id: "url_01", title: "Microsoft REST API Guidelines", url: "https://github.com/microsoft/api-guidelines", skill_id: "soa_LO2", status: "crawled", added_at: "2026-05-28T16:00:00Z" },
-    { src_id: "url_02", title: "Martin Fowler - Microservices Architecture Guide", url: "https://martinfowler.com/articles/microservices.html", skill_id: "soa_LO4", status: "added", added_at: "2026-05-29T09:00:00Z" }
-  ],
-  recommendations: {
-    1001: [
-      { rank: 1, item_id: "soa_slide_lo2", title: "Slide bài giảng: RESTful API Design", item_type: "slide", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_slide_lo2", score: 0.95, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.72, teacher_material_quality: 0.75, urgency: 0.92 }, matched_questions: [{ question_id: "SOA_Q08" }, { question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bạn chưa nắm vững 'RESTful API' (BKT: 28%). Học liệu này giúp bạn nắm bắt cơ sở khái niệm tốt nhất." },
-      { rank: 2, item_id: "soa_video_lo2", title: "Video tutorial: REST constraints", item_type: "video", bloom_level: "understand", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_video_lo2", score: 0.88, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.61, teacher_material_quality: 0.68, urgency: 0.86 }, matched_questions: [{ question_id: "SOA_Q08" }], source: "LMS demo", reason: "Video minh họa trực quan 6 ràng buộc cốt lõi của REST." },
-      { rank: 3, item_id: "soa_assignment_lo2", title: "Bài tập thực hành: Thiết kế REST API", item_type: "exercise", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_assignment_lo2", score: 0.82, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.55, teacher_material_quality: 0.64, urgency: 0.82 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Bài thực hành giúp bạn áp dụng kiến thức thiết kế API vào code thực tế." },
-      { rank: 4, item_id: "soa_demo_lo2", title: "Demo Code: REST API with Flask", item_type: "demo", bloom_level: "apply", skill_id: "soa_LO2", local_url: "recommendation-resource.html?item=soa_demo_lo2", score: 0.76, related_clos: ["CLO2"], competency_basis: [{ clo_id: "CLO2", mastery_pct: 28, target_pct: 60, gap_pct: 32, status: "weak" }], ranking_signals: { competency_gap: 0.80, failed_question_match: 0.46, teacher_material_quality: 0.60, urgency: 0.78 }, matched_questions: [{ question_id: "SOA_Q11" }], source: "LMS demo", reason: "Mẫu mã nguồn trực quan sinh động hỗ trợ tự thực hành." }
-    ]
-  },
-  plans: {
-    1001: [
-      { step_id: 1, skill_id: "soa_LO1", skill_name: "Kiến trúc SOA cơ bản", content_type: "slide", title: "Slide: Nguyên lý Kiến trúc Hướng Dịch vụ", estimated_hours: 2, priority: 0.6, mastery_before: 0.72, expected_mastery: 0.85, bloom_level: "understand", is_completed: true, deadline: "T2 sau" },
-      { step_id: 2, skill_id: "soa_LO2", skill_name: "Thiết kế RESTful API", content_type: "slide", title: "Slide bài giảng: RESTful API Design", estimated_hours: 4, priority: 0.95, mastery_before: 0.28, expected_mastery: 0.65, bloom_level: "understand", is_completed: false, deadline: "T4 sau" },
-      { step_id: 3, skill_id: "soa_LO2", skill_name: "Thiết kế RESTful API", content_type: "exercise", title: "Bài tập: Thiết kế API RESTful", estimated_hours: 6, priority: 0.9, mastery_before: 0.28, expected_mastery: 0.72, bloom_level: "apply", is_completed: false, deadline: "T6 sau" },
-      { step_id: 4, skill_id: "soa_LO4", skill_name: "Thiết kế Microservices", content_type: "slide", title: "Slide: Kiến trúc Microservices", estimated_hours: 4, priority: 0.8, mastery_before: 0.38, expected_mastery: 0.68, bloom_level: "understand", is_completed: false, deadline: "Tuần tới" }
-    ]
-  },
-  interventions: [
-    { student_id: 1001, student_name: "Nguyễn Văn A", risk_level: "MEDIUM", problem: "BKT Mastery LO2 (REST API) cực thấp (28%) và điểm trung bình tích lũy hiện tại là 4.2", intervention_type: "ACADEMIC_SUPPORT", urgency: "HIGH", title: "Gửi kèm tài liệu bổ túc & Tạo lại lộ trình học", description: "Intervention Agent đề xuất gửi Slide REST API nâng cao và tự động kích hoạt Re-planning Agent để giảm tải thời gian học của LO4, tăng thời gian học thực hành cho LO2.", specific_steps: ["Gửi email nhắc nhở học viên", "Giao bài tập bổ trợ REST API", "Bổ sung lịch hẹn cố vấn online 1-1"], expected_outcome: "Nâng cao mức nắm vững LO2 lên trên 60% trong 2 tuần.", resources: ["soa_slide_lo2.pdf", "soa_demo_lo2.zip"], assigned_to: "TS. Lê Văn X" },
-    { student_id: 1003, student_name: "Lê Văn C", risk_level: "HIGH", problem: "Không nộp bài liên tục trong 10 ngày qua, BKT Mastery 3/4 kỹ năng bị báo động đỏ dưới 30%", intervention_type: "TEACHER_ALERT", urgency: "CRITICAL", title: "Liên hệ trực tiếp & Cảnh báo học tập nghiêm trọng", description: "Yêu cầu Giảng viên bộ môn gọi điện cố vấn hoặc gửi thư khẩn từ hệ thống đào tạo để hỗ trợ rào cản học tập, ngăn ngừa nguy cơ tự ý bỏ học giữa kỳ.", specific_steps: ["Gọi điện trực tiếp cố vấn sinh viên", "Gửi thông báo khẩn cấp hệ thống", "Yêu cầu sinh viên báo cáo tiến độ trực tiếp"], expected_outcome: "Sinh viên nộp bài trở lại và cải thiện điểm tích lũy đạt trên 5.0.", resources: ["Học bạ số BKT", "Bảng điểm chi tiết"], assigned_to: "TS. Lê Văn X" }
-  ],
-  grades: {
-    1001: [],
-    1002: [
-      { subject: "Quiz 01 - SOAP Web Services", grade: "9.0 / 10", date: "27/05/2026" },
-      { subject: "Bài tập 01 - Phân tích SOA", grade: "8.5 / 10", date: "25/05/2026" }
-    ]
-  }
-};
+
 
 // State trackers
 let chatHistory = [];
@@ -2657,6 +2587,69 @@ async function checkApiPings() {
 checkApiPings();
 setInterval(checkApiPings, 6000);
 
+async function loadStudentPortalRadarFromApi(courseCode, fallbackRows) {
+  const activeCourseAtRequest = getActiveStudentCourse();
+  try {
+    const sid = currentUser && currentUser.student_id ? currentUser.student_id : '110122008';
+    const res = await fetch(`${MAS_API}/moodle/students/${sid}/competency-dashboard?course_id=${encodeURIComponent(courseCode)}`);
+    if(!res.ok) throw new Error(`API ${res.status}`);
+    const data = await res.json();
+    const radarData = data.students && data.students[0] && data.students[0].radar ? data.students[0].radar : data.radar || [];
+    
+    // Build a map of class_percent from the main radar array if it exists
+    const classPercentMap = {};
+    if (data.radar) {
+        data.radar.forEach(r => { classPercentMap[r.clo_id || r.skill_id] = r.class_percent; });
+    }
+
+    const apiRows = radarData.map(item => ({
+      skill_id: item.clo_id || item.skill_id,
+      skill_name: item.clo_name || item.skill_name || item.clo_id || item.skill_id,
+      mastery: Number(item.student_percent || 0) / 100,
+      class_mastery: Number(item.class_percent !== undefined ? item.class_percent : (classPercentMap[item.clo_id || item.skill_id] || 0)) / 100
+    })).filter(row => row.skill_id);
+    if (activeCourseAtRequest !== getActiveStudentCourse()) return;
+    if (!apiRows.length) throw new Error("No competency data returned from API");
+
+    renderStudentPortalRadar(apiRows, 'studentPortalRadar');
+    
+    // Fill the skills list below the radar
+    const prog = document.getElementById('studentPortalSkillProgress');
+    if(prog) {
+      prog.innerHTML = '';
+      apiRows.forEach(row => {
+        const node = document.createElement('div');
+        node.className = 'portal-skill-row';
+        const mastery = row.mastery;
+        const classMastery = row.class_mastery;
+        node.innerHTML = `<span>${escapeHtml(row.skill_id)} · ${escapeHtml(row.skill_name || row.skill_id)}</span><strong style="color:${mastery < .6 ? '#0ea5e9' : '#0f766e'}">SV ${Math.round(mastery * 100)}%${classMastery !== null ? ` · Lớp ${Math.round(classMastery * 100)}%` : ''}</strong>`;
+        prog.appendChild(node);
+      });
+    }
+  } catch(e) {
+    console.warn('Student portal competency data unavailable, using local fallback', e);
+    if(fallbackRows.length && activeCourseAtRequest === getActiveStudentCourse()) {
+      renderStudentPortalRadar(fallbackRows, 'studentPortalRadar');
+      const prog = document.getElementById('studentPortalSkillProgress');
+      if(prog) {
+        prog.innerHTML = '';
+        fallbackRows.forEach(row => {
+          const node = document.createElement('div');
+          node.className = 'portal-skill-row';
+          const mastery = row.mastery;
+          const classMastery = row.class_mastery;
+          node.innerHTML = `<span>${escapeHtml(row.skill_id)} · ${escapeHtml(row.skill_name || row.skill_id)}</span><strong style="color:${mastery < .6 ? '#0ea5e9' : '#0f766e'}">SV ${Math.round(mastery * 100)}%${classMastery !== null ? ` · Lớp ${Math.round(classMastery * 100)}%` : ''}</strong>`;
+          prog.appendChild(node);
+        });
+      }
+    }
+  }
+}
+
+function getActiveStudentCourse() {
+  return normalizeStudentCourseCode(activeStudentCourse || selectedCourse || 'QLDA_CNTT');
+}
+
 // ═════════════════════════════════════════════════════════════
 // UI Helpers: Global Alert + Student Dashboard Renderer
 // ═════════════════════════════════════════════════════════════
@@ -2679,10 +2672,6 @@ function normalizeStudentCourseCode(value) {
   if(code === 'WEB') return 'WEB';
   if(code === '220245') return '220245';
   return STUDENT_PROGRESS_COURSES[code] ? code : 'QLDA_CNTT';
-}
-
-function getActiveStudentCourse() {
-  return normalizeStudentCourseCode(activeStudentCourse || selectedCourse || 'QLDA_CNTT');
 }
 
 function syncStudentCourseSelectors(courseId = getActiveStudentCourse()) {
@@ -2710,19 +2699,22 @@ function onStudentCourseChange(courseId, source = '') {
 function renderStudentDashboard() {
   try {
     const sid = currentUser && currentUser.student_id ? currentUser.student_id : 1001;
-    const student = dbMock.students[sid] || dbMock.students[1001];
+    const student = currentUser;
     const courseSelect = document.getElementById('studentDashboardCourse');
     const courseCode = syncStudentCourseSelectors(courseSelect ? courseSelect.value : getActiveStudentCourse());
     const profile = STUDENT_PROGRESS_COURSES[courseCode] || STUDENT_PROGRESS_COURSES.QLDA_CNTT;
-    const masteryEntries = Object.entries(profile.mastery || {});
-    const averageMastery = getAverageMastery(profile.mastery);
+    const coursePrefix = courseCode.split('_')[0].toLowerCase();
+    const isMasteryForCourse = student && student.skill_mastery && Object.keys(student.skill_mastery).some(k => k.toLowerCase().startsWith(coursePrefix));
+    const effectiveMastery = isMasteryForCourse ? student.skill_mastery : (profile.mastery || {});
+    const masteryEntries = Object.entries(effectiveMastery);
+    const averageMastery = getAverageMastery(effectiveMastery);
     const weakest = [...masteryEntries].sort((a, b) => a[1] - b[1])[0] || ['', 0];
     const weakCount = masteryEntries.filter(([, value]) => Number(value) < 0.6).length;
 
     // Stat cards (basic)
-    const grades = dbMock.grades[sid] || [];
-    const plans = dbMock.plans[sid] || [];
-    const interventions = dbMock.interventions.filter(i => i.student_id === sid) || [];
+    const grades = [];
+    const plans = [];
+    const interventions = [];
 
     const masteryPct = Math.round(averageMastery * 1000) / 10;
     const hour = new Date().getHours();
@@ -2733,17 +2725,14 @@ function renderStudentDashboard() {
     document.getElementById('heroMastery').textContent = `${Math.round(masteryPct)}%`;
     document.getElementById('heroPredictedScore').textContent = `${(masteryPct / 10).toFixed(1)}/10`;
     document.getElementById('heroStreak').textContent = '1 ngày';
-    document.getElementById('heroCorrectAnswers').textContent = '--';
-
+    const elHeroCorrect = document.getElementById('heroCorrectAnswers');
+    if (elHeroCorrect) elHeroCorrect.textContent = '--';
     document.getElementById('s-total-courses').textContent = '4';
     document.getElementById('s-avg-mastery').textContent = `${masteryPct.toFixed(1)}%`;
     document.getElementById('s-completed-quizzes').textContent = '4';
     const riskBadge = document.getElementById('s-risk-badge');
     if(riskBadge) riskBadge.textContent = weakCount ? `${weakCount} kỹ năng cần cải thiện` : 'Đang ổn định';
 
-    // Course progress list
-    const prog = document.getElementById('studentCourseProgressList');
-    prog.innerHTML = '';
     const skillRows = masteryEntries.map(([skill, mastery]) => {
       const hash = skill.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
       const classMastery = 0.55 + (hash % 30) / 100; // generates a consistent value between 0.55 and 0.84
@@ -2754,14 +2743,6 @@ function renderStudentDashboard() {
         class_mastery: classMastery,
       };
     });
-    skillRows.forEach(p => {
-      const node = document.createElement('div');
-      node.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-muted);';
-      node.innerHTML = `<span>${p.skill_id} · ${p.skill_name}</span><strong style="color:${p.mastery < .6 ? '#0ea5e9' : '#0f766e'}">${Math.round(p.mastery * 100)}%</strong>`;
-      prog.appendChild(node);
-    });
-
-    renderStudentPortalRadar(skillRows);
     loadStudentPortalRadarFromApi(courseCode, skillRows);
     renderStudentWeeklyPlan(courseCode, profile, weakest, masteryPct);
 
@@ -2793,40 +2774,6 @@ function renderStudentDashboard() {
   }
 }
 
-async function loadStudentPortalRadarFromApi(courseCode, fallbackRows = []) {
-  const sid = getActiveMoodleStudentId();
-  const activeCourseAtRequest = normalizeStudentCourseCode(courseCode);
-  try {
-    const res = await fetch(`${MAS_API}/moodle/students/${sid}/competency-dashboard?course_id=${encodeURIComponent(activeCourseAtRequest)}`);
-    if(!res.ok) throw new Error(`competency-dashboard ${res.status}`);
-    const data = await res.json();
-    const apiRows = (data.radar || []).map(item => ({
-      skill_id: item.clo_id || item.skill_id,
-      skill_name: item.clo_name || item.skill_name || item.clo_id || item.skill_id,
-      mastery: Number(item.student_percent || 0) / 100,
-      class_mastery: Number(item.class_percent || 0) / 100
-    })).filter(row => row.skill_id);
-    if(activeCourseAtRequest !== getActiveStudentCourse() || !apiRows.length) return;
-
-    renderStudentPortalRadar(apiRows);
-    const prog = document.getElementById('studentCourseProgressList');
-    if(prog) {
-      prog.innerHTML = '';
-      apiRows.forEach(row => {
-        const mastery = Math.max(0, Math.min(1, Number(row.mastery) || 0));
-        const classMastery = Number.isFinite(Number(row.class_mastery)) ? Math.max(0, Math.min(1, Number(row.class_mastery))) : null;
-        const node = document.createElement('div');
-        node.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-muted);';
-        node.innerHTML = `<span>${escapeHtml(row.skill_id)} · ${escapeHtml(row.skill_name || row.skill_id)}</span><strong style="color:${mastery < .6 ? '#0ea5e9' : '#0f766e'}">SV ${Math.round(mastery * 100)}%${classMastery !== null ? ` · Lớp ${Math.round(classMastery * 100)}%` : ''}</strong>`;
-        prog.appendChild(node);
-      });
-    }
-  } catch(e) {
-    console.warn('Student portal competency data unavailable, using local fallback', e);
-    if(fallbackRows.length && activeCourseAtRequest === getActiveStudentCourse()) renderStudentPortalRadar(fallbackRows);
-  }
-}
-
 function renderStudentWeeklyPlan(courseCode, profile, weakest, masteryPct) {
   const list = document.getElementById('studentWeeklyPlan');
   if(!list) return;
@@ -2843,7 +2790,7 @@ function renderStudentWeeklyPlan(courseCode, profile, weakest, masteryPct) {
     summary.innerHTML = `<strong>Vì sao AI lập lịch này:</strong> ${escapeHtml(skillId)} đang thấp nhất ở <strong>${skillMastery}%</strong>, thấp hơn mục tiêu ${targetMastery}% ${masteryGap} điểm. AI ưu tiên học liệu đúng môn ${escapeHtml(courseCode)}, sau đó kiểm tra lại để cập nhật BKT.`;
   }
   list.innerHTML = `
-    <button class="portal-week-item done" type="button" onclick="openStudentPortalChat(); sendStudentPortalMessage('Giải thích vì sao AI lập lộ trình tuần này cho tôi')">
+    <button class="portal-week-item done" type="button" onclick="openNovaChatWithMessage('Giải thích vì sao AI lập lộ trình tuần này cho tôi')">
       <div class="portal-week-num">✓</div>
       <div>
         <div class="portal-week-title">AI đã phân tích hồ sơ ${escapeHtml(courseName)}</div>
@@ -2852,7 +2799,7 @@ function renderStudentWeeklyPlan(courseCode, profile, weakest, masteryPct) {
       </div>
       <div class="portal-week-arrow">›</div>
     </button>
-    <button class="portal-week-item" type="button" onclick="switchPage('progress')">
+    <button class="portal-week-item" type="button" onclick="openNovaChatWithMessage('Tư vấn cho tôi về ${escapeHtml(skillName)}')">
       <div class="portal-week-num">2</div>
       <div>
         <div class="portal-week-title">Học ${escapeHtml(skillId)} · ${escapeHtml(skillName)}</div>
@@ -2910,10 +2857,6 @@ function renderStudentPortalRadar(rows, targetId = 'studentPortalRadar') {
   if(!el) return;
   if(!Array.isArray(rows) || !rows.length) {
     el.innerHTML = '<div class="empty text-muted">Chưa có dữ liệu BKT cho môn này.</div>';
-    return;
-  }
-  if(rows.length > 8) {
-    renderStudentPortalSkillList(el, rows);
     return;
   }
   const palette = ['#2563eb', '#0891b2', '#16a34a', '#f59e0b', '#dc2626', '#7c3aed', '#0f766e', '#be123c'];
@@ -3005,7 +2948,7 @@ function renderStudentPortalRadar(rows, targetId = 'studentPortalRadar') {
     ? axes.reduce((sum, axis) => sum + (axis.classValue ?? axis.value), 0) / axes.length
     : null;
   el.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ Radar BKT theo kỹ năng sinh viên">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ Radar BKT theo kỹ năng sinh viên">
       <defs>
         <linearGradient id="studentRadarFillSystem" x1="0" x2="1" y1="0" y2="1">
           <stop offset="0%" stop-color="#2563eb" stop-opacity=".30"/>
@@ -3243,7 +3186,7 @@ function initFileUploader(containerId, inputId, onFile){
 // ═════════════════════════════════════════════════════════════
 // SYSTEM AUTHENTICATION
 // ═════════════════════════════════════════════════════════════
-function handleLogin(event) {
+async function handleLogin(event) {
   event.preventDefault();
   const uname = document.getElementById('username').value.trim().toLowerCase();
   const pass = document.getElementById('password').value.trim();
@@ -3256,18 +3199,33 @@ function handleLogin(event) {
     return;
   }
   
-  // Simple check based on demo accounts
+  // Login via API
   let matchedUser = null;
-  if(uname === 'sv001' && pass === '123456') matchedUser = dbMock.students[1001];
-  else if(uname === 'sv002' && pass === '123456') matchedUser = dbMock.students[1002];
-  else if(uname === 'gv001' && pass === '123456') matchedUser = { username: "gv001", name: "TS. Lê Văn X", email: "gv001@tvu.edu.vn", role: "teacher", id: "2001", allowed_courses: ["QLDA_CNTT"], allowed_classes: ["DA22TTA", "DA22TTB", "DA22TTC"] };
-  else if(uname === 'gv002' && pass === '123456') matchedUser = { username: "gv002", name: "TS. Nguyễn Thị Y", email: "gv002@tvu.edu.vn", role: "teacher", id: "2002", allowed_courses: ["DBS"], allowed_classes: ["DBS22A", "DBS22B"] };
-  else if(uname === 'gv003' && pass === '123456') matchedUser = { username: "gv003", name: "ThS. Trần Minh K", email: "gv003@tvu.edu.vn", role: "teacher", id: "2003", allowed_courses: ["SOA"], allowed_classes: ["SOA22A", "SOA22B"] };
-  else if(uname === 'gv004' && pass === '123456') matchedUser = { username: "gv004", name: "ThS. Phạm Thu H", email: "gv004@tvu.edu.vn", role: "teacher", id: "2004", allowed_courses: ["WEB"], allowed_classes: ["WEB22A", "WEB22B"] };
-  else if(uname === 'gv005' && pass === '123456') matchedUser = { username: "gv005", name: "ThS. Võ Thị M", email: "gv005@tvu.edu.vn", role: "teacher", id: "2005", allowed_courses: ["QLDA_CNTT"], allowed_classes: ["DA22TTD"] };
-  else if(uname === 'gv006' && pass === '123456') matchedUser = { username: "gv006", name: "ThS. Nguyễn Văn G", email: "gv006@tvu.edu.vn", role: "teacher", id: "2006", allowed_courses: ["220245"], allowed_classes: ["12526"] };
-  else if(uname === 'crawler' && pass === '123456') matchedUser = { username: "crawler", name: "RAG Test Crawler", email: "crawler-test@tvu.edu.vn", role: "crawler", id: "8001", allowed_courses: ["QLDA_CNTT", "SOA", "DBS", "WEB", "220245"], allowed_classes: [] };
-  else if(uname === 'admin' && pass === '123456') matchedUser = { name: "Quản trị viên", email: "admin@tvu.edu.vn", role: "admin", id: "9001" };
+  try {
+    const loginRes = await fetch(`${MAS_API}/auth/login?username=${encodeURIComponent(uname)}&password=${encodeURIComponent(pass)}`);
+    const data = await loginRes.json();
+    if(data.success) {
+      matchedUser = {
+        username: data.username,
+        name: data.name,
+        email: data.email,
+        role: data.role,
+        id: data.user_id,
+        allowed_courses: data.courses,
+        allowed_classes: (data.classes || []).map(c => typeof c === 'string' ? c : c.class_id || c.name || ""),
+        student_id: data.role === 'student' ? data.user_id : null
+      };
+    } else {
+      alertEl.textContent = data.message || 'Sai tên đăng nhập hoặc mật khẩu.';
+      alertEl.classList.remove('hidden');
+      return;
+    }
+  } catch (err) {
+    console.error("Login API failed", err);
+    // Fallback for admin and crawler
+    if(uname === 'crawler' && pass === '123456') matchedUser = { username: "crawler", name: "RAG Test Crawler", email: "crawler-test@tvu.edu.vn", role: "crawler", id: "8001", allowed_courses: ["QLDA_CNTT", "SOA", "DBS", "WEB", "220245"], allowed_classes: [] };
+    else if(uname === 'admin' && pass === '123456') matchedUser = { name: "Quản trị viên", email: "admin@tvu.edu.vn", role: "admin", id: "9001" };
+  }
   
   if(!matchedUser) {
     alertEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu.';
@@ -3319,7 +3277,7 @@ function getRoleText(role) {
 
 function hydrateSessionUser(user) {
   if(!user || user.role !== 'student') return user;
-  const refreshed = dbMock.students[user.student_id] || dbMock.students[1001];
+  const refreshed = currentUser;
   return {
     ...user,
     ...refreshed,
@@ -3353,10 +3311,18 @@ function switchPage(pageId, src = null) {
   }
   
   
-  // Make sure chatbot is shown when switching pages
+  // Make sure chatbot is shown when switching pages ONLY for students
   const premiumWidget = document.getElementById('novaPremiumWidget');
+  const botWrapper = document.getElementById('novaMascotWrapper');
+  const studentBot = document.getElementById('studentPortalBot');
   if(premiumWidget) {
-    premiumWidget.style.display = 'flex';
+    premiumWidget.style.display = currentUser.role === 'student' ? 'flex' : 'none';
+  }
+  if(botWrapper) {
+    botWrapper.style.display = (currentUser.role === 'student' && localStorage.getItem('novaBotHidden') !== 'true') ? 'flex' : 'none';
+  }
+  if(studentBot) {
+    studentBot.style.display = currentUser.role === 'student' ? 'block' : 'none';
   }
   
 // Sidebar styling
@@ -3419,9 +3385,11 @@ function switchPage(pageId, src = null) {
           void smokeEl.offsetWidth; 
           smokeEl.classList.add('explode');
           
-          setTimeout(() => {
+           setTimeout(() => {
              portalBot.style.opacity = '0';
              portalBot.style.display = 'none';
+             const pw = document.getElementById('novaPremiumWidget');
+             if (pw) pw.style.opacity = '0';
              largeBotContainer.style.transition = 'opacity 0.5s ease';
              largeBotContainer.style.opacity = '1';
              window.isBotMerging = false;
@@ -3430,6 +3398,8 @@ function switchPage(pageId, src = null) {
       });
       
     } else if (pageId !== 'alerts' && portalBot) {
+      const pw = document.getElementById('novaPremiumWidget');
+      if (pw) pw.style.opacity = '1';
       if(portalBot.style.display === 'none' || portalBot.style.opacity === '0') {
         window.isBotMerging = true;
         
@@ -3495,7 +3465,7 @@ function switchPage(pageId, src = null) {
 
 function showDashboard() {
   const mascot = document.getElementById("novaMascotWrapper");
-  if (mascot) mascot.style.display = "flex";
+  if (mascot) mascot.style.display = currentRole === 'student' ? "flex" : "none";
 
   const dashboardId = `dashboard-${currentRole}`;
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
@@ -3528,7 +3498,7 @@ function showDashboard() {
 // ═════════════════════════════════════════════════════════════
 async function loadStudentDashboardData() {
   const sid = currentUser.student_id || 1001;
-  let sObj = dbMock.students[sid];
+  let sObj = currentUser;
   
   if(isApiOnline) {
     try {
@@ -3600,7 +3570,7 @@ async function loadStudentDashboardData() {
   }
   
   // Render recent grades
-  const grades = dbMock.grades[sid] || [];
+  const grades = [];
   const tbody = document.getElementById('studentGradesTable');
   if(tbody) {
     tbody.innerHTML = '';
@@ -3773,7 +3743,7 @@ async function triggerQuizGeneration() {
   
   const sid = getActiveMoodleStudentId();
   const legacySid = currentUser?.student_id || 1001;
-  const sObj = dbMock.students[legacySid] || dbMock.students[1001];
+  const sObj = currentUser;
   
   const genBtn = document.querySelector('.quiz-setup-panel .btn-accent');
   genBtn.disabled = true;
@@ -3936,14 +3906,13 @@ function renderQuizQuestion() {
   document.getElementById('quiz-progress-text').textContent = `Câu hỏi ${quizCurrentIndex + 1} / ${quizQuestions.length}`;
   
   // Metadata & Difficulty Reason
-  document.getElementById('quiz-question-reason').textContent = `✨ AI Adaptivity: ${q.difficulty_reason}`;
+  // document.getElementById('quiz-question-reason').textContent = `✨ AI Adaptivity: ${q.difficulty_reason}`;
   
   const metaContainer = document.getElementById('quiz-question-meta');
   metaContainer.innerHTML = `
     <span class="badge badge-info">${q.skill_id}</span>
     <span class="badge badge-warning">${q.bloom_level}</span>
     <span class="badge badge-success">${q.difficulty}</span>
-    <span class="badge badge-primary">${q.source_label}</span>
     ${q.source_id ? `<span class="badge badge-info">${q.source_id}</span>` : ''}
     ${q.grounding_score ? `<span class="badge badge-success">Grounded ${Math.round(q.grounding_score * 100)}%</span>` : ''}
   `;
@@ -3988,7 +3957,7 @@ function jumpToQuizQuestion(idx) {
   renderQuizQuestion();
 }
 
-function finishQuizTaking() {
+async function finishQuizTaking() {
   clearInterval(quizTimerInterval);
   document.getElementById('quiz-taking-student').style.display = 'none';
   document.getElementById('quiz-results-student').style.display = 'block';
@@ -4065,14 +4034,38 @@ function finishQuizTaking() {
   localStorage.setItem('tvu_session', JSON.stringify(currentUser));
   
   // Append new grade to grades mock
-  dbMock.grades[currentUser.student_id].unshift({
-    subject: `Quiz AI: ${quizQuestions[0].question.split('về ')[1]?.split('.')[0] || 'Kiến thức thích ứng'}`,
-    grade: `${correctCount} / ${quizQuestions.length}`,
-    date: new Date().toLocaleDateString('vi-VN')
-  });
+  // dbMock.grades[currentUser.student_id].unshift({
+//   //   subject: `Quiz AI: ${quizQuestions[0].question.split('về ')[1]?.split('.')[0] || 'Kiến thức thích ứng'}`,
+//   //   grade: `${correctCount} / ${quizQuestions.length}`,
+//   //   date: new Date().toLocaleDateString('vi-VN')
+//   // });
 
   // Update BKT radar chart with new mastery
   try { drawBktRadarChart(currentUser.skill_mastery); } catch(e) { console.warn('Radar draw failed', e); }
+
+  // Send quiz results to backend to update Recommendations
+  const answersPayload = quizQuestions.map(q => ({
+    question_id: q.id,
+    question_text: q.question,
+    clo_id: q.skill_id,
+    is_correct: (quizAnswers[q.id] === q.correct_answer),
+    selected_answer: quizAnswers[q.id] || '',
+    correct_answer: q.correct_answer
+  }));
+  try {
+    await fetch(`${MAS_API}/moodle/students/${currentUser.student_id}/quiz-attempts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        course_id: getActiveStudentCourse(),
+        title: "Quiz thích ứng",
+        answers: answersPayload
+      })
+    });
+    console.log("Đã đồng bộ kết quả quiz lên MAS_API");
+  } catch(e) {
+    console.error("Lỗi đồng bộ kết quả quiz lên server:", e);
+  }
 }
 
 function backToQuizSetup() {
@@ -4101,7 +4094,7 @@ function toggleSidebar() {
 // ═════════════════════════════════════════════════════════════
 async function loadPersonalizedPlan() {
   const sid = currentUser.student_id || 1001;
-  let steps = dbMock.plans[sid] || [];
+  let steps = [];
   
   if(isApiOnline) {
     try {
@@ -4225,7 +4218,7 @@ function updateStudentProfileFromCourseFallback(courseId, student) {
 async function loadStudentBktData(options = {}) {
   const sid = getActiveMoodleStudentId();
   const legacySid = currentUser?.student_id || 1001;
-  const sObj = dbMock.students[legacySid] || dbMock.students[1001];
+  const sObj = currentUser;
   const preserveSelection = Boolean(options?.preserveSelection || studentProgressCourseInitialized);
   const courseId = populateStudentProgressCourseSelect(preserveSelection);
   const fallbackProfile = STUDENT_PROGRESS_COURSES[courseId] || STUDENT_PROGRESS_COURSES.SOA;
@@ -4239,24 +4232,37 @@ async function loadStudentBktData(options = {}) {
     if(!res.ok) throw new Error(`BKT API ${res.status}`);
     const data = await res.json();
     const mastery = {};
-    (data.radar || []).forEach(item => {
-      mastery[item.clo_id] = Number(item.student_percent || 0) / 100;
+    const classMasteryMap = {};
+    const radarData = data.students && data.students[0] && data.students[0].radar ? data.students[0].radar : data.radar || [];
+    radarData.forEach(item => {
+      mastery[item.clo_id || item.skill_id] = Number(item.student_percent || 0) / 100;
+      if (item.class_percent !== undefined) {
+         classMasteryMap[item.clo_id || item.skill_id] = Number(item.class_percent) / 100;
+      }
     });
-    drawBktRadarChart(mastery);
+    if (data.radar) {
+      data.radar.forEach(r => { classMasteryMap[r.clo_id || r.skill_id] = Number(r.class_percent || 0) / 100; });
+    }
+    drawBktRadarChart(mastery, classMasteryMap);
     updateStudentProfileFromBkt(data, sObj);
   } catch(e) {
     console.warn('BKT Moodle data unavailable, using local fallback', e);
-    drawBktRadarChart(fallbackProfile.mastery);
+    const mockClassMap = {};
+    Object.keys(fallbackProfile.mastery || {}).forEach(skill => {
+      const hash = skill.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      mockClassMap[skill] = 0.55 + (hash % 30) / 100;
+    });
+    drawBktRadarChart(fallbackProfile.mastery, mockClassMap);
   }
 }
 
-function drawBktRadarChart(mastery) {
+function drawBktRadarChart(mastery, classMasteryMap) {
   latestStudentBktMastery = { ...mastery };
   const rows = Object.keys(mastery).map((key, index) => ({
     skill_id: key,
     skill_name: key,
     mastery: mastery[key],
-    class_mastery: null
+    class_mastery: classMasteryMap ? classMasteryMap[key] : null
   }));
   renderStudentPortalRadar(rows, 'bktRadarCanvas');
   
@@ -4358,7 +4364,7 @@ function renderRankingSignals(item) {
 }
 
 function getFallbackRecommendationsForCourse(courseId) {
-  if(courseId === 'SOA') return dbMock.recommendations[currentUser?.student_id || 1001] || [];
+  if(courseId === 'SOA') return [];
   const profile = STUDENT_PROGRESS_COURSES[courseId] || STUDENT_PROGRESS_COURSES.SOA;
   const weakest = Object.entries(profile.mastery).sort((a, b) => a[1] - b[1])[0];
   const specs = {
@@ -4385,14 +4391,13 @@ function getFallbackRecommendationsForCourse(courseId) {
 
   const videoRec = {
     item_id: `video_${courseId}_${weakest[0]}`,
-    doc_id: '',
+    doc_id: spec.doc_id || '',
     title: `[Video AI] Ôn tập nhanh ${weakest[0]} - ${profile.name}`,
     item_type: 'video',
     bloom_level: 'understand',
     reason: 'Video AI tóm tắt kiến thức cốt lõi được tự động tạo sẵn để hỗ trợ trực quan.',
     rank: 2,
     skill_id: weakest[0],
-    local_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
     score: 0.85,
     source: 'AI Video Generator',
     related_clos: [weakest[0]],
@@ -4405,7 +4410,7 @@ function getFallbackRecommendationsForCourse(courseId) {
 }
 
 function getCourseTargetSkills(courseId) {
-  const course = Object.values(dbMock.courses).find(c => c.code === String(courseId).toUpperCase());
+  const course = null;
   return course?.target_skills || Object.keys((STUDENT_PROGRESS_COURSES[courseId] || {}).mastery || {});
 }
 
@@ -4413,6 +4418,27 @@ function normalizeCourseMatchCode(value) {
   const code = String(value || '').trim().toUpperCase();
   if(code === 'QLDA' || code === 'QLDA-CNTT') return 'QLDA_CNTT';
   return code;
+}
+
+function formatRecommendationTitle(title) {
+  if (!title) return 'Tài liệu ôn tập';
+  let str = String(title);
+  // Remove prefix DOC_COURSE_TIMESTAMP_
+  str = str.replace(/^DOC_[A-Z0-9_]+_\d+_/i, '');
+  str = str.replace(/^DOC_/i, '');
+  // Remove file extensions
+  str = str.replace(/\.(pdf|pptx?|docx?|html?|txt|md|csv|json)$/i, '');
+  // Replace underscores and dashes with spaces
+  str = str.replace(/[_-]+/g, ' ');
+  // Replace some common English prefixes
+  str = str.replace(/\bcurated\b/i, 'Tổng hợp');
+  str = str.replace(/\bTaiLieu\b/i, 'Tài Liệu');
+  // Trim spaces
+  str = str.trim();
+  if (str.length > 0) {
+    str = str.charAt(0).toUpperCase() + str.slice(1);
+  }
+  return str;
 }
 
 function inferCourseFromRecommendation(item) {
@@ -4530,11 +4556,17 @@ async function loadStudentRecommendationsList(courseId = 'SOA') {
 
   if(ragItems.length) {
     items = mergeRecommendationItems([...ragItems, ...items], fallbackItems, 10);
-    const videoCount = items.filter(item => String(item.item_type || '').toLowerCase() === 'video').length;
-    explanation = `<strong>Học liệu đã kiểm tra chất lượng:</strong> hệ thống kết hợp ${ragItems.length} tài liệu giáo viên/RAG đủ nội dung với học liệu thích ứng cho ${escapeHtml(profile.name)}. Đã loại file test, file mẫu và tài liệu chỉ có một đoạn nguồn.${videoCount ? ` Danh sách hiện có ${videoCount} đề xuất video.` : ''}`;
   }
 
   items = items.filter(item => isRecommendationAllowedForCourse(item, courseId));
+
+  // Re-rank after insertion
+  items.forEach((item, index) => item.rank = index + 1);
+
+  const videoCount = items.filter(item => String(item.item_type || '').toLowerCase() === 'video').length;
+  if(ragItems.length) {
+    explanation = `<strong>Học liệu đã kiểm tra chất lượng:</strong> hệ thống kết hợp ${ragItems.length} tài liệu giáo viên/RAG đủ nội dung với học liệu thích ứng cho ${escapeHtml(profile.name)}. Đã loại file test, file mẫu và tài liệu chỉ có một đoạn nguồn.${videoCount ? ` Danh sách hiện có ${videoCount} đề xuất video.` : ''}`;
+  }
   
   const container = document.getElementById('studentRecommendationsList');
   container.innerHTML = '';
@@ -4562,13 +4594,13 @@ async function loadStudentRecommendationsList(courseId = 'SOA') {
         <div style="flex:1;min-width:0;display:grid;gap:10px;">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
             <div>
-              <div style="font-size:14px;font-weight:800;color:var(--text-primary);line-height:1.35;">#${r.rank || ''} ${escapeHtml(r.title)}</div>
+              <div style="font-size:14px;font-weight:800;color:var(--text-primary);line-height:1.35;">#${r.rank || ''} ${escapeHtml(formatRecommendationTitle(r.title))}</div>
               <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Nguồn: ${escapeHtml(r.source || 'recommendation_agent')} - Kỹ năng/CLO: ${escapeHtml(r.skill_id || '')}</div>
             </div>
             <div style="font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap;">Score ${score}</div>
           </div>
           <div style="display:grid;gap:6px;">${renderRankingSignals(r)}</div>
-          <div style="font-size:11.5px;color:var(--accent);font-weight:700;">Bloom Level: ${escapeHtml(r.bloom_level)} - Khớp ${(r.matched_questions || []).length} câu sai gần nhất</div>
+          <div style="font-size:11.5px;color:var(--accent);font-weight:700;">Bloom Level: ${escapeHtml(r.bloom_level)}${(r.matched_questions && r.matched_questions.length > 0) ? ` - Khớp ${r.matched_questions.length} câu sai gần nhất` : ''}</div>
         </div>
         <div>
           <button class="btn btn-accent btn-sm" onclick="event.stopPropagation(); openRecommendationResource('${escapeHtml(r.item_id)}')">${actionLabel}</button>
@@ -4765,6 +4797,12 @@ async function openRagRecommendationResource(item, docId) {
       // VIDEO: phát ngay, không hiện nút tạo video
       mainViewer = `<video src="${escapeHtml(publicUrl)}" controls autoplay
           style="width:100%;max-height:65vh;border-radius:12px;background:#000;"></video>`;
+    } else if (isVideo && !publicUrl && docId) {
+      mainViewer = `<div style="text-align:center;padding:50px 20px;border:1px dashed var(--border);border-radius:12px;background:var(--surface);">
+          <h3 style="margin-bottom:12px;font-size:16px;">Đang khởi tạo Video AI tự động...</h3>
+          <p style="color:var(--text-muted);margin-bottom:20px;font-size:13px;">Hệ thống AI đang phân tích tài liệu để tự động dựng video bài giảng.</p>
+          <div class="loader-spinner" style="margin: 0 auto;"></div>
+       </div>`;
     } else if (isSlide && publicUrl) {
       // SLIDE: nhúng iframe (PowerPoint Online hoặc PDF)
       const slideEmbed = /\.(pptx?|ppt)$/i.test(publicUrl)
@@ -4870,6 +4908,13 @@ async function openRagRecommendationResource(item, docId) {
       publicUrl,
       viewer
     );
+    
+    // Auto-trigger video generation if it's an ungenerated video recommendation
+    if (isVideo && !publicUrl && docId) {
+      setTimeout(() => {
+        generateRagVideo(docId, item.title || doc.filename || 'Bài giảng', typeLabel);
+      }, 500);
+    }
   } catch(e) {
     showLearningResourceModal(item, '', `
       <div style="padding:24px;">
@@ -5326,12 +5371,6 @@ async function sendChatMessage() {
     if(res.ok) {
       apiPayload = await res.json();
       answer = apiPayload.reply || buildAgentAwareFallbackReply(txt);
-      if(Array.isArray(apiPayload.sources) && apiPayload.sources.length) {
-        answer += '\n\nNguồn đã dùng:';
-        apiPayload.sources.slice(0, 3).forEach((src, idx) => {
-          answer += `\n${idx + 1}. ${src.title || src.source_type}`;
-        });
-      }
     } else {
       throw new Error(`AI chat API lỗi ${res.status}`);
     }
@@ -5345,7 +5384,10 @@ async function sendChatMessage() {
   
   const botBubble = document.createElement('div');
   botBubble.className = 'chat-bubble bot';
-  botBubble.innerHTML = escapeHtml(answer).replace(/\n/g, '<br/>');
+  let htmlAnswer = escapeHtml(answer).replace(/\n/g, '<br/>');
+  // Parse basic markdown links [text](url)
+  htmlAnswer = htmlAnswer.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--primary);text-decoration:underline;">$1</a>');
+  botBubble.innerHTML = htmlAnswer;
   container.appendChild(botBubble);
 
   // Handle proactive hint from API response
@@ -6051,7 +6093,7 @@ function renderTeacherStudentRadar(rows) {
     return `<circle cx="${x}" cy="${y}" r="4" fill="#0052a3" stroke="#fff" stroke-width="2"/>`;
   }).join('');
   el.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" style="width:100%;max-width:520px;height:auto;display:block;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" style="width:100%;max-width:520px;height:auto;display:block;">
       ${rings}
       ${axis}
       <polygon points="${polygon(classAvg)}" fill="rgba(14,165,233,.08)" stroke="#0ea5e9" stroke-width="2"/>
@@ -6071,12 +6113,12 @@ function loadTeacherContentManagement() {
   const courseSel = document.getElementById('teacherDocCourseSelect');
   courseSel.innerHTML = '';
   const allowedCourses = new Set(currentUser?.allowed_courses || []);
-  const courses = Object.values(dbMock.courses).filter(c => currentRole === 'admin' || !allowedCourses.size || allowedCourses.has(c.code));
+  const courses = [];
   courses.forEach(c => {
     courseSel.innerHTML += `<option value="${c.code}">${c.code} • ${c.name}</option>`;
   });
   if (!courseSel.options.length) {
-    Object.values(dbMock.courses).forEach(c => {
+    [].forEach(c => {
       courseSel.innerHTML += `<option value="${c.code}">${c.code} • ${c.name}</option>`;
     });
   }
@@ -6085,7 +6127,7 @@ function loadTeacherContentManagement() {
     selectedCourse = (courseSel.value || 'SOA').toLowerCase();
     updateTeacherSkillOptions(courseSel.value || 'SOA');
     const urlSubjectInput = document.getElementById('teacherUrlSubjectInput');
-    const course = Object.values(dbMock.courses).find(item => item.code === String(courseSel.value || '').toUpperCase());
+    const course = null;
     if (urlSubjectInput) urlSubjectInput.value = course?.code || (courseSel.value || 'SOA').toUpperCase();
     refreshTeacherContentLibrary();
   };
@@ -6107,7 +6149,7 @@ function loadTeacherContentManagement() {
 function updateTeacherSkillOptions(courseCode) {
   const docSelect = document.getElementById('teacherDocSkillSelect');
   const urlSelect = document.getElementById('teacherUrlSkillSelect');
-  const course = Object.values(dbMock.courses).find(item => item.code === String(courseCode).toUpperCase());
+  const course = null;
   const names = {
     CLO1: 'Lập kế hoạch dự án', CLO2: 'Quản lý phạm vi và rủi ro', CLO3: 'Ước lượng thời gian và chi phí', CLO4: 'Theo dõi tiến độ',
     soa_LO1: 'Service Basics', soa_LO2: 'REST API', soa_LO3: 'SOAP Services', soa_LO4: 'Microservices',
@@ -6193,7 +6235,7 @@ async function refreshTeacherContentLibrary() {
   }
 
   if (!docs.length) {
-    docs = dbMock.docs.filter(doc => !doc.course_code || String(doc.course_code).toUpperCase() === normalizedCourse);
+    docs = [];
   }
 
   teacherContentCache.docs = docs.map(doc => ({
@@ -6249,7 +6291,7 @@ function renderTeacherDocsTable() {
 function renderTeacherUrlsTable() {
   const tbody = document.getElementById('teacherUrlsListTableBody');
   tbody.innerHTML = '';
-  dbMock.urls.forEach(url => {
+  [].forEach(url => {
     const isCrawled = url.status === 'crawled';
     const skillLabel = url.skill_id === '__auto__' ? 'AI tự phân tích' : url.skill_id;
     tbody.innerHTML += `
@@ -6328,7 +6370,7 @@ async function uploadDocAsTeacher() {
     }
     
     teacherContentCache.docs = [uploadedDoc, ...teacherContentCache.docs.filter(doc => (doc.doc_id || '') !== (uploadedDoc.doc_id || ''))];
-    dbMock.docs.unshift(uploadedDoc);
+    // dbMock.docs.unshift(uploadedDoc);
     
     const detectedClos = uploadedDoc?.clo_ids || uploadedDoc?.skill_ids || [];
     const detectedSkill = detectedClos.length
@@ -6388,15 +6430,15 @@ async function addUrlSourceAsTeacher() {
     }
     
     // Append to mock
-    dbMock.urls.push({
-      src_id: srcId,
-      title: title,
-      url: url,
-      skill_id: skill,
-      subject: subject,
-      status: "added",
-      added_at: new Date().toISOString()
-    });
+    // dbMock.urls.push({
+//       src_id: srcId,
+//       title: title,
+//       url: url,
+//       skill_id: skill,
+//       subject: subject,
+//       status: "added",
+//       added_at: new Date().toISOString()
+//     });
     
     alertEl.className = 'alert alert-success';
     alertEl.textContent = '✓ Lưu liên kết thành công! Hãy nhấn "Crawl" để tải dữ liệu.';
@@ -6422,7 +6464,7 @@ async function crawlUrlAsTeacher(srcId) {
     }
     
     // Update status in mock
-    const u = dbMock.urls.find(u => u.src_id === srcId);
+    const u = null;
     if(u) {
       u.status = 'crawled';
       if (crawlResult?.skill_id) u.skill_id = crawlResult.skill_id;
@@ -6439,13 +6481,13 @@ async function crawlUrlAsTeacher(srcId) {
 }
 
 function deleteDocAsTeacher(id) {
-  dbMock.docs = dbMock.docs.filter(d => d.doc_id !== id);
+  // dbMock.docs filter
   teacherContentCache.docs = teacherContentCache.docs.filter(d => (d.doc_id || d.id) !== id);
   renderTeacherDocsTable();
 }
 
 function deleteUrlAsTeacher(id) {
-  dbMock.urls = dbMock.urls.filter(u => u.src_id !== id);
+  // dbMock.urls filter
   renderTeacherUrlsTable();
 }
 
@@ -6456,28 +6498,28 @@ async function loadTeacherMonitoringGrid() {
   const tbody = document.getElementById('teacherAtRiskStudentsTableBody');
   tbody.innerHTML = '';
   
-  let list = Object.values(dbMock.students);
+  let list = [];
   if(isApiOnline) {
     try {
       const res = await fetch(`${MAS_API}/monitoring/dashboard`);
       if(res.ok) {
         const dash = await res.json();
         // sync from API
-        dash.high_risk_students.forEach(hrs => {
-          const m = dbMock.students[hrs.student_id];
-          if(m) {
-            m.risk_level = hrs.risk_level;
-            m.avg_grade = hrs.avg_grade;
-            m.no_submission_days = hrs.no_submission_days;
-          }
-        });
+        list = dash.high_risk_students.map(hrs => ({
+          student_id: hrs.student_id,
+          name: hrs.student_name || `Student ${hrs.student_id}`, 
+          avg_grade: hrs.avg_grade,
+          risk_score: hrs.risk_score || hrs.risk_score_predicted || Math.max(0, Math.round(100 - (hrs.avg_grade * 10))),
+          risk_level: hrs.risk_level,
+          at_risk_skills: hrs.at_risk_skills || []
+        }));
       }
     } catch(e) {}
   }
   
   list.forEach(s => {
     const riskClass = { HIGH: 'badge-danger', MEDIUM: 'badge-warning', LOW: 'badge-success' }[s.risk_level] || 'badge-success';
-    const atRisk = Object.entries(s.skill_mastery).filter(([k,v]) => v < 0.4).map(([k,v]) => k).join(', ');
+    const atRisk = s.at_risk_skills.join(', ');
     
     tbody.innerHTML += `
       <tr>
@@ -6522,7 +6564,7 @@ function renderTeacherInterventions() {
   const container = document.getElementById('teacherInterventionListContainer');
   container.innerHTML = '';
   
-  dbMock.interventions.forEach((int, i) => {
+  [].forEach((int, i) => {
     const badgeClass = int.urgency === 'HIGH' || int.urgency === 'CRITICAL' ? 'badge-danger' : 'badge-warning';
     container.innerHTML += `
       <div class="card" style="margin-bottom:12px; border-left: 4px solid ${int.urgency === 'CRITICAL' ? 'var(--danger)' : 'var(--warning)'};">
@@ -6550,20 +6592,20 @@ function renderTeacherInterventions() {
 }
 
 function approveInterventionAction(idx) {
-  const int = dbMock.interventions[idx];
+  const int = null;
   toast(`✓ Đã duyệt và gửi cảnh báo can thiệp đến ${int.student_name}!`, 'ok');
   
   // Add warning to student alert list simulation
-  dbMock.students[int.student_id].risk_level = 'LOW'; // Intervention active reduces risk
-  dbMock.interventions.splice(idx, 1);
+  // dbMock.students risk_level
+  // dbMock.interventions splice
   
   renderTeacherInterventions();
 }
 
 function editInterventionAction(idx) {
-  const steps = prompt("Chỉnh sửa các bước can thiệp (phân cách bằng dấu phẩy):", dbMock.interventions[idx].specific_steps.join(', '));
+  const steps = null;
   if(steps) {
-    dbMock.interventions[idx].specific_steps = steps.split(',').map(s => s.trim());
+    // specific steps update
     renderTeacherInterventions();
   }
 }
@@ -6573,7 +6615,7 @@ function renderTeacherRecommendationReview() {
   container.innerHTML = '';
   
   // Show active recommendation logs generated for student 1001
-  const recs = dbMock.recommendations[1001] || [];
+  const recs = [];
   if(recs.length === 0) {
     container.innerHTML = '<div class="empty text-muted">Không còn danh sách gợi ý chờ duyệt.</div>';
     return;
@@ -6607,15 +6649,15 @@ function approveSingleRecommendation(idx) {
 }
 
 function rejectSingleRecommendation(idx) {
-  dbMock.recommendations[1001].splice(idx, 1);
+  // recommendations splice
   renderTeacherRecommendationReview();
   toast('✗ Gợi ý đã bị từ chối và loại bỏ.', 'warn');
 }
 
 function editRecommendationReason(idx) {
-  const reason = prompt("Chỉnh sửa lý do đề xuất sư phạm:", dbMock.recommendations[1001][idx].reason);
+  const reason = null;
   if(reason) {
-    dbMock.recommendations[1001][idx].reason = reason;
+    // recommendations update
     renderTeacherRecommendationReview();
   }
 }
@@ -6626,10 +6668,10 @@ function editRecommendationReason(idx) {
 let adminResourceLogs = Array.from({length: 20}, () => 10 + Math.random()*20);
 
 function loadAdminDashboardData() {
-  const teacherNames = new Set(Object.values(dbMock.courses).map(c => c.teacher).filter(Boolean));
-  const studentsCount = Object.keys(dbMock.students).length;
+  const teacherNames = new Set();
+  const studentsCount = 0;
   const teachersCount = teacherNames.size || 1;
-  const coursesCount = Object.values(dbMock.courses).length;
+  const coursesCount = 0;
 
   const studentsEl = document.getElementById('adminStatStudents');
   const teachersEl = document.getElementById('adminStatTeachers');
@@ -6701,7 +6743,7 @@ function loadAdminAccountsGrid() {
   tbody.innerHTML = '';
   
   // Render students
-  Object.values(dbMock.students).forEach(s => {
+  [].forEach(s => {
     tbody.innerHTML += `
       <tr>
         <td><strong>sv_${s.student_id}</strong></td>
@@ -6746,18 +6788,18 @@ function addUserAccountAsAdmin() {
   }
   
   if(role === 'student') {
-    const newId = 1000 + Object.keys(dbMock.students).length + 1;
-    dbMock.students[newId] = {
-      student_id: newId,
-      name: name,
-      email: email,
-      skill_mastery: { "soa_LO1": 0.5, "soa_LO2": 0.5, "soa_LO3": 0.5, "soa_LO4": 0.5 },
-      avg_grade: 5.0,
-      total_submissions: 0,
-      no_submission_days: 0,
-      risk_level: "LOW",
-      risk_score: 0.15
-    };
+    const newId = Date.now();
+    // dbMock.students[newId] = {
+//       student_id: newId,
+//       name: name,
+//       email: email,
+//       skill_mastery: { "soa_LO1": 0.5, "soa_LO2": 0.5, "soa_LO3": 0.5, "soa_LO4": 0.5 },
+//       avg_grade: 5.0,
+//       total_submissions: 0,
+//       no_submission_days: 0,
+//       risk_level: "LOW",
+//       risk_score: 0.15
+//     };
   }
   
   toast(`✓ Thêm tài khoản [${username}] thành công!`, 'ok');
@@ -6772,7 +6814,7 @@ function deleteUserAsAdmin(username) {
   const parts = username.split('_');
   if(parts[0] === 'sv') {
     const id = parseInt(parts[1]);
-    delete dbMock.students[id];
+    // delete dbMock.students[id];
     loadAdminAccountsGrid();
     toast('✓ Đã xóa tài khoản sinh viên thành công!', 'ok');
   }
@@ -6801,21 +6843,21 @@ function runDataAugmentationAsAdmin() {
     // Inject 5 more simulated students
     for(let i=1; i<=15; i++) {
       const mockId = 1005 + i;
-      dbMock.students[mockId] = {
-        student_id: mockId,
-        name: `Học sinh giả lập ${i}`,
-        email: `sim.${mockId}@tvu.edu.vn`,
-        skill_mastery: { "soa_LO1": Math.random(), "soa_LO2": Math.random(), "soa_LO3": Math.random(), "soa_LO4": Math.random() },
-        avg_grade: 4.0 + Math.random()*5,
-        total_submissions: Math.floor(Math.random()*12),
-        no_submission_days: Math.floor(Math.random()*6),
-        risk_level: Math.random() > 0.6 ? "MEDIUM" : "LOW",
-        risk_score: parseFloat(Math.random().toFixed(2))
-      };
+      // dbMock.students[mockId] = {
+//         student_id: mockId,
+//         name: `Học sinh giả lập ${i}`,
+//         email: `sim.${mockId}@tvu.edu.vn`,
+//         skill_mastery: { "soa_LO1": Math.random(), "soa_LO2": Math.random(), "soa_LO3": Math.random(), "soa_LO4": Math.random() },
+//         avg_grade: 4.0 + Math.random()*5,
+//         total_submissions: Math.floor(Math.random()*12),
+//         no_submission_days: Math.floor(Math.random()*6),
+//         risk_level: Math.random() > 0.6 ? "MEDIUM" : "LOW",
+//         risk_score: parseFloat(Math.random().toFixed(2))
+//       };
     }
     
     // Update stats
-    document.getElementById('stat-students').textContent = Object.keys(dbMock.students).length;
+    document.getElementById('stat-students').textContent = 0;
     
     toast('✓ Data Augmentation hoàn tất! Đã sinh 15 học viên mẫu cực nhanh!', 'ok');
   }, 1800);
@@ -6898,6 +6940,47 @@ function toast(msg, type='ok') {
   if(!container) {
     const wrap = document.createElement('div');
     wrap.id = 'toast-wrap';
+    
+    // Add CSS for toast-wrap to prevent layout shift
+    const style = document.createElement('style');
+    style.innerHTML = `
+      #toast-wrap {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+      }
+      .toast {
+        background: white;
+        color: #333;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        pointer-events: auto;
+        border-left: 4px solid #0b84ff;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: toastIn 0.3s forwards;
+      }
+      .toast.ok { border-left-color: #28a745; }
+      .toast.err { border-left-color: #dc3545; }
+      .toast.inf { border-left-color: #17a2b8; }
+      @keyframes toastIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes toastOut {
+        to { opacity: 0; transform: translateY(-20px); }
+      }
+    `;
+    document.head.appendChild(style);
     document.body.appendChild(wrap);
   }
   
@@ -7004,8 +7087,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let isRoamingPaused = false;
   function startRoaming() {
-    if(!portalBot.classList.contains('is-collapsed')) return;
+    if(!portalBot.classList.contains('is-collapsed') || isRoamingPaused) return;
     
     portalBot.style.transition = 'left 4s cubic-bezier(0.4, 0, 0.2, 1), top 4s cubic-bezier(0.4, 0, 0.2, 1)';
     portalBot.style.background = 'transparent';
@@ -7111,7 +7195,88 @@ document.addEventListener('DOMContentLoaded', () => {
   if(appContainer) {
     observer.observe(appContainer, {attributes: true, attributeFilter: ['style']});
   }
+
+  function toggleRoamingPause(e) {
+    if(e) e.preventDefault();
+    if(!portalBot.classList.contains('is-collapsed') || window.isBotMerging) return;
+    
+    isRoamingPaused = !isRoamingPaused;
+    const callout = portalBot.querySelector('.nova-callout');
+    
+    if (isRoamingPaused) {
+      clearInterval(roamInterval);
+      roamInterval = null;
+      portalBot.style.transition = 'none';
+      if (callout) {
+        callout.innerText = "Đã dừng (Click để tiếp tục)";
+        callout.style.opacity = 1;
+        setTimeout(() => { callout.style.opacity = ''; callout.innerText = "Chào bạn! Hỏi NOVA nhé ✦"; }, 2000);
+      }
+    } else {
+      startRoaming();
+      if (callout) {
+        callout.innerText = "Tiếp tục di chuyển";
+        callout.style.opacity = 1;
+        setTimeout(() => { callout.style.opacity = ''; callout.innerText = "Chào bạn! Hỏi NOVA nhé ✦"; }, 2000);
+      }
+    }
+  }
+
+  portalBot.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const menu = document.getElementById('novaContextMenu');
+    if (menu) {
+      menu.style.display = 'block';
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+    }
+  });
+  portalBot.addEventListener('click', toggleRoamingPause);
+  
+  // Hide context menu on outside click
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('novaContextMenu');
+    if (menu && e.target !== portalBot && !portalBot.contains(e.target)) {
+      menu.style.display = 'none';
+    }
+  });
 });
+
+function hideNovaBot() {
+  const bot = document.getElementById('novaMascotWrapper');
+  const widget = document.getElementById('novaPremiumWidget');
+  const oldBot = document.getElementById('studentPortalBot');
+  const menu = document.getElementById('novaContextMenu');
+  if (bot) {
+    bot.style.display = 'none';
+    bot.style.boxShadow = 'none';
+  }
+  if (widget) {
+    widget.style.display = 'none';
+    widget.style.boxShadow = 'none';
+  }
+  if (oldBot) oldBot.style.display = 'none';
+  if (menu) menu.style.display = 'none';
+  
+  localStorage.setItem('novaBotHidden', 'true');
+  const btn = document.getElementById('btnShowNova');
+  if (btn) btn.style.display = 'inline-block';
+  
+  if (typeof stopNovaRoaming === 'function') stopNovaRoaming();
+  if (typeof stopRoaming === 'function') stopRoaming();
+}
+
+function showNovaBot() {
+  localStorage.removeItem('novaBotHidden');
+  const bot = document.getElementById('novaMascotWrapper');
+  if (bot) {
+    bot.style.display = 'flex';
+    bot.style.opacity = '1';
+    bot.style.transform = 'scale(1)';
+  }
+  const btn = document.getElementById('btnShowNova');
+  if (btn) btn.style.display = 'none';
+}
 </script>
 
 <style>
@@ -7330,11 +7495,34 @@ document.addEventListener('DOMContentLoaded', () => {
   display: none;
   pointer-events: auto;
   position: relative;
-  width: 110px;
-  height: 135px;
+  width: 320px;
+  height: 386px;
   cursor: pointer;
-  filter: drop-shadow(0 14px 14px rgba(6,34,54,.16));
   transition: transform .2s ease, filter .2s ease;
+}
+.nova-context-menu {
+  position: fixed;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 8px 0;
+  z-index: 1000000;
+  min-width: 180px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #333;
+}
+.nova-context-item {
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.nova-context-item:hover {
+  background: #f0f4f8;
+  color: #007bff;
 }
 #novaMascotWrapper:hover { transform: translateY(-5px); filter: drop-shadow(0 18px 18px rgba(0,190,220,.25)); }
 #novaMascotWrapper.is-merging {
@@ -7380,7 +7568,10 @@ document.addEventListener('DOMContentLoaded', () => {
 #novaPremiumWidget.nova-open .nova-callout { display: none; }
 @media (max-width: 720px) {
   #novaPremiumWidget { right: 10px; bottom: 10px; gap: 4px; }
-  #novaChatPanel {
+  #novaMascotWrapper {
+    width: 240px;
+    height: 290px;
+  }
     position: fixed;
     left: 10px;
     right: 10px;
@@ -7389,7 +7580,7 @@ document.addEventListener('DOMContentLoaded', () => {
     margin: 0;
   }
   .nova-chat-body { height: min(380px, calc(100vh - 250px)); }
-  #novaMascotWrapper { width: 90px; height: 110px; display: none; }
+  #novaMascotWrapper { width: 160px; height: 195px; display: none; }
   .nova-callout { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -7435,11 +7626,22 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="nova-callout">Chào bạn! Hỏi NOVA nhé ✦</div>
     <div id="nova3DContainerMascot" style="width: 100%; height: 100%; z-index: 10;"></div>
   </div>
+  
+  <!-- Context Menu for Mascot -->
+  <div id="novaContextMenu" class="nova-context-menu" style="display: none;">
+    <div class="nova-context-item" onclick="hideNovaBot()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+      Ẩn bot (Tắt hoạt động)
+    </div>
+  </div>
 
 </div>
 
-
 <script>
+function openNovaChatWithMessage(message) {
+  if (!novaChatOpen) toggleNovaChat();
+  setTimeout(() => { sendNovaMsg(message); }, 300);
+}
 let novaChatOpen = false;
 let novaRoamInterval = null;
 
@@ -7463,34 +7665,48 @@ function toggleNovaChat() {
   }
 }
 
-function sendNovaMsg(text) {
+async function sendNovaMsg(text) {
   const input = document.getElementById('novaChatInput');
-  const msg = text || input.value.trim();
+  const msg = typeof text === 'string' ? text : (input ? input.value.trim() : '');
   if(!msg) return;
   
   const msgs = document.getElementById('novaChatMessages');
+  if (!msgs) return;
+  
   const userMessage = document.createElement('div');
   userMessage.className = 'nova-message user';
   userMessage.textContent = msg;
   msgs.appendChild(userMessage);
-  input.value = '';
+  if (input) input.value = '';
   msgs.scrollTop = msgs.scrollHeight;
   
-  setTimeout(() => {
-    const botMessage = document.createElement('div');
-    botMessage.className = 'nova-message bot';
-    botMessage.textContent = 'NOVA đang phân tích yêu cầu của bạn dựa trên hồ sơ BKT và tiến độ học tập...';
-    msgs.appendChild(botMessage);
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 650);
+  const botMessage = document.createElement('div');
+  botMessage.className = 'nova-message bot';
+  botMessage.textContent = 'NOVA đang phân tích yêu cầu của bạn dựa trên hồ sơ BKT và tiến độ học tập...';
+  msgs.appendChild(botMessage);
+  msgs.scrollTop = msgs.scrollHeight;
+  
+  try {
+    let reply = '';
+    if (typeof askAgentAwareChat === 'function') {
+      reply = await askAgentAwareChat(msg);
+    } else {
+      reply = 'Xin lỗi, hệ thống AI hiện chưa sẵn sàng.';
+    }
+    botMessage.innerHTML = (window.marked && typeof marked.parse === 'function') ? marked.parse(reply) : reply.replace(/\n/g, '<br>');
+  } catch (err) {
+    console.error(err);
+    botMessage.innerHTML = '<span style="color:var(--danger)">Lỗi kết nối AI. Vui lòng thử lại.</span>';
+  }
+  msgs.scrollTop = msgs.scrollHeight;
 }
 
 function getSafeNovaPosition() {
-  const mascotWidth = 130;
+  const mascotWidth = 320;
   const sidebarSafeZone = window.innerWidth > 900 ? 235 : 12;
   const minX = sidebarSafeZone;
   const maxX = Math.max(minX, window.innerWidth - mascotWidth - 18);
-  const baseY = Math.max(90, window.innerHeight - 178);
+  const baseY = Math.max(90, window.innerHeight - 300);
   return {
     x: minX + Math.random() * (maxX - minX),
     y: baseY + (Math.random() * 12 - 6)
@@ -7547,7 +7763,10 @@ function stopNovaRoaming() {
 
 // Let NOVA walk inside a safe lower lane after the interface is ready.
 document.addEventListener('DOMContentLoaded', () => {
-  
+  if(localStorage.getItem('novaBotHidden') === 'true') {
+    const btn = document.getElementById('btnShowNova');
+    if(btn) btn.style.display = 'inline-block';
+  }
   setTimeout(startNovaRoaming, 1200);
 });
 

@@ -1451,14 +1451,13 @@ function renderQuizQuestion() {
   document.getElementById('quiz-progress-text').textContent = `Câu hỏi ${quizCurrentIndex + 1} / ${quizQuestions.length}`;
   
   // Metadata & Difficulty Reason
-  document.getElementById('quiz-question-reason').textContent = `✨ AI Adaptivity: ${q.difficulty_reason}`;
+  // document.getElementById('quiz-question-reason').textContent = `✨ AI Adaptivity: ${q.difficulty_reason}`;
   
   const metaContainer = document.getElementById('quiz-question-meta');
   metaContainer.innerHTML = `
     <span class="badge badge-info">${q.skill_id}</span>
     <span class="badge badge-warning">${q.bloom_level}</span>
     <span class="badge badge-success">${q.difficulty}</span>
-    <span class="badge badge-primary">${q.source_label}</span>
     ${q.source_id ? `<span class="badge badge-info">${q.source_id}</span>` : ''}
     ${q.grounding_score ? `<span class="badge badge-success">Grounded ${Math.round(q.grounding_score * 100)}%</span>` : ''}
   `;
@@ -1503,7 +1502,7 @@ function jumpToQuizQuestion(idx) {
   renderQuizQuestion();
 }
 
-function finishQuizTaking() {
+async function finishQuizTaking() {
   clearInterval(quizTimerInterval);
   document.getElementById('quiz-taking-student').style.display = 'none';
   document.getElementById('quiz-results-student').style.display = 'block';
@@ -1588,6 +1587,30 @@ function finishQuizTaking() {
 
   // Update BKT radar chart with new mastery
   try { drawBktRadarChart(currentUser.skill_mastery); } catch(e) { console.warn('Radar draw failed', e); }
+
+  // Send quiz results to backend to update Recommendations
+  const answersPayload = quizQuestions.map(q => ({
+    question_id: q.id,
+    question_text: q.question,
+    clo_id: q.skill_id,
+    is_correct: (quizAnswers[q.id] === q.correct_answer),
+    selected_answer: quizAnswers[q.id] || '',
+    correct_answer: q.correct_answer
+  }));
+  try {
+    await fetch(`${MAS_API}/moodle/students/${currentUser.student_id}/quiz-attempts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        course_id: getActiveStudentCourse(),
+        title: "Quiz thích ứng",
+        answers: answersPayload
+      })
+    });
+    console.log("Đã đồng bộ kết quả quiz lên MAS_API");
+  } catch(e) {
+    console.error("Lỗi đồng bộ kết quả quiz lên server:", e);
+  }
 }
 
 function backToQuizSetup() {
@@ -2138,7 +2161,7 @@ async function loadStudentRecommendationsList(courseId = 'SOA') {
             <div style="font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap;">Score ${score}</div>
           </div>
           <div style="display:grid;gap:6px;">${renderRankingSignals(r)}</div>
-          <div style="font-size:11.5px;color:var(--accent);font-weight:700;">Bloom Level: ${escapeHtml(r.bloom_level)} - Khớp ${(r.matched_questions || []).length} câu sai gần nhất</div>
+          <div style="font-size:11.5px;color:var(--accent);font-weight:700;">Bloom Level: ${escapeHtml(r.bloom_level)}${(r.matched_questions && r.matched_questions.length > 0) ? ` - Khớp ${r.matched_questions.length} câu sai gần nhất` : ''}</div>
         </div>
         <div>
           <button class="btn btn-accent btn-sm" onclick="event.stopPropagation(); openRecommendationResource('${escapeHtml(r.item_id)}')">${actionLabel}</button>
@@ -2764,15 +2787,7 @@ async function askAgentAwareChat(question) {
   if(!res.ok) throw new Error(`AI chat API lỗi ${res.status}`);
   const payload = await res.json();
   let answer = payload.reply || buildAgentAwareFallbackReply(question);
-  if(Array.isArray(payload.sources) && payload.sources.length) {
-    answer += '\n\n<div class="chat-sources-box" style="margin-top: 10px; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 10px;">';
-    answer += '<strong style="color: var(--accent-light);"><i class="fas fa-book"></i> Học liệu / Nguồn tham khảo:</strong><ul style="margin-top: 5px; padding-left: 20px; list-style-type: disc;">';
-    payload.sources.slice(0, 3).forEach((src, idx) => {
-      let title = src.title || src.source_type || 'Tài liệu tham khảo';
-      answer += `<li style="margin-bottom: 5px;"><a href="#" onclick="alert('Mở tài liệu: ${title}')" style="color: var(--info-light); text-decoration: underline; font-weight: 500;">${title}</a></li>`;
-    });
-    answer += '</ul></div>';
-  }
+  // Nguồn đã dùng được loại bỏ khỏi giao diện UI theo yêu cầu
   return answer;
 }
 
@@ -2895,13 +2910,7 @@ async function sendChatMessage() {
     });
     if(res.ok) {
       apiPayload = await res.json();
-      answer = apiPayload.reply || buildAgentAwareFallbackReply(txt);
-      if(Array.isArray(apiPayload.sources) && apiPayload.sources.length) {
-        answer += '\n\nNguồn đã dùng:';
-        apiPayload.sources.slice(0, 3).forEach((src, idx) => {
-          answer += `\n${idx + 1}. ${src.title || src.source_type}`;
-        });
-      }
+      // Nguồn đã dùng UI removed
     } else {
       throw new Error(`AI chat API lỗi ${res.status}`);
     }
@@ -4707,26 +4716,40 @@ function toggleNovaChat() {
   }
 }
 
-function sendNovaMsg(text) {
+async function sendNovaMsg(text) {
   const input = document.getElementById('novaChatInput');
-  const msg = text || input.value.trim();
+  const msg = typeof text === 'string' ? text : (input ? input.value.trim() : '');
   if(!msg) return;
   
   const msgs = document.getElementById('novaChatMessages');
+  if (!msgs) return;
+  
   const userMessage = document.createElement('div');
   userMessage.className = 'nova-message user';
   userMessage.textContent = msg;
   msgs.appendChild(userMessage);
-  input.value = '';
+  if (input) input.value = '';
   msgs.scrollTop = msgs.scrollHeight;
   
-  setTimeout(() => {
-    const botMessage = document.createElement('div');
-    botMessage.className = 'nova-message bot';
-    botMessage.textContent = 'NOVA đang phân tích yêu cầu của bạn dựa trên hồ sơ BKT và tiến độ học tập...';
-    msgs.appendChild(botMessage);
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 650);
+  const botMessage = document.createElement('div');
+  botMessage.className = 'nova-message bot';
+  botMessage.textContent = 'NOVA đang phân tích yêu cầu của bạn dựa trên hồ sơ BKT và tiến độ học tập...';
+  msgs.appendChild(botMessage);
+  msgs.scrollTop = msgs.scrollHeight;
+  
+  try {
+    let reply = '';
+    if (typeof askAgentAwareChat === 'function') {
+      reply = await askAgentAwareChat(msg);
+    } else {
+      reply = 'Xin lỗi, hệ thống AI hiện chưa sẵn sàng.';
+    }
+    botMessage.innerHTML = (window.marked && typeof marked.parse === 'function') ? marked.parse(reply) : reply.replace(/\n/g, '<br>');
+  } catch (err) {
+    console.error(err);
+    botMessage.innerHTML = '<span style="color:var(--danger)">Lỗi kết nối AI. Vui lòng thử lại.</span>';
+  }
+  msgs.scrollTop = msgs.scrollHeight;
 }
 
 function getSafeNovaPosition() {
