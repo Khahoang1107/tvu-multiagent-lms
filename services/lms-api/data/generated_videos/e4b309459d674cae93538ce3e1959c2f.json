@@ -1,0 +1,127 @@
+{
+  "job_id": "e4b309459d674cae93538ce3e1959c2f",
+  "doc_id": "7daa3d7f",
+  "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: MULTI_CLO"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    },
+    {
+      "type": "content",
+      "title": "Khái niệm và đặc trưng của dự án",
+      "bullets": [
+        "Dự án là một nỗ lực tạm thời, được thực hiện để tạo ra sản phẩm, dịch vụ hoặc kết quả độc đáo.",
+        "Luôn có mục tiêu cụ thể, phạm vi công việc xác định rõ ràng và thời gian, nguồn lực giới hạn.",
+        "Kết quả của dự án mang tính duy nhất, khác biệt so với hoạt động vận hành thường ngày."
+      ],
+      "narration": "Chào các em, để bắt đầu môn học, chúng ta cần nắm vững khái niệm nền tảng: dự án (Project) là gì. Các em hình dung, đây là một nỗ lực tạm thời, có điểm khởi đầu và kết thúc rõ ràng, nhằm tạo ra một sản phẩm, dịch vụ hay kết quả có tính chất độc đáo. Khác với các hoạt động vận hành thường ngày, dự án luôn bị giới hạn bởi thời gian, kinh phí và nguồn lực, đồng thời phải đạt được mục tiêu cụ thể đã đề ra. Chính những đặc trưng này sẽ định hình cách chúng ta quản lý dự án hiệu quả.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 1/126)"
+    },
+    {
+      "type": "content",
+      "title": "Các Kỹ Thuật Ước Lượng Dự Án",
+      "bullets": [
+        "Thu thập ý kiến, kinh nghiệm từ các chuyên gia trong lĩnh vực để đưa ra ước lượng dự án.",
+        "Áp dụng dữ liệu từ các dự án tương tự đã thực hiện trong quá khứ để dự báo thời gian, chi phí.",
+        "Vận dụng các mô hình, công thức toán học đã được chuẩn hóa để tính toán ước lượng một cách có hệ thống."
+      ],
+      "narration": "Chào các em. Để có được ước lượng dự án hiệu quả, chúng ta có thể áp dụng nhiều kỹ thuật khác nhau. Một trong số đó là sử dụng đánh giá chuyên gia (Expert Judgment), tức là chúng ta sẽ tận dụng kinh nghiệm và kiến thức sâu rộng của những người có chuyên môn trong lĩnh vực. Ngoài ra, việc dựa vào quy trình lịch sử (Historical Data) cũng rất quan trọng, giúp chúng ta tham khảo dữ liệu từ các dự án đã hoàn thành để có cơ sở dự báo. Cuối cùng, chúng ta còn có thể dùng các công thức (Formulas) toán học, những mô hình đã được chuẩn hóa để tính toán một cách khách quan và có hệ thống.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 2/126)"
+    },
+    {
+      "type": "content",
+      "title": "Kiểm soát và giám sát dự án",
+      "bullets": [
+        "Kiểm soát dự án bao gồm giám sát, phát hiện và xử lý vấn đề, cùng các điều chỉnh cần thiết.",
+        "Giám sát dự án được thực hiện bởi ban chỉ đạo, quản lý cấp cao và cả khách hàng.",
+        "Phát hiện sớm vấn đề, tìm giải pháp kịp thời là yếu tố then chốt để dự án thành công.",
+        "Các cuộc họp định kỳ, báo cáo, tổng quan kỹ thuật là công cụ kiểm soát hiệu quả."
+      ],
+      "narration": "Chào các em, trong quản trị dự án, kiểm soát dự án là một chức năng vô cùng quan trọng. Nó giúp chúng ta theo dõi sát sao tiến độ, chất lượng, và ngân sách để đảm bảo dự án đi đúng hướng. Việc giám sát không chỉ đến từ nội bộ mà còn có sự tham gia của các bên liên quan như khách hàng nữa đó. Khi có vấn đề phát sinh, chúng ta cần nhanh chóng nhận diện và đưa ra phương án giải quyết kịp thời để tránh những hậu quả lớn hơn.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 3/126)"
+    },
+    {
+      "type": "content",
+      "title": "Quy trình quản lý rủi ro dự án",
+      "bullets": [
+        "Dự đoán rủi ro: Xác định các yếu tố tiềm ẩn gây tổn thất cho dự án (Risk Identification).",
+        "Khử bỏ rủi ro: Loại bỏ hoặc giảm thiểu rủi ro ngay từ đầu, khi có thể.",
+        "Giảm tác động: Lập kế hoạch ứng phó chi tiết nhằm giảm nhẹ hậu quả của rủi ro.",
+        "Kiểm soát rủi ro: Theo dõi, giám sát và xử lý kịp thời khi rủi ro phát sinh trong quá trình thực hiện."
+      ],
+      "narration": "Chào các bạn, quản lý rủi ro là một phần không thể thiếu trong bất kỳ dự án nào. Chúng ta cần chủ động nhận diện các rủi ro tiềm ẩn ngay từ đầu để có thể tìm cách loại bỏ hoặc giảm thiểu chúng. Nếu không loại bỏ được, việc lập kế hoạch ứng phó chi tiết sẽ giúp dự án sẵn sàng đối mặt với những điều bất trắc. Cuối cùng, việc giám sát liên tục và kịp thời xử lý khi rủi ro xảy ra là cực kỳ quan trọng để đảm bảo dự án đi đúng hướng.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 4/126)"
+    },
+    {
+      "type": "content",
+      "title": "Khái niệm cơ bản về Dự án",
+      "bullets": [
+        "Dự án là hoạt động có phương pháp, sử dụng nguồn lực để tạo ra sản phẩm, dịch vụ hoặc thực tế mới.",
+        "Mỗi dự án phải có mục tiêu cụ thể, rõ ràng, hướng tới đáp ứng một nhu cầu chuyên biệt.",
+        "Dự án tạo ra một thực tế mới, không phải là nghiên cứu lý thuyết hay trừu tượng đơn thuần.",
+        "Cần phân biệt dự án với các hoạt động nghiên cứu, thử nghiệm và phát triển thông thường."
+      ],
+      "narration": "Chào các em. Để bắt đầu môn học, chúng ta sẽ cùng tìm hiểu về khái niệm 'dự án' là gì. Các em hình dung, một dự án chính là một chuỗi các hoạt động có tổ chức, được thực hiện để tạo ra một cái gì đó mới mẻ, ví dụ như một sản phẩm, một dịch vụ, hay một hệ thống mới chưa từng có. Điều quan trọng là nó luôn có một mục tiêu rất rõ ràng, cụ thể và phải đáp ứng được một nhu cầu thực tế nào đó của người dùng hay thị trường. Chúng ta cần hiểu rằng, dự án không chỉ dừng lại ở việc nghiên cứu lý thuyết, mà nó phải đưa đến một kết quả hữu hình, một thực tế mới chưa từng tồn tại trước đó.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 5/126)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Khái niệm và đặc trưng của dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Các Kỹ Thuật Ước Lượng Dự Án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Kiểm soát và giám sát dự án",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Quy trình quản lý rủi ro dự án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Khái niệm cơ bản về Dự án",
+      "type": "content"
+    },
+    {
+      "index": 7,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-06T08:40:43.138221+00:00",
+  "video_url": "/videos/e4b309459d674cae93538ce3e1959c2f/file"
+}

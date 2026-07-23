@@ -1,0 +1,111 @@
+{
+  "job_id": "6c51f2b4f52a4e529599250dfe37a7b5",
+  "doc_id": "evm_clo5_aae1",
+  "title": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: CLO5"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "curated_earned_value_management_clo5.html"
+    },
+    {
+      "type": "content",
+      "title": "Tổng quan về Quản lý Giá trị Thu được (EVM)",
+      "bullets": [
+        "EVM tích hợp giám sát phạm vi, tiến độ và chi phí, mang lại cái nhìn toàn diện về dự án.",
+        "Phân tích giá trị công việc đã tạo ra so với kế hoạch, dựa trên chi phí và thời gian thực tế sử dụng.",
+        "Các đại lượng cốt lõi: Planned Value (PV), Earned Value (EV), Actual Cost (AC), Budget at Completion (BAC)."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ cùng tìm hiểu về một kỹ thuật quản lý dự án rất hiệu quả là Quản lý Giá trị Thu được, hay EVM. Kỹ thuật này giúp chúng ta không chỉ biết dự án đã tiêu bao nhiêu tiền, mà còn quan trọng hơn là với số tiền và thời gian đó, chúng ta đã tạo ra được bao nhiêu giá trị công việc thực tế so với kế hoạch ban đầu. Điều này cho phép chúng ta đánh giá hiệu suất dự án một cách toàn diện, tích hợp cả ba yếu tố quan trọng là phạm vi, tiến độ và chi phí. Để làm được điều đó, chúng ta sẽ cần làm quen với các đại lượng nền tảng như Giá trị Kế hoạch (Planned Value), Giá trị Thu được (Earned Value), Chi phí Thực tế (Actual Cost) và Ngân sách Khi Hoàn thành (Budget at Completion).",
+      "source": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án (phần 1/4)"
+    },
+    {
+      "type": "content",
+      "title": "Các chỉ số kiểm soát chi phí dự án",
+      "bullets": [
+        "Sai lệch chi phí (CV = EV - AC) cho biết dự án vượt hay tiết kiệm chi phí so với kế hoạch hoàn thành.",
+        "Chỉ số hiệu suất chi phí (CPI = EV / AC) đo lường hiệu quả sử dụng nguồn lực tài chính.",
+        "CPI < 1: dự án tốn nhiều hơn giá trị thực nhận; CPI > 1: sử dụng chi phí hiệu quả hơn dự kiến.",
+        "Khi phân tích CPI, cần xem xét đường cơ sở, thay đổi phạm vi và chất lượng dữ liệu chi phí."
+      ],
+      "narration": "Trong quản lý dự án, việc kiểm soát chi phí là vô cùng quan trọng để đảm bảo dự án đi đúng hướng tài chính. Để làm được điều đó, chúng ta có hai chỉ số chính: Cost Variance (CV) và Cost Performance Index (CPI). CV giúp chúng ta nhận diện liệu dự án đang chi tiêu nhiều hơn hay ít hơn so với kế hoạch, còn CPI sẽ cho thấy mức độ hiệu quả của việc sử dụng ngân sách. Nếu CPI nhỏ hơn 1, chúng ta cần xem xét lại, vì điều đó cho thấy chi phí thực tế đang cao hơn giá trị công việc đã hoàn thành; ngược lại, nếu CPI lớn hơn 1 thì đó là một tín hiệu tốt về hiệu quả chi phí.",
+      "source": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án (phần 2/4)"
+    },
+    {
+      "type": "content",
+      "title": "Phân tích hiệu suất tiến độ (SPI) trong dự án",
+      "bullets": [
+        "SV = EV - PV và SPI = EV / PV là chỉ số quan trọng kiểm soát tiến độ.",
+        "SPI < 1 cảnh báo dự án đang chậm hơn kế hoạch giá trị, cần xem xét tốc độ hoàn thành.",
+        "SPI truyền thống có giới hạn ở giai đoạn cuối dự án, không phản ánh toàn diện tình hình.",
+        "Kết hợp SPI với phân tích đường găng, mốc quan trọng và đánh giá rủi ro để điều chỉnh hiệu quả."
+      ],
+      "narration": "Chào các em. Trong quản lý dự án, để đánh giá xem tiến độ có đang đi đúng hướng hay không, chúng ta thường dùng đến hai chỉ số quan trọng là Schedule Variance (SV) và Schedule Performance Index (SPI). Các em thấy đó, nếu chỉ số SPI nhỏ hơn 1, điều này cảnh báo rằng dự án của chúng ta đang hoàn thành công việc chậm hơn so với kế hoạch giá trị đề ra ban đầu. Tuy nhiên, chúng ta cần lưu ý rằng SPI truyền thống có những hạn chế nhất định, đặc biệt là khi dự án bước vào giai đoạn cuối. Lúc này, chỉ nhìn vào SPI thôi sẽ không đủ. Do đó, để đưa ra quyết định điều chỉnh chính xác, chúng ta cần phân tích kết hợp với đường găng, các mốc quan trọng (milestone), và cả các rủi ro tiềm ẩn nữa nhé.",
+      "source": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án (phần 3/4)"
+    },
+    {
+      "type": "content",
+      "title": "Dự báo trong EVM: Các chỉ số quan trọng",
+      "bullets": [
+        "EVM sử dụng các chỉ số EAC, ETC, TCPI để dự báo hiệu suất và chi phí dự án.",
+        "EAC (Estimate at Completion) ước tính tổng chi phí dự án nếu xu hướng hiện tại tiếp diễn.",
+        "ETC (Estimate to Complete) tính toán chi phí cần thiết để hoàn thành phần việc còn lại.",
+        "TCPI (To-Complete Performance Index) chỉ ra hiệu suất cần đạt để hoàn thành đúng ngân sách."
+      ],
+      "narration": "Các em thân mến, sau khi đã nắm vững các chỉ số cơ bản của EVM, điều quan trọng tiếp theo là cách chúng ta sử dụng EVM để dự báo tương lai của dự án. Bộ ba chỉ số Estimate at Completion (EAC), Estimate to Complete (ETC) và To-Complete Performance Index (TCPI) chính là công cụ đắc lực giúp chúng ta làm điều đó. Chúng ta có thể trả lời những câu hỏi trọng yếu như tổng chi phí cuối cùng sẽ là bao nhiêu, chúng ta cần phải hiệu quả đến mức nào với phần việc còn lại, hay liệu có cần cập nhật lại kế hoạch ban đầu hay không.",
+      "source": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án (phần 4/4)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "curated_earned_value_management_clo5.html"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chuyên đề Earned Value Management: CPI/SPI và kiểm soát dự án",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Tổng quan về Quản lý Giá trị Thu được (EVM)",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Các chỉ số kiểm soát chi phí dự án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Phân tích hiệu suất tiến độ (SPI) trong dự án",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Dự báo trong EVM: Các chỉ số quan trọng",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-07T07:46:12.650934+00:00",
+  "video_url": "/videos/6c51f2b4f52a4e529599250dfe37a7b5/file"
+}

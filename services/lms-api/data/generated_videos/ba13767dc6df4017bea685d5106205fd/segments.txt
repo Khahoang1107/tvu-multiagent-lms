@@ -1,0 +1,7 @@
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_01.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_02.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_03.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_04.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_05.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_06.mp4'
+file '/app/services/lms-api/data/generated_videos/ba13767dc6df4017bea685d5106205fd/segment_07.mp4'

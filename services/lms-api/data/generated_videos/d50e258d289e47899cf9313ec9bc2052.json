@@ -1,0 +1,129 @@
+{
+  "job_id": "d50e258d289e47899cf9313ec9bc2052",
+  "doc_id": "21da20fd",
+  "title": "Bài giảng",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "Bài giảng",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: CLO1"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về Bài giảng. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "cntt.pptx"
+    },
+    {
+      "type": "content",
+      "title": "Tổng quan về Quản lý Dự án",
+      "bullets": [
+        "Dự án là nỗ lực tạm thời của tổ chức nhằm tạo ra sản phẩm/dịch vụ mới.",
+        "Quản lý dự án là áp dụng kiến thức, công cụ để định nghĩa, lập kế hoạch, triển khai và kiểm soát dự án.",
+        "Các yếu tố cốt lõi của dự án gồm công việc, nguồn lực, thời gian thực hiện và chi phí.",
+        "Dự án đòi hỏi kỹ năng kỹ thuật (công việc, ngân sách, tiến độ) và kỹ năng mềm (con người)."
+      ],
+      "narration": "Chào các bạn, hôm nay chúng ta sẽ cùng tìm hiểu tổng quan về quản lý dự án. Một dự án về bản chất là nỗ lực tạm thời của tổ chức nhằm tạo ra sản phẩm hay dịch vụ mới, độc đáo. Quản lý dự án chính là việc áp dụng các kiến thức, công cụ để định nghĩa, lập kế hoạch, triển khai và kiểm soát những nỗ lực này. Để dự án thành công, chúng ta cần cân bằng tốt các yếu tố cốt lõi như công việc, nguồn lực, thời gian, chi phí, đồng thời không thể bỏ qua kỹ năng quản lý con người (soft skills).",
+      "source": "cntt.pptx (chunk 1/9)"
+    },
+    {
+      "type": "content",
+      "title": "Dự án là gì?",
+      "bullets": [
+        "Là nỗ lực nhằm tạo ra sản phẩm hoặc dịch vụ mới, duy nhất.",
+        "Có điểm bắt đầu và kết thúc rõ ràng, mang tính tạm thời.",
+        "Kết quả mang tính đặc thù, không lặp lại hoàn toàn.",
+        "Luôn chịu ràng buộc về thời gian, chi phí, nguồn lực và tiềm ẩn rủi ro."
+      ],
+      "narration": "Chào các em, để bắt đầu môn học, chúng ta sẽ cùng tìm hiểu một khái niệm rất cơ bản, đó là 'dự án' (Project) là gì. Các em hình dung, một dự án chính là bất kỳ nỗ lực có mục đích nào nhằm tạo ra một sản phẩm hoặc dịch vụ mới, độc đáo. Điều quan trọng là nó luôn có một giới hạn về thời gian, tức là có điểm khởi đầu và kết thúc rõ ràng, không phải là công việc diễn ra liên tục. Hơn nữa, sản phẩm hay dịch vụ được tạo ra từ dự án luôn mang tính riêng biệt, không hoàn toàn trùng lặp, và trong quá trình thực hiện, chúng ta luôn phải đối mặt với các ràng buộc về thời gian, chi phí, nguồn lực, cùng với những rủi ro tiềm ẩn.",
+      "source": "cntt.pptx (chunk 2/9)"
+    },
+    {
+      "type": "content",
+      "title": "Quản lý Dự án: Khái niệm và Yếu tố then chốt",
+      "bullets": [
+        "Quản lý dự án là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật để định nghĩa, lập kế hoạch, thực hiện, kiểm soát và kết thúc dự án.",
+        "Mục tiêu chính là hoàn thành công việc theo đúng yêu cầu kỹ thuật, trong phạm vi ngân sách và đúng tiến độ đề ra.",
+        "Quản lý dự án bao gồm hai cấu phần chính: quản lý kỹ thuật (công việc, ngân sách, tiến độ) và quản lý con người (tổ chức, trao đổi).",
+        "Yếu tố con người, đặc biệt là người quản trị dự án, đóng vai trò then chốt quyết định sự thành bại của mọi dự án."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ bắt đầu tìm hiểu về Quản lý dự án. Đây không chỉ là một khái niệm, mà là một phương pháp quản lý hiện đại, giúp chúng ta tổ chức và triển khai công việc một cách hiệu quả, đảm bảo dự án đạt được các mục tiêu về kỹ thuật, tài chính và thời gian. Điều quan trọng nhất là các em phải luôn nhớ rằng, yếu tố con người, từ bản thân người quản lý đến các thành viên trong nhóm, luôn là then chốt quyết định sự thành công hay thất bại của dự án.",
+      "source": "cntt.pptx (chunk 3/9)"
+    },
+    {
+      "type": "content",
+      "title": "Đề án: Bước Khởi đầu Dự án",
+      "bullets": [
+        "Đề án là tài liệu khởi tạo, đề xuất các công việc và mục tiêu ban đầu, cần sự chấp thuận để dự án được triển khai chính thức.",
+        "Mục đích chính: làm rõ các câu hỏi cốt lõi như Cái gì, Tại sao, Làm thế nào, định hình hướng đi ban đầu cho dự án.",
+        "Nội dung đề án bao gồm: thông tin tổng quan, mục tiêu, liên kết chiến lược, đánh giá sơ bộ tài chính, công nghệ và rủi ro.",
+        "Mỗi đề án cần xây dựng riêng biệt, như \"kế hoạch cho việc lập kế hoạch\", phù hợp bối cảnh, đặc thù của từng dự án cụ thể."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ tìm hiểu về Đề án, một bước cực kỳ quan trọng trong giai đoạn khởi tạo dự án. Đề án về bản chất là một bản đề nghị, một kế hoạch sơ bộ trình lên cấp trên để được phê duyệt, tạo tiền đề cho việc triển khai dự án chính thức. Mục tiêu của nó là làm rõ những vấn đề cốt lõi như cái gì cần làm, vì sao và làm như thế nào, đồng thời thu thập các thông tin ban đầu về tài chính, công nghệ, cũng như nhận diện những rủi ro có thể xảy ra. Mỗi dự án có tính chất riêng, nên đề án cũng cần được xây dựng linh hoạt, phù hợp với đặc thù riêng của từng trường hợp nhé.",
+      "source": "cntt.pptx (chunk 4/9)"
+    },
+    {
+      "type": "content",
+      "title": "Phân tích Chi phí - Lợi ích Dự án",
+      "bullets": [
+        "Đánh giá các phương án bằng cách ước lượng chi phí và lợi ích tổng thể của từng lựa chọn.",
+        "Khó định lượng lợi ích và ước lượng chính xác chi phí, cần làm rõ các giả định cơ sở cho tính toán.",
+        "Xem xét chi phí khởi động và vận hành, cùng các rủi ro liên quan đến chi phí và lợi ích của dự án.",
+        "Xác định chu kỳ phân tích điển hình, thường là 3-5 năm cho các dự án CNTT."
+      ],
+      "narration": "Xin chào các em. Trong quá trình xây dựng đề án, việc thực hiện phân tích chi phí - lợi ích (BCA/CBA) là bước nền tảng để đưa ra quyết định sáng suốt. Nó không chỉ giúp chúng ta so sánh các phương án tiềm năng mà còn buộc chúng ta phải nhìn nhận sâu sắc về cả chi phí ban đầu, chi phí vận hành và những lợi ích kỳ vọng của dự án. Tuy nhiên, việc định lượng giá trị và ước tính chi phí luôn có những thách thức, vì vậy các giả định cơ sở cho các tính toán cần phải được làm rõ. Điều quan trọng là chúng ta phải lường trước các rủi ro đi kèm và thường tính toán trên một chu kỳ nhất định, như 3-5 năm đối với các dự án công nghệ thông tin.",
+      "source": "cntt.pptx (chunk 5/9)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về Bài giảng. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "cntt.pptx"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Bài giảng",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Tổng quan về Quản lý Dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Dự án là gì?",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Quản lý Dự án: Khái niệm và Yếu tố then chốt",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Đề án: Bước Khởi đầu Dự án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Phân tích Chi phí - Lợi ích Dự án",
+      "type": "content"
+    },
+    {
+      "index": 7,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-07T05:39:37.145218+00:00",
+  "video_url": "/videos/d50e258d289e47899cf9313ec9bc2052/file"
+}

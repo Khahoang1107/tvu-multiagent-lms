@@ -1,0 +1,129 @@
+{
+  "job_id": "ae04fdc09d684489864ace4615c51fb0",
+  "doc_id": "7daa3d7f",
+  "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+  "scenes": [
+    {
+      "type": "intro",
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "bullets": [
+        "Môn học: QLDA_CNTT",
+        "Kỹ năng: MULTI_CLO"
+      ],
+      "narration": "Xin chào các bạn sinh viên. Trong bài học hôm nay, chúng ta sẽ cùng tìm hiểu về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy chuẩn bị sẵn sàng để tiếp thu kiến thức nhé.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    },
+    {
+      "type": "content",
+      "title": "Các giai đoạn chính trong quy trình quản lý dự án",
+      "bullets": [
+        "Khởi tạo và Lập kế hoạch: Xác định mục tiêu, phạm vi dự án, xây dựng lộ trình chi tiết cùng kế hoạch nguồn lực.",
+        "Thực thi dự án: Triển khai các hoạt động đã lên kế hoạch, điều phối đội ngũ để tạo ra sản phẩm.",
+        "Giám sát và Kiểm soát: Liên tục theo dõi tiến độ, chất lượng, chi phí, chủ động điều chỉnh khi cần.",
+        "Kết thúc dự án: Hoàn thiện bàn giao sản phẩm, đánh giá tổng thể và rút kinh nghiệm cho tương lai."
+      ],
+      "narration": "Chào các em. Để một dự án thành công, chúng ta cần tuân thủ một quy trình quản lý chặt chẽ, hay còn gọi là chu trình sống dự án (Project Life Cycle). Quy trình này thường bắt đầu bằng giai đoạn khởi tạo và lập kế hoạch kỹ lưỡng, xác định rõ \"chúng ta sẽ làm gì và làm như thế nào\". Tiếp theo, khi thực thi, chúng ta phải liên tục giám sát và kiểm soát mọi hoạt động để đảm bảo dự án đi đúng hướng, đạt chất lượng yêu cầu. Cuối cùng, việc kết thúc dự án không chỉ là hoàn thành công việc mà còn là cơ hội để học hỏi và cải thiện cho các dự án tương lai.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 1/126)"
+    },
+    {
+      "type": "content",
+      "title": "Tổng quan về ước lượng dự án",
+      "bullets": [
+        "Ước lượng dự án là dự đoán các nguồn lực, chi phí, thời gian cần thiết để hoàn thành công việc.",
+        "Các kỹ thuật phổ biến gồm: đánh giá chuyên gia, dựa vào dữ liệu lịch sử và sử dụng công thức.",
+        "Công thức điểm chức năng (Function Point) giúp ước lượng độ phức tạp và hiệu năng của phần mềm.",
+        "Tiến trình ước lượng cần chi tiết công việc, lập trình và tuân thủ quy tắc doanh nghiệp, công ty."
+      ],
+      "narration": "Chào các em. Trong quản lý dự án, việc ước lượng chính xác là nền tảng để dự án thành công. Nó giúp chúng ta dự đoán được các nguồn lực, thời gian, và chi phí cần thiết. Để thực hiện, chúng ta có thể áp dụng nhiều kỹ thuật khác nhau, từ việc tham khảo ý kiến chuyên gia, dựa vào dữ liệu lịch sử, cho đến sử dụng các mô hình cụ thể như công thức điểm chức năng (Function Point). Một quy trình ước lượng bài bản, chi tiết sẽ đảm bảo tính khả thi và hiệu quả cho dự án của chúng ta.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 2/126)"
+    },
+    {
+      "type": "content",
+      "title": "Quản lý Phạm vi Dự án",
+      "bullets": [
+        "Quản lý phạm vi dự án đảm bảo bao gồm tất cả, và chỉ tất cả, công việc cần thiết để hoàn thành dự án thành công.",
+        "Lập kế hoạch phạm vi là quá trình tạo tài liệu mô tả cách thức quản lý, xác định và kiểm soát phạm vi dự án.",
+        "Xác định phạm vi là phát triển một bản kê khai phạm vi dự án chi tiết, bao gồm các sản phẩm bàn giao chính và yêu cầu.",
+        "WBS là phân chia sản phẩm bàn giao thành các thành phần nhỏ hơn, dễ quản lý hơn, là nền tảng quản lý phạm vi hiệu quả."
+      ],
+      "narration": "Chào các em, hôm nay chúng ta sẽ cùng tìm hiểu về Quản lý phạm vi dự án. Đây là một trong những kiến thức cốt lõi để đảm bảo dự án của chúng ta không bị 'phình to' hay thiếu sót công việc. Việc quản lý phạm vi giúp chúng ta định rõ những gì cần làm, tránh các công việc không cần thiết và tập trung nguồn lực hiệu quả. Chúng ta bắt đầu với việc lập kế hoạch và xác định rõ ràng phạm vi, tức là chúng ta cần tài liệu hóa chi tiết các công việc, sản phẩm bàn giao. Một công cụ vô cùng quan trọng ở đây chính là Cấu trúc phân chia công việc, hay WBS (Work Breakdown Structure). WBS giúp chúng ta chia nhỏ dự án thành các phần việc cụ thể, dễ quản lý hơn rất nhiều. Khi đã có WBS, việc kiểm soát và theo dõi phạm vi sẽ trở nên đơn giản hơn, đảm bảo dự án đi đúng hướng theo những gì đã cam kết.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 3/126)"
+    },
+    {
+      "type": "content",
+      "title": "Các bước quản lý rủi ro hiệu quả trong dự án",
+      "bullets": [
+        "Dự đoán và nhận diện các rủi ro tiềm ẩn ngay từ đầu, bao gồm cả nguyên nhân và hậu quả.",
+        "Tìm cách loại bỏ hoặc giảm thiểu tối đa rủi ro ở mọi nơi có thể trước khi chúng xảy ra.",
+        "Xây dựng kế hoạch ứng phó chi tiết nhằm giảm tác động của rủi ro nếu chúng xảy đến.",
+        "Thường xuyên theo dõi, kiểm soát và xử lý nhanh chóng các vấn đề phát sinh trong quá trình thực hiện dự án."
+      ],
+      "narration": "Chào các em. Trong quá trình triển khai bất kỳ dự án nào, đặc biệt là trong lĩnh vực công nghệ thông tin, việc quản lý rủi ro là một yếu tố then chốt giúp chúng ta thành công. Chúng ta cần chủ động nhìn nhận các nguy cơ có thể xảy ra, từ đó có phương án để hạn chế tối đa ảnh hưởng tiêu cực của chúng. Quá trình này không chỉ giúp dự án đi đúng hướng mà còn đảm bảo đạt được mục tiêu đề ra một cách bền vững.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 4/126)"
+    },
+    {
+      "type": "content",
+      "title": "Tổng quan: Khái niệm Dự án và Dự án Công nghệ thông tin",
+      "bullets": [
+        "Dự án là hoạt động có phương pháp, tạo ra sản phẩm mới hoặc thực tế chưa tồn tại.",
+        "Mỗi dự án đều có mục tiêu cụ thể, rõ ràng và nhằm đáp ứng một nhu cầu chuyên biệt.",
+        "Dự án không phải là nghiên cứu trừu tượng; nó cần tạo nên thực tế mới, hữu hình.",
+        "Quản lý dự án CNTT hướng tới đạt kết quả dự kiến về sản phẩm, thời gian và kinh phí."
+      ],
+      "narration": "Chào các em. Trong chương đầu tiên này, chúng ta sẽ cùng tìm hiểu những khái niệm cơ bản nhất về dự án. Hiểu đơn giản, dự án là chuỗi hoạt động có tổ chức, được thực hiện với nguồn lực cụ thể nhằm tạo ra một cái gì đó mới mẻ, chưa từng có trước đây. Điểm mấu chốt là dự án luôn phải có mục tiêu rất rõ ràng, cụ thể, không phải là những nghiên cứu lý thuyết chung chung. Khi nói đến Quản lý dự án CNTT, chúng ta hình dung đây là quá trình tổ chức các công việc để tạo ra sản phẩm công nghệ thông tin, đảm bảo đạt được kết quả mong muốn trong khuôn khổ thời gian và ngân sách cho phép.",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf (chunk 5/126)"
+    },
+    {
+      "type": "outro",
+      "title": "Tổng kết bài học",
+      "bullets": [
+        "Ôn lại các khái niệm đã học trong bài",
+        "Đối chiếu với tài liệu nguồn để củng cố",
+        "Thực hành bằng bài trắc nghiệm thích ứng"
+      ],
+      "narration": "Chúng ta vừa hoàn thành bài giảng về DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf. Hãy dành thời gian ôn lại các khái niệm trọng tâm, đọc thêm tài liệu tham khảo và làm bài trắc nghiệm để kiểm tra mức độ hiểu bài. Chúc các bạn học tốt!",
+      "source": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "title": "DOC_QLDA_CNTT_1781173695624_TaiLieu_QTDA_Full_.pdf",
+      "type": "intro"
+    },
+    {
+      "index": 2,
+      "title": "Các giai đoạn chính trong quy trình quản lý dự án",
+      "type": "content"
+    },
+    {
+      "index": 3,
+      "title": "Tổng quan về ước lượng dự án",
+      "type": "content"
+    },
+    {
+      "index": 4,
+      "title": "Quản lý Phạm vi Dự án",
+      "type": "content"
+    },
+    {
+      "index": 5,
+      "title": "Các bước quản lý rủi ro hiệu quả trong dự án",
+      "type": "content"
+    },
+    {
+      "index": 6,
+      "title": "Tổng quan: Khái niệm Dự án và Dự án Công nghệ thông tin",
+      "type": "content"
+    },
+    {
+      "index": 7,
+      "title": "Tổng kết bài học",
+      "type": "outro"
+    }
+  ],
+  "voice_engine": "edge_tts_vi-VN-HoaiMyNeural",
+  "llm_used": true,
+  "created_at": "2026-07-06T10:34:23.574017+00:00",
+  "video_url": "/videos/ae04fdc09d684489864ace4615c51fb0/file"
+}
